@@ -140,7 +140,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .chips button[aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:#fff}
 .lab{font-size:12px;color:var(--mut);margin:4px 0 3px}
 </style>
-<div class="top"><button class="back" id="bMenu">← Menú</button><h1 id="tMode" style="flex:1">Individual</h1><span>v5.4</span></div>
+<div class="top"><button class="back" id="bMenu">← Menú</button><h1 id="tMode" style="flex:1">Individual</h1><span>v5.5</span></div>
 <style>
 .pf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .pf .row{display:flex;align-items:center;gap:10px}
@@ -178,6 +178,14 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .board .t{font-size:42px;line-height:1;font-weight:700;color:var(--y)}
 .board .info{text-align:right;font-size:14px;color:#b9cde0;line-height:1.3}
 .board .info b{color:#fff;font-weight:600}
+.bPau{flex:none;align-self:center;width:46px;height:46px;border-radius:50%;border:2px solid #b9cde0;background:transparent;color:#fff;font-size:18px;font-weight:700;visibility:hidden}
+.bPau.on{visibility:visible}
+.pau{position:fixed;inset:0;z-index:50;background:rgba(4,14,26,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.pau[hidden]{display:none}
+.pau .box{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;width:100%;max-width:360px;display:grid;gap:10px}
+.pau h2{margin:0 0 4px;text-align:center}
+.pau .b{width:100%}
+.pau .r{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid var(--line)}
 .pool{position:relative;height:232px;background:var(--pool);overflow:hidden;border-radius:0 0 14px 14px}
 .ln{position:absolute;left:0;right:0;height:29px}
 .ln::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:repeating-linear-gradient(90deg,#d93a2b 0 8px,#fff 8px 16px,#1e4fa0 16px 24px,#fff 24px 32px);opacity:.85}
@@ -192,6 +200,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .gauge.on{visibility:visible}
 .gz{position:absolute;top:0;bottom:0;background:rgba(242,194,48,.55)}
 .gp{position:absolute;top:0;bottom:0;background:var(--ok)}
+.gr{position:absolute;top:0;bottom:0;background:rgba(255,90,70,.45)}
 .gm{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
 .gw{position:absolute;left:6px;top:5px;font-size:12px;color:var(--mut)}
 .gl{position:absolute;right:8px;top:4px;font:700 15px "Barlow Condensed",sans-serif}
@@ -205,9 +214,20 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .meter .bar{height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:3px}
 .meter .bar i{display:block;height:100%;border-radius:5px}
 </style>
-<div class="board"><div class="t num" id="crono">0,00</div><div class="info"><div><b id="dist" class="num">0 m</b> <span id="ofT"></span></div><div id="sotaTxt">&nbsp;</div></div></div>
+<div class="board"><div class="t num" id="crono">0,00</div><div class="info"><div><b id="dist" class="num">0 m</b> <span id="ofT"></span></div><div id="sotaTxt">&nbsp;</div></div><button class="bPau" id="bPau" aria-label="Pausa">II</button></div>
+<div class="pau" id="pau" hidden role="dialog" aria-modal="true" aria-labelledby="pauT"><div class="box">
+ <div id="pauM"><h2 id="pauT">Pausa</h2>
+  <button class="b go" id="pCont">Continuar</button>
+  <button class="b st" id="pRei" style="margin-top:10px">Reiniciar la prova</button>
+  <button class="b wl" id="pAb" style="margin-top:10px">Abandonar</button>
+  <div class="r" style="margin-top:10px"><span>So</span><button class="sw2" id="pSo" role="switch" aria-label="So"></button></div>
+  <div class="r"><span>Vibració</span><button class="sw2" id="pVib" role="switch" aria-label="Vibració"></button></div>
+ </div>
+ <div id="pauC" hidden><h2>Segur que vols abandonar?</h2><p style="text-align:center;margin:0 0 6px" id="pauCt">La prova comptarà com a abandonada.</p>
+  <button class="b wl" id="pSi">Sí, abandonar</button><button class="b go" id="pNo" style="margin-top:10px">No, continuar nedant</button></div>
+</div></div>
 <div style="position:relative"><div class="pool" id="pool"></div><div class="flash" id="flash"></div></div>
-<div class="gauge" id="gauge" aria-hidden="true"><div class="gz" id="gz"></div><div class="gp" id="gp"></div><div class="gm" id="gm"></div><span class="gw">paret</span><span class="gl" id="gl"></span></div>
+<div class="gauge" id="gauge" aria-hidden="true"><div class="gr" id="gr"></div><div class="gz" id="gz"></div><div class="gp" id="gp"></div><div class="gm" id="gm"></div><span class="gw">paret</span><span class="gl" id="gl"></span></div>
 <div class="msg" id="msg" aria-live="polite">Tria l'estil i la distància, i prem «Començar»</div>
 <div class="meters">
   <div class="meter">Energia<div class="bar"><i id="enBar" style="width:100%"></i></div></div>
@@ -227,6 +247,10 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .b.wl{background:var(--card);border:2px solid var(--y);color:var(--ink)}
 .b.ab{background:transparent;border:1px solid var(--line);color:var(--mut);min-height:44px;font-size:14px;font-weight:400}
 .b:active{transform:scale(.97)}
+.b.st.nx{box-shadow:0 0 0 3px var(--y) inset}
+.ctl .r.hc2{grid-auto-columns:auto;justify-content:space-around}
+.b.hc{width:96px;height:96px;min-height:0;border-radius:50%;background:var(--card);border:3px solid var(--y);color:var(--ink);font-size:15px}
+.b.hc.on{background:var(--y);color:#2a2200}
 </style>
 <div class="ctl" id="ctl"></div>
 
@@ -283,11 +307,12 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 <li><b>Sortida:</b> espera el «PIT!». Si surts abans o amb una reacció inferior a 0,40 s, sortida avançada. Si reacciones ràpid (just per sobre de 0,40 s), sortida perfect; com més entrenes sortides, més ampla és la zona.</li>
 <li><b>Subaquàtic</b> (lliure, esquena, papallona): mantén premut (o la tecla S) i vas més ràpid que nedant: de 1,35 a 1,6 vegades la teva velocitat base, segons la qualitat de subaquàtic. Gastes aire i una mica d'energia, també a les proves llargues. El cap ha de sortir <b>abans dels 15 m</b>, a la sortida i a cada viratge.</li>
 <li><b>Braça:</b> només <b>una filipina</b> a la sortida i a cada viratge.</li>
-<li><b>Aire:</b> a lliure i papallona has de prémer «Respirar» (et frena una mica). A esquena respires sol i a braça a cada braçada. Sense aire, gairebé no avances.</li>
+<li><b>Braça i papallona:</b> a braça, «Braçada» i després «Cama». A papallona, «Braçada», «Cama», «Recobrament» i «Cama» (dues cames per cada braçada). El botó que toca s'il·lumina; si t'equivoques d'ordre, perds velocitat.</li>
+<li><b>Aire:</b> a lliure i papallona has de prémer «Respirar» (et frena una mica), <b>com a màxim un cop per cicle</b> (lliure: braç esquerre + braç dret; papallona: una braçada completa). A esquena respires sol i a braça a cada braçada. Sense aire, gairebé no avances.</li>
 <li><b>Ritme i energia:</b> braçades lentes i llargues = <b>ritme eficient</b>: vas una mica més lent però recuperes energia. Braçades molt ràpides = <b>esprint</b>: vas més ràpid però l'energia baixa de pressa. Sense energia, gairebé t'atures. En un 50 cal esprintar; en un 400, sense eficiència no acabes.</li>
-<li><b>Barra de la paret:</b> a prop de la paret apareix una barra amb la distància. Prem el viratge o l'arribada quan la marca sigui a la zona verda: <b>perfect!</b> A la groga perds una mica; fora, molt.</li><li><b>Viratge:</b> braça i papallona, toc amb les dues mans alhora. Lliure i esquena, voltereta: el punt perfect és a 0,8 m de la paret (la zona verda s'eixampla entrenant viratges); més lluny de 1,6 m no la pots fer.</li>
-<li><b>Teclat:</b> espai = començar / sortir · ← → = braç esquerre i dret · ↑ = braçada (braça i papallona) · ↓ = respirar · S (mantenir) = subaquàtic · F = filipina · V = voltereta · 1 / 2 = toc amb 1 o 2 mans · E = toc d'esquena · Esc = abandonar.</li>
-<li><b>Arribada:</b> braça i papallona, dues mans; esquena, d'esquena; lliure, com vulguis.</li>
+<li><b>Barra de la paret:</b> a prop de la paret apareix una barra amb la distància. Prem el viratge o l'arribada quan la marca sigui a la zona verda: <b>perfect!</b> A la groga perds una mica; fora, molt. Als tocs la zona verda és al mig: si arribes massa enganxat a la paret (zona vermella), la braçada queda encallada i també perds temps.</li><li><b>Viratge:</b> braça i papallona, toc amb les dues mans alhora: apareixen dos cercles i els has de prémer a la vegada (amb els dos dits). Lliure i esquena, voltereta: el punt perfect és a 0,8 m de la paret (la zona verda s'eixampla entrenant viratges); més lluny de 1,6 m no la pots fer.</li>
+<li><b>Teclat:</b> espai = començar / sortir · ← → = braç esquerre i dret (lliure i esquena) · braça i papallona: ↑ = braçada, → = cama, ← = recobrament · ↓ = respirar · S (mantenir) = subaquàtic · F = filipina · V = voltereta · 1 = toc 1 mà · Z i M = mà esquerra i mà dreta (els dos cercles alhora, o la mà de l'arribada) · E = toc d'esquena · C = toc de cara · Esc o P = pausa (continuar, reiniciar o abandonar).</li>
+<li><b>Arribada:</b> braça i papallona, els dos cercles alhora; esquena, d'esquena; lliure i esquena, toca amb la mà <b>contrària a l'última braçada</b> (la que ja ve endavant): si toques amb la mateixa mà, perds temps.</li>
 <li><b>Proves:</b> lliure de 25 a 400 m; esquena, braça i papallona fins a 200 m; estils 100, 200 i 400 m.</li>
 <li><b>Estils:</b> cada quart de la prova un estil, en aquest ordre: <b>papallona, esquena, braça i lliure</b>. Comences amb salt de palanca. En cada <b>canvi d'estil</b> has d'acabar com en l'arribada de l'estil que deixes: papallona → esquena, toc amb les <b>dues mans</b>; esquena → braça, toc <b>d'esquena</b> (panxa amunt) i després gires; braça → lliure, toc amb les <b>dues mans</b>. Una voltereta en un canvi és desqualificació. Dins de cada estil, els viratges són els del seu estil.</li>
 </ul>
@@ -300,7 +325,7 @@ const ST={
  lliure:{n:'Lliure',base:1.85,k:1.5,r:2.6,alt:true,sub:true,dos:false,resp:'boto'},
  esquena:{n:'Esquena',base:1.65,k:1.5,r:2.4,alt:true,sub:true,dos:false,resp:'sol'},
  braza:{n:'Braça',base:1.45,k:1.25,r:1.0,alt:false,sub:false,dos:true,resp:'brac'},
- papa:{n:'Papallona',base:1.72,k:1.3,r:1.1,alt:false,sub:true,dos:true,resp:'boto'}
+ papa:{n:'Papallona',base:1.72,k:1.3,r:0.9,alt:false,sub:true,dos:true,resp:'boto'}
 };
 // PROVES (reglament): papallona, esquena i braça fins a 200 m; 400 m només lliure i estils.
 // Estils individuals: 100, 200 i 400 m, en l'ordre papallona, esquena, braça, lliure.
@@ -399,7 +424,9 @@ const segOf=dd=>{if(est!=='estils')return est;const n=dist/100;return IMO[Math.m
 function setEst(x){est=x;if(!DOK[x].includes(dist))dist=DOK[x].reduce((a,b)=>Math.abs(b-dist)<Math.abs(a-dist)?b:a);ce=segOf(0);S=ST[ce]}
 const baseOf=()=>est==='estils'?IMO.reduce((a,k)=>a+ST[k].base,0)/4:ST[est].base;
 const trans=()=>est==='estils'&&len<NLEN()-1&&segOf((len+1)*25)!==ce;
-let tv=0,state='menu',ph='',t=0,d=0,v=0,len=0,air=100,en=100,hold=false,lastSide='',lastTap=0,frz=0,fv=0,pushV=0,signalAt=0,react=0,splits=[],subM=[],pulls=0,ac=null,ck='',dqR='',bots=[],fin=0,qs=1;
+let tv=0,state='menu',ph='',t=0,d=0,v=0,len=0,air=100,en=100,hold=false,lastSide='',lastTap=0,frz=0,fv=0,pushV=0,signalAt=0,react=0,splits=[],subM=[],pulls=0,ac=null,ck='',dqR='',bots=[],fin=0,qs=1,si=0,brC=2,kickAt=-9,hp=null;
+// si = fase del cicle a braça/papallona; brC = braçades des de l'última respiració; hp = primer cercle premut (toc 2 mans)
+const SEQ={braza:['B','K'],papa:['B','K','R','K']},FRS={braza:[.45,.55],papa:[.55,.2,.05,.2]},TC=0.3,HW=0.25;
 const NLEN=()=>dist/25;
 const fmt=x=>{x=Math.max(0,x);const m=Math.floor(x/60),s=(x-m*60).toFixed(2).replace('.',',');return m?m+':'+(x-m*60<10?'0':'')+s:s};
 const now=()=>performance.now()/1000;
@@ -417,7 +444,7 @@ function drawPool(){
  let h='';for(let i=0;i<NL;i++)h+=`<div class="ln${i+1===ME?' me':''}" style="top:${i*29}px"><span class="no">${i+1}</span></div>`;
  h+=`<div class="flag" style="left:20%"></div><div class="flag" style="left:80%"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:40%"></div><div class="wall" style="left:0"></div><div class="wall" style="right:0"></div>`;
  for(let i=0;i<NL;i++){const me=i+1===ME;const cap=me?myCap():['#e8eef3','#d93a2b','#2f9e5a','#111','#8e5bd6','#ff8a00','#29b6c9','#e8eef3'][i],suit=me?'#14304f':'#222';
-  h+=`<svg class="sw" id="s${i}" viewBox="0 0 44 20" aria-hidden="true" style="top:${i*29+14}px"><g stroke="${me?'#f0c29d':'#d9a985'}" stroke-width="2.6" stroke-linecap="round"><line x1="13" y1="8.6" x2="2" y2="7.4"/><line x1="13" y1="11.4" x2="2" y2="12.6"/><line id="aL${i}" x1="25" y1="6.6" x2="39" y2="6"/><line id="aR${i}" x1="25" y1="13.4" x2="39" y2="14"/></g><ellipse cx="19" cy="10" rx="8.5" ry="4.8" fill="${suit}"/>${me&&PF?capSVG(PF,'x="26" y="5.5" width="9" height="9"'):`<circle cx="30.5" cy="10" r="4" fill="${cap}"/>`}</svg>`}
+  h+=`<svg class="sw" id="s${i}" viewBox="0 0 44 20" aria-hidden="true" style="top:${i*29+14}px"><g stroke="${me?'#f0c29d':'#d9a985'}" stroke-width="2.6" stroke-linecap="round"><line id="lL${i}" x1="13" y1="8.6" x2="2" y2="7.4"/><line id="lR${i}" x1="13" y1="11.4" x2="2" y2="12.6"/><line id="aL${i}" x1="25" y1="6.6" x2="39" y2="6"/><line id="aR${i}" x1="25" y1="13.4" x2="39" y2="14"/></g><ellipse id="kS${i}" cx="3" cy="10" rx="3.2" ry="5" fill="#fff" opacity="0"/><ellipse cx="19" cy="10" rx="8.5" ry="4.8" fill="${suit}"/>${me&&PF?capSVG(PF,'x="26" y="5.5" width="9" height="9"'):`<circle cx="30.5" cy="10" r="4" fill="${cap}"/>`}</svg>`}
  $('pool').innerHTML=h;
 }
 
@@ -431,7 +458,7 @@ function mkBots(){
 }
 function botD(bt,tm){const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
 
-function reset(){ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
+function reset(){ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
  mkBots();const b=best()[BK()];if(OFF){say(`${OFF.nm} (oficial): ${dist} m ${nomE(est).toLowerCase()}. Intent ${ntr(pend())+1} de ${NT}: compta el millor, però cada intent cansa. Fatiga: ${Math.round(F)}`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
 
 function start(){if(!PF){say('Primer crea el teu perfil amb un àlies','bad');$('perfil').scrollIntoView({behavior:'smooth'});return}try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
@@ -469,23 +496,33 @@ function flash(tx){const f=$('flash');f.textContent=tx;f.classList.remove('on');
 function braz(side){
  if(state==='ready'){dq('sortida');return}
  if(state!=='race'||(ph!=='sub'&&ph!=='swim')||atWall())return;
- if(ph==='sub'){ph='swim';hold=false;subM.push(fromWall());say(`Surts a ${fromWall().toFixed(1).replace('.',',')} m`);ck='';ctl()}
- const tt=now(),dtp=tt-lastTap;lastTap=tt;
- const q=Math.min(2,Math.max(0.4,1/dtp/S.r));qs=qs*.5+q*.5;
+ const sq=SEQ[ce];
+ if(sq){if(side==='E'||side==='D')return;if(ph==='sub'&&side!=='B')return;
+  if(ph==='swim'&&side!==sq[si]){v*=.97;say(ce==='braza'?'Ordre: primer braçada, després cama!':'Ordre: braçada, cama, recobrament, cama!','bad');return}
+ }else if(side!=='E'&&side!=='D')return;
+ if(ph==='sub'){ph='swim';hold=false;si=0;subM.push(fromWall());say(`Surts a ${fromWall().toFixed(1).replace('.',',')} m`);ck='';ctl()}
+ const tt=now();let q=qs;
+ if(!sq||side==='B'){const dtp=tt-lastTap;lastTap=tt;q=Math.min(2,Math.max(0.4,1/dtp/S.r));qs=qs*.5+q*.5}
+ const fr=sq?FRS[ce][si]:1;
  const eff=(q<1?1+(0.12+0.25*Q.tec/100)*(1-q):1-0.15*(q-1))*(0.97+0.06*Q.tec/100);
- let g=B()*S.k/S.r*eff*fE()*fA();
- if(S.alt&&side===lastSide){g*=.25;say('Alterna els braços!','bad')}
- lastSide=side;pp=S.alt?(side==='E'?'a':'b'):(pp==='f'?(ce==='braza'?'ob':'o'):'f');
- en=Math.max(0,en-(5/S.r)*q*q*CM(q));
+ let g=B()*S.k/S.r*eff*fE()*fA()*fr;
+ if(!sq&&side===lastSide){g*=.25;say('Alterna els braços!','bad')}
+ if(!sq){lastSide=side;pp=side==='E'?'a':'b';brC++}
+ else{if(side==='B'){pp=ce==='braza'?'ob':'o';brC+=2;if(S.resp==='brac')air=Math.min(100,air+14)}
+  else if(side==='R')pp='f';else{kickAt=tt;if(ce==='braza')pp='f'}
+  si=(si+1)%sq.length;hint()}
+ en=Math.max(0,en-(5/S.r)*q*q*CM(q)*fr);
  if(q>1.2&&en<35)say('Massa ràpid: et cremes! Afluixa el ritme','bad');
- if(S.resp==='brac')air=Math.min(100,air+14);
  v=Math.min(v+g,B()*1.45*fE());
  if(en<=0)say("Sense energia! Gairebé no avances",'bad');
 }
+// il·lumina el botó que toca a braça/papallona
+function hint(){const sq=SEQ[ce];document.querySelectorAll('#ctl .b.st').forEach(b=>b.classList.toggle('nx',!!sq&&state==='race'&&ph==='swim'&&b.dataset.k===sq[si]))}
 
 function respirar(){
  if(state!=='race'||ph!=='swim')return;
- air=Math.min(100,air+30);v*=.9;
+ if(brC<2){say(ce==='papa'?'Només una respiració per braçada!':'Només una respiració per cicle (braç esquerre + braç dret)!','bad');return}
+ brC=0;air=Math.min(100,air+30);v*=.9;
 }
 
 function filipina(){
@@ -494,6 +531,12 @@ function filipina(){
  v=Math.max(v,B()*1.4*fE());say('Filipina! Ara comença a nedar');
 }
 
+// qualitat del toc: la zona perfect és al mig (TC); massa enganxat a la paret també perd temps
+function tQ(wd){const w=W();if(Math.abs(wd-TC)<=w)return{p:1,pen:0};if(wd<TC-w)return{p:0,pen:.12+.6*(TC-w-wd),m:'Massa a prop de la paret: braçada encallada, perds temps'};return{p:0,pen:0,m:'Una mica lluny: has hagut de lliscar fins a la paret'}}
+// dos cercles (toc amb les dues mans alhora)
+function hand(sd){if(state!=='race'||(ph!=='sub'&&ph!=='swim'))return;
+ if(!hp){if(wallAt()-d>.6){wallAct('toc2');return}hp={s:sd,t0:now()};const e=$('h'+sd);if(e)e.classList.add('on');return}
+ if(hp.s===sd)return;hp=null;wallAct('toc2')}
 function wallAct(tp){
  if(state!=='race'||(ph!=='sub'&&ph!=='swim'))return;
  const wd=wallAt()-d,last=len===NLEN()-1;
@@ -501,7 +544,7 @@ function wallAct(tp){
   if(trans()){
    if(wd>.6){v*=.6;say('Encara no toques la paret!','bad');return}
    if(tp!==(ce==='esquena'?'esq':'toc2')){dq('canvi');return}
-   t+=wd/Math.max(v,.8);if(wd<=W()){pushV=B()*1.4;frz=.6;flash('Canvi perfect!');perf++}else{pushV=B()*1.3;frz=.75}
+   const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Canvi perfect!');perf++}else{pushV=B()*1.3;frz=.75;say(tq.m,tq.pen?'bad':'')}
   }else if(tp==='volt'){
    if(wd>1.6){v*=.5;say('Massa lluny de la paret! Perds velocitat','bad');return}
    if(wd<0.05){say("Ja ets a la paret: ara només pots fer un viratge de toc");return}
@@ -513,18 +556,19 @@ function wallAct(tp){
   }else{
    if(wd>.6){v*=.6;say('Encara no toques la paret!','bad');return}
    if(S.dos&&tp!=='toc2'){dq('viratge');return}
-   t+=wd/Math.max(v,.8);if(wd<=W()){pushV=B()*1.4;frz=.6;flash('Viratge perfect!');perf++}else{pushV=B()*1.3;frz=.75;say('Viratge de toc: arriba més just a la paret')}
+   const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Viratge perfect!');perf++}else{pushV=B()*1.3;frz=.75;say(tq.m,tq.pen?'bad':'')}
   }
-  splits.push(t);len++;d=len*25;v=0;ph='frz';fv=0;pulls=0;hold=false;
+  splits.push(t);len++;d=len*25;v=0;ph='frz';fv=0;pulls=0;hold=false;si=0;
   if(est==='estils'){const o=ce;ce=segOf(d);S=ST[ce];if(o!==ce){pushV*=ST[ce].base/ST[o].base;say(`Canvi d'estil: ara ${S.n.toLowerCase()}!`,'good')}}
   ck='';ctl();return;
  }
  if(wd>.6){v*=.6;say('Encara no arribes a la paret!','bad');return}
  if(S.dos&&tp!=='toc2'){dq('arr2');return}
- if(ce==='esquena'&&tp!=='esq'){dq('arresq');return}
- t+=wd/Math.max(v,.8);d=dist;fin=t;splits.push(t);state='end';beep(880,.25);if(wd<=W()){flash('Arribada perfect!');perf++}
+ if(ce==='esquena'&&tp!=='hE'&&tp!=='hD'){dq('arresq');return}
+ const wh=(tp==='hE'||tp==='hD')&&tp[1]===lastSide,tq=tQ(wd);
+ t+=wd/Math.max(v,.8)+tq.pen+(wh?.3:0);d=dist;fin=t;splits.push(t);state='end';beep(880,.25);if(tq.p&&!wh){flash('Arribada perfect!');perf++}
  const pos=1+bots.filter(b=>b&&b.T<t).length;
- const rec=saveBest(t);const op=offEnd(pos);say((pos===1?'Primer lloc!':`Has quedat ${pos}è`)+(rec?' · rècord personal!':'')+(op?` · ${op}`:''),pos<=3||rec?'good':'');result(rec);ctl();
+ const rec=saveBest(t);const op=offEnd(pos);say((pos===1?'Primer lloc!':`Has quedat ${pos}è`)+(rec?' · rècord personal!':'')+(op?` · ${op}`:'')+(wh?" · has tocat amb la mà de l'última braçada: l'altra arribava abans":tq.pen?' · arribada massa enganxada a la paret':''),pos<=3||rec?'good':'');result(rec);ctl();
 }
 
 function offEnd(pos){if(!OFF)return'';const c=SEA.cal.find(x=>x.w===OFF.w);OFF=null;if(!c||c.done)return'';
@@ -551,17 +595,18 @@ function ctl(){
  else if(state==='race'){
   if(ph==='sub')h+=`<div class="r">${S.sub?btn('sub','bSub','Subaquàtic','mantén premut · ×'+SUBV().toFixed(2).replace('.',',')):btn('sub','bFil','Filipina','només una!')}</div>`;
   else if(S.resp==='boto')h+=`<div class="r">${btn('air','bResp','Respirar','+aire, frena una mica')}</div>`;
-  h+=`<div class="r">${S.alt?btn('st','bE','Braç E')+btn('st','bD','Braç D'):btn('st','bB','Braçada')}</div>`;
-  const ab=`<div class="r">${btn('ab','bAb','Abandonar')}</div>`;
-  if(near){h+=!last?`<div class="r">${btn('wl','wV','Voltereta')+btn('wl','w1','Toc 1 mà')+btn('wl','w2','Toc 2 mans')+(ce==='esquena'?btn('wl','wE',"Toc d'esquena"):'')}</div>`+(trans()?`<div class="lab" style="text-align:center">Canvi d'estil: ${ce==='esquena'?"toca d'esquena":'toca amb les dues mans'}</div>`:''):`<div class="r">${btn('wl','f1','Toc de cara','1 mà')+btn('wl','f2','Toc de cara','2 mans')+btn('wl','fE',"Toc d'esquena")}</div>`}
-  h+=ab;
+  h+=`<div class="r">${S.alt?btn('st','bE','Braç E')+btn('st','bD','Braç D'):btn('st','bB','Braçada')+btn('st','bK','Cama')+(ce==='papa'?btn('st','bR','Recobrament'):'')}</div>`;
+  const circ=`<div class="r hc2">${btn('hc','hE','Mà E')+btn('hc','hD','Mà D')}</div><div class="lab" style="text-align:center">Toca amb les dues mans alhora: prem els dos cercles a la vegada</div>`;
+  if(near){if(S.dos)h+=circ;
+   else if(!last)h+=`<div class="r">${btn('wl','wV','Voltereta')+btn('wl','w1','Toc 1 mà')+(ce==='esquena'?btn('wl','wE',"Toc d'esquena"):'')}</div>`+(trans()?`<div class="lab" style="text-align:center">Canvi d'estil: toca d'esquena</div>`:'');
+   else h+=`<div class="r">${ce==='esquena'?btn('wl','fE',"Toc d'esquena",'mà E')+btn('wl','fD',"Toc d'esquena",'mà D')+btn('wl','fC','Toc de cara'):btn('wl','fE','Toc mà E')+btn('wl','fD','Toc mà D')}</div><div class="lab" style="text-align:center">Arribada: toca amb la mà contrària a l'última braçada</div>`}
  }
- $('ctl').innerHTML=h;
+ hp=null;$('ctl').innerHTML=h;['bB','bK','bR'].forEach(x=>{const e=$(x);if(e)e.dataset.k=x[1]});hint();
  const on=(id,f)=>{const e=$(id);if(e)e.addEventListener('pointerdown',ev=>{ev.preventDefault();f()})};
- on('bStart',start);on('bAb',()=>{if(state!=='race')return;state='end';dqR='aband';hold=false;say('Has abandonat','bad');offEnd(0);result();ck='';ctl()});on('bSortir',sortir);on('bFil',filipina);on('bResp',respirar);
- on('bE',()=>braz('E'));on('bD',()=>braz('D'));on('bB',()=>braz('B'));
- on('wV',()=>wallAct('volt'));on('w1',()=>wallAct('toc1'));on('w2',()=>wallAct('toc2'));
- on('wE',()=>wallAct('esq'));on('f1',()=>wallAct('toc1'));on('f2',()=>wallAct('toc2'));on('fE',()=>wallAct('esq'));
+ on('bStart',start);on('bSortir',sortir);on('bFil',filipina);on('bResp',respirar);
+ on('bE',()=>braz('E'));on('bD',()=>braz('D'));on('bB',()=>braz('B'));on('bK',()=>braz('K'));on('bR',()=>braz('R'));on('hE',()=>hand('E'));on('hD',()=>hand('D'));
+ on('wV',()=>wallAct('volt'));on('w1',()=>wallAct('toc1'));
+ on('wE',()=>wallAct('esq'));on('fE',()=>wallAct('hE'));on('fD',()=>wallAct('hD'));on('fC',()=>wallAct('cara'));
  const s=$('bSub');if(s){const up=()=>{hold=false;s.classList.remove('on')};
   s.addEventListener('pointerdown',ev=>{ev.preventDefault();hold=true;s.classList.add('on');try{s.setPointerCapture(ev.pointerId)}catch(e){}});
   ['pointerup','pointercancel','lostpointercapture'].forEach(x=>s.addEventListener(x,up));}
@@ -570,13 +615,18 @@ function ctl(){
 function xOf(dd){const L=Math.min(NLEN()-1,Math.floor(dd/25)),f=dd-L*25;const back=L%2===1;return{x:back?25-f:f,back:back}}
 const POSE={stream:[[41,8.6],[41,11.4]],a:[[39,5.5],[15,2.5]],b:[[15,2.5],[39,5.5]],f:[[39,5],[39,5]],o:[[16,2],[16,2]],ob:[[31,1],[31,1]]};
 function pose(i,m){const P2=POSE[m]||POSE.f,l=$('aL'+i),r=$('aR'+i);if(!l)return;l.setAttribute('x2',P2[0][0]);l.setAttribute('y2',P2[0][1]);r.setAttribute('x2',P2[1][0]);r.setAttribute('y2',20-P2[1][1])}
+// cames: n = normal, x = braça recollint (en X), w = braça obrint (patada), k = papallona (patada de dofí, peus junts)
+const LEG={n:[[2,7.4],[2,12.6]],x:[[4,13.5],[4,6.5]],w:[[4,2],[4,18]],k:[[8,9],[8,11]]};
+function legs(i,m){const L=LEG[m]||LEG.n,a=$('lL'+i),b=$('lR'+i),k=$('kS'+i);if(!a)return;a.setAttribute('x2',L[0][0]);a.setAttribute('y2',L[0][1]);b.setAttribute('x2',L[1][0]);b.setAttribute('y2',L[1][1]);k.setAttribute('opacity',m==='k'?.75:0)}
 function place(i,dd,sub){const e=$('s'+i);if(!e)return;const p=xOf(Math.min(dd,dist-0.001));e.style.left=`calc(${p.x/25*100}% )`;e.style.transform=p.back?'scaleX(-1)':'';e.classList.toggle('sub',!!sub)}
 function hud(){
- $('crono').textContent=fmt(t);$('dist').textContent=Math.floor(d)+' m';$('ofT').textContent='de '+dist;
+ $('bPau').classList.toggle('on',state==='race'||state==='ready');$('crono').textContent=fmt(t);$('dist').textContent=Math.floor(d)+' m';$('ofT').textContent='de '+dist;
  const sub=state==='race'&&(ph==='sub'||ph==='frz');
  place(ME-1,d,sub);pose(ME-1,sub||state!=='race'?'stream':pp);
+ {const sw=state==='race'&&ph==='swim',kd=now()-kickAt;legs(ME-1,!sw?'n':ce==='braza'?(kd<.25?'w':si===1?'x':'n'):ce==='papa'&&kd<.22?'k':'n')}
  const par=Math.floor(tv*S.r)%2;
- bots.forEach((b,i)=>{if(!b)return;const bd=state==='menu'||state==='ready'?0:botD(b,tv),bs=tv<b.r+1.6||(bd%25<6&&bd>20&&bd<dist),bk=segOf(bd);pose(i,bd>=dist||state==='menu'||state==='ready'?'stream':bs?'stream':ST[bk].alt?(par?'a':'b'):(par?'f':(bk==='braza'?'ob':'o')))});
+ bots.forEach((b,i)=>{if(!b)return;const bd=state==='menu'||state==='ready'?0:botD(b,tv),bs=tv<b.r+1.6||(bd%25<6&&bd>20&&bd<dist),bk=segOf(bd);const st=bd>=dist||state==='menu'||state==='ready'||bs;pose(i,st?'stream':ST[bk].alt?(par?'a':'b'):(par?'f':(bk==='braza'?'ob':'o')));
+  const u=((tv+b.ph)*ST[bk].r)%1;legs(i,st?'n':bk==='braza'?(u<.45?'x':u<.6?'w':'n'):bk==='papa'?((u*2)%1<.2?'k':'n'):'n')});
  bots.forEach((b,i)=>{if(b)place(i,state==='menu'||state==='ready'?0:botD(b,tv),false)});
  const fw=fromWall();
  let rt='&nbsp;';
@@ -586,7 +636,8 @@ function hud(){
  const wdd=wallAt()-d,G=$('gauge'),nearG=state==='race'&&(ph==='sub'||ph==='swim')&&wdd<4;
  G.classList.toggle('on',nearG);
  if(nearG){const sc=x=>Math.min(100,x/4*100)+'%',w=W(),last=len===NLEN()-1,volt=!last&&!S.dos&&!trans();
-  const c=volt?0.8:0,pl=Math.max(0,c-w),ph2=c+w,gl=Math.max(0,c-w*3),gh=volt?c+w*3:0.6;
+  const c=volt?0.8:TC,pl=Math.max(0,c-w),ph2=c+w,gl=volt?Math.max(0,c-w*3):pl,gh=volt?c+w*3:0.6;
+  $('gr').style.left='0';$('gr').style.width=volt?sc(Math.max(0,c-w*3)):sc(pl);
   $('gz').style.left=sc(gl);$('gz').style.width=`calc(${sc(gh)} - ${sc(gl)})`;
   $('gp').style.left=sc(pl);$('gp').style.width=`calc(${sc(ph2)} - ${sc(pl)})`;
   $('gm').style.left=sc(wdd);$('gl').textContent=wdd.toFixed(1).replace('.',',')+' m · '+(volt?'voltereta':last?'arribada':trans()?"canvi d'estil":'toc');}
@@ -597,6 +648,7 @@ function hud(){
 let prev=now();
 function loop(){
  const n=now();let dt=Math.min(.05,n-prev);prev=n;
+ if(paused){requestAnimationFrame(loop);return}
  if(state==='ready'&&n>=signalAt){state='race';ph='block';t=0;tv=0;say('PIT!','good');beep(990,.18);ck='';}
  if(state==='race'){
   t+=dt;
@@ -615,22 +667,42 @@ function loop(){
    d+=v*dt;
   }
   if(state==='race'&&d>=wallAt()){d=wallAt();v=0}
+  if(state==='race'&&hp&&now()-hp.t0>HW){hp=null;wallAct('toc1')}
   if(state==='race')ctl();
  tv=t;
  }else if(state==='end'){tv+=dt}
  hud();requestAnimationFrame(loop);
 }
+// PAUSA (Jaime 5/12/2026): botó a dalt; abandonar demana confirmació
+let paused=false,pauAt=0;
+function aband(){if(state!=='race'&&state!=='ready')return;state='end';dqR='aband';hold=false;say('Has abandonat','bad');offEnd(0);result();ck='';ctl()}
+function pauDraw(){$('pSo').setAttribute('aria-checked',AJ.so);$('pVib').setAttribute('aria-checked',AJ.vib);$('pRei').hidden=!!OFF;$('pauCt').textContent=OFF?'Comptarà com un intent abandonat de la competició.':'La prova comptarà com a abandonada.'}
+function pausar(){if(paused||(state!=='race'&&state!=='ready'))return;paused=true;pauAt=now();hold=false;const s=$('bSub');if(s)s.classList.remove('on');
+ $('pauM').hidden=false;$('pauC').hidden=true;pauDraw();$('pau').hidden=false}
+function seguir(){if(!paused)return;const dl=now()-pauAt;paused=false;signalAt+=dl;lastTap+=dl;kickAt+=dl;if(hp)hp.t0+=dl;prev=now();$('pau').hidden=true}
+$('bPau').onclick=pausar;$('pCont').onclick=seguir;$('pNo').onclick=seguir;
+$('pAb').onclick=()=>{$('pauM').hidden=true;$('pauC').hidden=false};
+$('pSi').onclick=()=>{paused=false;$('pau').hidden=true;aband()};
+$('pRei').onclick=()=>{if(OFF)return;paused=false;$('pau').hidden=true;state='menu';start()};
+$('pSo').onclick=()=>{AJ.so=!AJ.so;saveAJ();drawAJ();pauDraw()};
+$('pVib').onclick=()=>{AJ.vib=!AJ.vib;saveAJ();drawAJ();pauDraw()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pausar()});
 const inTxt=e=>{const g=e.target;return g&&(g.tagName==='INPUT'||g.tagName==='TEXTAREA'||g.tagName==='SELECT'||g.isContentEditable)};
 const subOn=o=>{hold=o;const s=$('bSub');if(s)s.classList.toggle('on',o)};
 document.addEventListener('keydown',e=>{if(document.body.dataset.scr==='inici')return;if(e.repeat||inTxt(e)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(paused){if(k==='Escape'||k==='p'){e.preventDefault();if(!$('pauC').hidden){$('pauM').hidden=false;$('pauC').hidden=true}else seguir()}return}
+ if((k==='Escape'||k==='p')&&(state==='race'||state==='ready')){e.preventDefault();pausar();return}
  if(k===' '){e.preventDefault();if(state==='menu'||state==='end')start();else sortir();return}
  if(k.startsWith('Arrow'))e.preventDefault();
- if(k==='ArrowLeft')braz('E');if(k==='ArrowRight')braz('D');if(k==='ArrowUp')braz('B');if(k==='ArrowDown'&&S.resp==='boto')respirar();
+ if(SEQ[ce]){if(k==='ArrowUp')braz('B');if(k==='ArrowRight')braz('K');if(k==='ArrowLeft')braz('R')}else{if(k==='ArrowLeft')braz('E');if(k==='ArrowRight')braz('D')}
+ if(k==='ArrowDown'&&S.resp==='boto')respirar();
  if(state!=='race')return;
  if(k==='s'&&ph==='sub'&&S.sub)subOn(true);
  if(k==='f'&&!S.sub)filipina();
- if(k==='v')wallAct('volt');if(k==='1')wallAct('toc1');if(k==='2')wallAct('toc2');if(k==='e')wallAct('esq');
- if(k==='Escape'){state='end';dqR='aband';subOn(false);say('Has abandonat','bad');result();ck='';ctl()}});
+ const nw=wallAt()-d<5,lst=len===NLEN()-1;
+ if(k==='z'||k==='m'){const sd=k==='z'?'E':'D';if(nw&&S.dos)hand(sd);else if(nw&&lst)wallAct('h'+sd)}
+ if(k==='v')wallAct('volt');if(k==='1'&&!lst)wallAct('toc1');if(k==='e'&&!lst)wallAct('esq');if(k==='c'&&lst)wallAct('cara');
+});
 document.addEventListener('keyup',e=>{if((e.key||'').toLowerCase()==='s')subOn(false)});
 window.addEventListener('blur',()=>subOn(false));
 function weekF(){const ses=TR.reduce((a,x)=>a+P[x[0]],0),c=TR.reduce((a,x)=>a+P[x[0]]*COST[x[0]],0);return{ses:ses,c:c,f:Math.max(0,Math.min(100,F+c-FREC-FDES*(10-ses)))}}
