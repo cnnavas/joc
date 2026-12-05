@@ -72,6 +72,25 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .sw2[aria-checked=true]{background:var(--y)}.sw2[aria-checked=true]::after{left:27px}
 .aj input[type=range]{width:150px;accent-color:#c99a00}
 .aj input[type=range]:disabled{opacity:.4}
+/* LA MEVA FITXA (v5.4) */
+.fh{display:flex;align-items:center;gap:12px;background:var(--y);color:#111;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.fh .cv{width:64px;height:64px;flex:none}
+.fh .nm{flex:1;line-height:1.15}.fh .nm b{font:700 28px/1 "Barlow Condensed",sans-serif;display:block}.fh .nm span{font-size:14px;font-weight:600}
+.fh button{background:#111;color:var(--y);border:0;border-radius:10px;min-height:44px;padding:0 12px;font-weight:600}
+.fe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.fe>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.fe .t{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.fe .t b{color:var(--ink)}
+.fe .bb{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 4px}.fe .bb i{display:block;height:100%}
+.fe small{font-size:12px;color:var(--mut)}.fe .off{opacity:.55}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.fc h3{font:700 22px/1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+.fq{display:grid;grid-template-columns:92px minmax(0,1fr) 30px 30px;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.fq .bb{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.fq .bb i{display:block;height:100%;background:var(--y)}
+.fq .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.fq .d{text-align:right;font-size:12px}
+.fm{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.fm th,.fm td{padding:5px 2px;text-align:center;border-bottom:1px solid var(--line)}.fm th:first-child,.fm td:first-child{text-align:left}
+.fm .x{color:var(--mut)}
+.fc .nt{font-size:12px;color:var(--mut);margin:6px 0 0}
 .ver{text-align:center;font-size:12px;color:var(--mut);margin-top:14px}
 </style>
 <section id="inici" class="ini">
@@ -81,6 +100,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
   <div class="who" id="iWho"></div>
   <button class="mb y" data-go="ind">🏊 Individual<small>Carrera ràpida: tria estil, distància i rivals, i neda.</small></button>
   <button class="mb k" data-go="his">⭐ Mode història<small>El teu nedador: entrena, competeix i fes la temporada.</small></button>
+  <button class="mb" data-go="fit">👤 El meu nedador<small>La teva fitxa: gorro, qualitats, estat i millors marques.</small></button>
   <button class="mb" data-go="mul">👥 Multijugador<small>1 contra 1, relleus i rànquing amb els companys.</small></button>
   <button class="mb" data-go="aju">⚙️ Ajustos<small>So, volum i vibració.</small></button>
  </div>
@@ -91,6 +111,11 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
   <button class="mb" disabled><span class="pr">Properament</span>1 contra 1<small>Neda contra el fantasma d'un company (la seva millor cursa).</small></button>
   <button class="mb" disabled><span class="pr">Properament</span>Relleus<small>4×50: tu i tres companys, amb el relleu ben fet.</small></button>
   <button class="mb" disabled><span class="pr">Properament</span>Rànquing del club<small>Les millors marques de cada prova, només amb àlies.</small></button>
+ </div>
+ <div id="iFit" class="ipan" hidden>
+  <button class="back" data-go="menu">← Tornar</button>
+  <h2>La meva fitxa</h2>
+  <div id="fitBody"></div>
  </div>
  <div id="iAju" class="ipan" hidden>
   <button class="back" data-go="menu">← Tornar</button>
@@ -103,7 +128,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v5.3</div>
+ <div class="ver">Prototip v5.4</div>
 </section>
 
 <style>
@@ -115,7 +140,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .chips button[aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:#fff}
 .lab{font-size:12px;color:var(--mut);margin:4px 0 3px}
 </style>
-<div class="top"><button class="back" id="bMenu">← Menú</button><h1 id="tMode" style="flex:1">Individual</h1><span>v5.3</span></div>
+<div class="top"><button class="back" id="bMenu">← Menú</button><h1 id="tMode" style="flex:1">Individual</h1><span>v5.4</span></div>
 <style>
 .pf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .pf .row{display:flex;align-items:center;gap:10px}
@@ -648,7 +673,23 @@ function goScr(g){const busy=state==='race'||state==='ready';if(busy)return;
  if(g==='ind'||g==='his'){document.body.dataset.scr='joc';document.body.dataset.mode=g;$('tMode').textContent=g==='ind'?'Individual':'Mode història';
   if(g==='ind'&&OFF){OFF=null}drawPF();reset();window.scrollTo({top:0});return}
  if(OFF)OFF=null;
- document.body.dataset.scr='inici';document.body.dataset.sub=g;$('iMenu').hidden=g!=='menu';$('iMul').hidden=g!=='mul';$('iAju').hidden=g!=='aju';drawIni();drawAJ();window.scrollTo({top:0})}
+ document.body.dataset.scr='inici';document.body.dataset.sub=g;$('iMenu').hidden=g!=='menu';$('iFit').hidden=g!=='fit';if(g==='fit')drawFit();$('iMul').hidden=g!=='mul';$('iAju').hidden=g!=='aju';drawIni();drawAJ();window.scrollTo({top:0})}
+// LA MEVA FITXA (disseny aprovat per Jaime 5/12/2026). Energia, humor, monedes i material arribaran amb l'entrenament dia a dia.
+const Q9=[['vel','Velocitat'],['res','Resistència'],['lac','Làctic'],['tec','Tècnica'],['sor','Sortida'],['vir','Viratge'],['sub','Subaquàtic'],['for','Força'],['flx','Flexibilitat']];
+function drawFit(){const el=$('fitBody');
+ if(!PF){el.innerHTML=`<div class="fc"><h3>Encara no tens nedador</h3><p class="nt" style="font-size:14px">Crea'l amb un àlies i el teu gorro. Només es veurà l'àlies i el club.</p><button class="mb y" id="fitNou" style="margin:10px 0 0">Crear el meu nedador</button></div>`;
+  $('fitNou').onclick=()=>goScr('ind');return}
+ const fc=F<45?'var(--ok)':F<70?'var(--y)':'var(--red)';
+ const st=(n,v,w,c,t,off)=>`<div class="${off?'off':''}"><div class="t"><span>${n}</span><b>${v}</b></div><div class="bb"><i style="width:${w}%;background:${c}"></i></div><small>${t}</small></div>`;
+ const b=best(),H=[25,50,100,200,400];
+ el.innerHTML=`<div class="fh"><span class="cv">${capSVG(PF)}</span><div class="nm"><b>${esc(PF.alias)}</b><span>${CLUB} · Temporada ${SEA.n} · Setmana ${Math.min(WK+1,NW)}</span></div><button id="fitEd">Editar</button></div>
+ <div class="fe">${st('Fatiga',Math.round(F),F,fc,fName())}${st('Energia del dia','–',0,'var(--ok)','Properament',1)}${st('Humor','–',0,'#4aa3e8','Properament',1)}${st('Monedes','–',0,'var(--y)','Properament',1)}</div>
+ <div class="fc"><h3>Qualitats</h3>${Q9.map(x=>{const v=Q[x[0]]==null?40:Q[x[0]],dl=DLT[x[0]]||0;return `<div class="fq"><span>${x[1]}</span><span class="bb"><i style="width:${v}%"></i></span><span class="n">${Math.round(v)}</span><span class="d" style="color:${dl>0?'var(--ok)':dl<0?'var(--red)':'var(--mut)'}">${dl>0?'+'+dl:dl<0?dl:'·'}</span></div>`}).join('')}
+ <p class="nt">De 10 a 100. La columna de la dreta és el canvi de l'última setmana d'entrenament. Força i Flexibilitat s'entrenaran amb l'entrenament dia a dia.</p></div>
+ <div class="fc"><h3>Millors marques (piscina 25 m)</h3><table class="fm"><tr><th></th>${H.map(d=>`<th>${d}</th>`).join('')}</tr>${EST.map(e=>`<tr><td><b>${nomE(e)}</b></td>${H.map(d=>DOK[e].includes(d)?`<td class="${b[e+'_'+d]?'':'x'}">${b[e+'_'+d]?fmt(b[e+'_'+d]):'–'}</td>`:'<td class="x">·</td>').join('')}</tr>`).join('')}</table>
+ <p class="nt">«–» encara no l'has nedada · «·» aquesta prova no existeix.</p></div>
+ <div class="fc off" style="opacity:.6"><h3>Material i botiga</h3><p class="nt" style="font-size:14px">Properament: pales, aletes i tub (per sempre), ulleres i banyador ràpid (es gasten), comprats amb monedes.</p></div>`;
+ $('fitEd').onclick=()=>{pfEdit=true;goScr('ind')}}
 $('inici').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goScr(b.dataset.go));
 $('bMenu').onclick=()=>{if(state==='race'||state==='ready'){say('Acaba o abandona la cursa abans de tornar al menú','bad');return}goScr('menu')};
 loadPF();drawPF();loadQ();drawQ();drawChips();drawPool();lligaBtn();reset();loop();goScr('menu');
