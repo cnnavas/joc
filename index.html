@@ -50,7 +50,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ini .who,.mb{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .ini .who{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14px}
-.ini .who .capd{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none}
+.ini .who .capd{width:30px;height:30px;border-radius:50%;flex:none;display:block;overflow:hidden}
 .ini .who b{font:700 19px/1.1 "Barlow Condensed",sans-serif;display:block}
 .ini .who span{color:var(--mut)}
 .mb{display:block;width:100%;text-align:left;border:0;border-radius:14px;padding:14px 16px;margin-bottom:10px;min-height:72px;font:700 24px/1.1 "Barlow Condensed",sans-serif;background:var(--card);border:1.5px solid var(--line)}
@@ -103,7 +103,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v5.2</div>
+ <div class="ver">Prototip v5.3</div>
 </section>
 
 <style>
@@ -115,14 +115,19 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .chips button[aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:#fff}
 .lab{font-size:12px;color:var(--mut);margin:4px 0 3px}
 </style>
-<div class="top"><button class="back" id="bMenu">← Menú</button><h1 id="tMode" style="flex:1">Individual</h1><span>v5.2</span></div>
+<div class="top"><button class="back" id="bMenu">← Menú</button><h1 id="tMode" style="flex:1">Individual</h1><span>v5.3</span></div>
 <style>
 .pf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .pf .row{display:flex;align-items:center;gap:10px}
 .pf .who{flex:1;line-height:1.2}
 .pf .who b{font:700 20px/1.1 "Barlow Condensed",sans-serif;display:block}
 .pf .who span{font-size:13px;color:var(--mut)}
-.pf .capd{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);flex:none}
+.pf .capd{width:34px;height:34px;border-radius:50%;flex:none;display:block;overflow:hidden}
+.pf .capv{width:96px;height:96px;margin:2px auto 0}
+.pf .pats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pf .pats button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;min-height:44px;color:inherit}
+.pf .pats button svg{width:34px;height:34px}
+.pf .pats button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .pf button.lnk{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:40px;padding:0 12px;font-weight:600;font-size:14px}
 .pf h2{font:700 20px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px}
 .pf p{margin:0 0 8px;font-size:13px;color:var(--mut)}
@@ -130,8 +135,9 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .pf input{width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px}
 .pf .al{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .pf .caps{display:flex;flex-wrap:wrap;gap:6px}
-.pf .caps button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;outline:1px solid var(--line)}
+.pf .caps button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;outline:1px solid var(--line)}
 .pf .caps button[aria-pressed=true]{border-color:var(--ink)}
+.pf .club{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px}.pf .club span{font-size:12px;color:var(--mut)}
 .pf .err{color:var(--red);font-size:13px;min-height:18px;margin-top:4px}
 .pf .ok{margin-top:6px;width:100%;min-height:46px;border:0;border-radius:10px;background:var(--pool);color:#fff;font-weight:600}
 </style>
@@ -257,6 +263,8 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 <li><b>Barra de la paret:</b> a prop de la paret apareix una barra amb la distància. Prem el viratge o l'arribada quan la marca sigui a la zona verda: <b>perfect!</b> A la groga perds una mica; fora, molt.</li><li><b>Viratge:</b> braça i papallona, toc amb les dues mans alhora. Lliure i esquena, voltereta: el punt perfect és a 0,8 m de la paret (la zona verda s'eixampla entrenant viratges); més lluny de 1,6 m no la pots fer.</li>
 <li><b>Teclat:</b> espai = començar / sortir · ← → = braç esquerre i dret · ↑ = braçada (braça i papallona) · ↓ = respirar · S (mantenir) = subaquàtic · F = filipina · V = voltereta · 1 / 2 = toc amb 1 o 2 mans · E = toc d'esquena · Esc = abandonar.</li>
 <li><b>Arribada:</b> braça i papallona, dues mans; esquena, d'esquena; lliure, com vulguis.</li>
+<li><b>Proves:</b> lliure de 25 a 400 m; esquena, braça i papallona fins a 200 m; estils 100, 200 i 400 m.</li>
+<li><b>Estils:</b> cada quart de la prova un estil, en aquest ordre: <b>papallona, esquena, braça i lliure</b>. Comences amb salt de palanca. En cada <b>canvi d'estil</b> has d'acabar com en l'arribada de l'estil que deixes: papallona → esquena, toc amb les <b>dues mans</b>; esquena → braça, toc <b>d'esquena</b> (panxa amunt) i després gires; braça → lliure, toc amb les <b>dues mans</b>. Una voltereta en un canvi és desqualificació. Dins de cada estil, els viratges són els del seu estil.</li>
 </ul>
 </details>
 
@@ -269,6 +277,13 @@ const ST={
  braza:{n:'Braça',base:1.45,k:1.25,r:1.0,alt:false,sub:false,dos:true,resp:'brac'},
  papa:{n:'Papallona',base:1.72,k:1.3,r:1.1,alt:false,sub:true,dos:true,resp:'boto'}
 };
+// PROVES (reglament): papallona, esquena i braça fins a 200 m; 400 m només lliure i estils.
+// Estils individuals: 100, 200 i 400 m, en l'ordre papallona, esquena, braça, lliure.
+const EST=['lliure','esquena','braza','papa','estils'];
+const IMO=['papa','esquena','braza','lliure'];
+const DOK={lliure:[25,50,100,200,400],esquena:[25,50,100,200],braza:[25,50,100,200],papa:[25,50,100,200],estils:[100,200,400]};
+const nomE=k=>k==='estils'?'Estils':ST[k].n;
+function rProva(camp){const e=pick(EST);let ds=DOK[e];if(camp)ds=ds.filter(x=>x>=50&&x<=200);return{est:e,dist:pick(ds)}}
 let perf=0,pp='f';
 const TR=[['vel','Velocitat','Entreno de velocitat'],['res','Resistència','Aeròbic'],['lac','Làctic','Sèries làctiques'],['tec','Tècnica','Tècnica i drills'],['sor','Sortida','Sortides'],['vir','Viratge','Viratges'],['sub','Subaquàtic','Subaquàtic']];
 let Q={},P={},WK=0,DLT={},F=0,SEA=null,OFF=null;
@@ -276,8 +291,9 @@ let Q={},P={},WK=0,DLT={},F=0,SEA=null,OFF=null;
 const NW=12,CW=[3,6,9,12],CLV=[1.0,1.04,1.08,1.13],PTS=[10,8,6,5,4,3,2,1];
 const COST={vel:7,res:5,lac:8,tec:3,sor:3,vir:3,sub:4},FREC=12,FDES=6,FRACE=6;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-function newSea(n){return{n:n,cal:CW.map((w,i)=>({w:w,nm:i===CW.length-1?'Campionat':'Jornada '+(i+1),est:pick(Object.keys(ST)),dist:pick(i===CW.length-1?[50,100,200]:DIST),lv:CLV[i]+0.03*(n-1),done:false}))}}
-function loadQ(){try{const o=JSON.parse(localStorage.getItem('cnnNed')||'null');if(o){Q=o.Q;if(o.SEA){WK=o.WK||0;F=o.F||0;SEA=o.SEA}}}catch(e){}TR.forEach(x=>{if(Q[x[0]]==null)Q[x[0]]=40;P[x[0]]=0});if(!SEA){SEA=newSea(1);WK=0;F=0}}
+function newSea(n){return{n:n,cal:CW.map((w,i)=>{const p=rProva(i===CW.length-1);return{w:w,nm:i===CW.length-1?'Campionat':'Jornada '+(i+1),est:p.est,dist:p.dist,lv:CLV[i]+0.03*(n-1),done:false}})}}
+function loadQ(){try{const o=JSON.parse(localStorage.getItem('cnnNed')||'null');if(o){Q=o.Q;if(o.SEA){WK=o.WK||0;F=o.F||0;SEA=o.SEA}}}catch(e){}TR.forEach(x=>{if(Q[x[0]]==null)Q[x[0]]=40;P[x[0]]=0});if(!SEA){SEA=newSea(1);WK=0;F=0}
+ SEA.cal.forEach(c=>{if(!c.done&&!(c.tr&&c.tr.length)&&!(DOK[c.est]||[]).includes(c.dist)){const p=rProva(c.nm==='Campionat');c.est=p.est;c.dist=p.dist}})}
 function saveQ(){try{localStorage.setItem('cnnNed',JSON.stringify({Q:Q,WK:WK,F:F,SEA:SEA}))}catch(e){}}
 const pend=()=>SEA.cal.find(c=>c.w===WK&&!c.done);
 const NT=3,ntr=c=>c&&c.tr?c.tr.length:0;
@@ -298,37 +314,66 @@ const ME=4,NL=8;
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // PERFIL (disseny §9): només àlies, color del gorro i club. Mai nom real ni dades personals.
-const CAPS=['#F2C230','#d93a2b','#1e4fa0','#2f9e5a','#111111','#8e5bd6','#ff8a00','#e8eef3'];
+// GORROS (Jaime 5/12/2026): color principal + color dels detalls + disseny. Més endavant, alguns es podran comprar amb monedes.
+const COLS=[['#F2C230','Groc CN Navàs'],['#111111','Negre'],['#f4f4f4','Blanc'],['#e6ff00','Groc fluor'],['#a8d86e','Verd pistatxo'],['#ff1f8e','Rosa fúcsia'],['#c9a227','Daurat'],['#9aa4ad','Platejat'],['#1e4fa0','Blau'],['#d93a2b','Vermell'],['#8e5bd6','Lila'],['#ff8a00','Taronja'],['#1fb5ad','Turquesa']];
+const PATS=[['llis','Llis'],['ratlla','Ratlla'],['franges','Franges'],['quadres','Quadres'],['punts','Punts'],['estrelles','Estrelles'],['llamps','Llamps'],['ones','Ones']];
+const CLUB='CN Navàs';
+const STAR='0,-7 2,-2 7,-2 3,1.5 4.5,7 0,3.5 -4.5,7 -3,1.5 -7,-2 -2,-2',LLAMP='1,-10 -6,1 -1,1 -3,10 6,-2 1,-2 4,-10';
+function capArt(p,k){let o='';
+ if(p==='ratlla')o=`<rect x="0" y="27" width="64" height="10" fill="${k}"/>`;
+ else if(p==='franges')for(let x=3;x<64;x+=12)o+=`<rect x="${x}" y="0" width="5" height="64" fill="${k}"/>`;
+ else if(p==='quadres')for(let r=0;r<7;r++)for(let c=0;c<7;c++){if((r+c)%2===0)o+=`<rect x="${c*10}" y="${r*10}" width="10" height="10" fill="${k}"/>`}
+ else if(p==='punts')for(let r=0;r<6;r++)for(let c=0;c<6;c++)o+=`<circle cx="${c*12+(r%2?12:6)}" cy="${r*12+6}" r="3" fill="${k}"/>`;
+ else if(p==='estrelles')[[18,18],[44,20],[31,38],[13,44],[50,46]].forEach(q=>o+=`<polygon points="${STAR}" transform="translate(${q[0]} ${q[1]})" fill="${k}"/>`);
+ else if(p==='llamps')[[20,28],[44,34]].forEach(q=>o+=`<polygon points="${LLAMP}" transform="translate(${q[0]} ${q[1]}) scale(1.4)" fill="${k}"/>`);
+ else if(p==='ones')[16,32,48].forEach(y=>o+=`<path d="M-4 ${y} q8 -7 16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="${k}" stroke-width="4"/>`);
+ return o}
+let capN=0;
+function capSVG(c,at){const n=++capN;return `<svg viewBox="0 0 64 64" ${at||'width="100%" height="100%"'} aria-hidden="true"><defs><clipPath id="cp${n}"><circle cx="32" cy="32" r="31"/></clipPath></defs><g clip-path="url(#cp${n})"><rect width="64" height="64" fill="${c.cap}"/>${capArt(c.pat,c.cap2)}</g><circle cx="32" cy="32" r="30.5" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="2"/></svg>`}
 const ALIAS_RE=/^[A-Za-zÀ-ÿ·0-9 _-]{3,16}$/;
 let PF=null,pfEdit=false;
-function loadPF(){try{PF=JSON.parse(localStorage.getItem('cnnPerfil')||'null')}catch(e){PF=null}}
+function loadPF(){try{PF=JSON.parse(localStorage.getItem('cnnPerfil')||'null')}catch(e){PF=null}
+ if(PF){PF.club=CLUB;const ok=k=>COLS.some(x=>x[0]===k);if(!ok(PF.cap))PF.cap=COLS[0][0];if(!ok(PF.cap2))PF.cap2=PF.cap===COLS[1][0]?COLS[0][0]:COLS[1][0];if(!PATS.some(x=>x[0]===PF.pat))PF.pat=PF.cap===PF.cap2?'llis':'ratlla';savePF()}}
 function savePF(){try{localStorage.setItem('cnnPerfil',JSON.stringify(PF))}catch(e){}}
 const myName=()=>PF?PF.alias:'Tu';
-const myClub=()=>PF?PF.club:'CN Navàs';
+const myClub=()=>CLUB;
 const myCap=()=>PF?PF.cap:'#F2C230';
 function randAlias(){const a=['Dofí','Tauró','Llampec','Foca','Orca','Coet','Onada','Marsopa','Tritó','Pop'],b=['Groc','Blau','Veloç','Valent','Fugaç','Elèctric','Tranquil','Salvatge'];return a[Math.floor(Math.random()*a.length)]+' '+b[Math.floor(Math.random()*b.length)]+' '+(10+Math.floor(Math.random()*90))}
 function drawPF(){const el=$('perfil');
- if(PF&&!pfEdit){el.innerHTML=`<div class="row"><span class="capd" style="background:${esc(PF.cap)}"></span><div class="who"><b>${esc(PF.alias)}</b><span>${esc(PF.club)}</span></div><button class="lnk" id="pfE">Editar perfil</button></div>`;
+ if(PF&&!pfEdit){el.innerHTML=`<div class="row"><span class="capd">${capSVG(PF)}</span><div class="who"><b>${esc(PF.alias)}</b><span>${esc(PF.club)}</span></div><button class="lnk" id="pfE">Editar perfil</button></div>`;
   $('pfE').onclick=()=>{if(state==='race'||state==='ready')return;pfEdit=true;drawPF()};return}
- const cur=PF||{alias:'',cap:CAPS[0],club:'CN Navàs'};let cap=cur.cap;
+ const cur=PF?Object.assign({},PF):{alias:'',cap:COLS[0][0],cap2:COLS[1][0],pat:'ratlla'};
+ const sw=(id,k)=>`<div class="caps" id="${id}">${COLS.map(c=>`<button type="button" data-k="${c[0]}" style="background:${c[0]}" aria-label="${c[1]}" title="${c[1]}" aria-pressed="${c[0]===cur[k]}"></button>`).join('')}</div>`;
  el.innerHTML=`<h2>${PF?'Edita el teu perfil':'Crea el teu nedador'}</h2>
 <p>Els altres només veuran el teu <b>àlies</b> i el teu <b>club</b>. No hi posis el teu nom real, ni cognoms, ni dades personals.</p>
 <label for="pfA">Àlies (3–16 lletres o números)</label>
 <div class="al"><input id="pfA" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(cur.alias)}" placeholder="p. ex. Dofí Groc 27"><button class="lnk" id="pfR" type="button">🎲 Un a l'atzar</button></div>
-<label>Color del gorro</label>
-<div class="caps" id="pfC">${CAPS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Gorro ${c}" aria-pressed="${c===cap}"></button>`).join('')}</div>
-<label for="pfK">Club</label>
-<input id="pfK" maxlength="24" autocomplete="off" value="${esc(cur.club)}">
+<label>El teu gorro</label>
+<div class="capv" id="pfV"></div>
+<label>Color del gorro</label>${sw('pfC1','cap')}
+<label>Color dels detalls</label>${sw('pfC2','cap2')}
+<label>Disseny</label><div class="pats" id="pfP"></div>
+<label>Club</label>
+<div class="club"><b>${CLUB}</b><span>fix, no es pot canviar</span></div>
 <div class="err" id="pfErr" aria-live="polite"></div>
 <button class="ok" id="pfOk" type="button">Desar perfil</button>`;
  $('pfR').onclick=()=>{$('pfA').value=randAlias()};
- $('pfC').querySelectorAll('button').forEach(b=>b.onclick=()=>{cap=b.dataset.c;$('pfC').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('pfOk').onclick=()=>{const a=$('pfA').value.trim().replace(/\s+/g,' '),k=$('pfK').value.trim().replace(/\s+/g,' ');
+ const upd=()=>{$('pfV').innerHTML=capSVG(cur);
+  [['pfC1','cap'],['pfC2','cap2']].forEach(z=>$(z[0]).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur[z[1]])));
+  $('pfP').innerHTML=PATS.map(q=>`<button type="button" data-p="${q[0]}" aria-pressed="${q[0]===cur.pat}">${capSVG({cap:cur.cap,cap2:cur.cap2,pat:q[0]})}<span>${q[1]}</span></button>`).join('');
+  $('pfP').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.pat=b.dataset.p;upd()})};
+ [['pfC1','cap'],['pfC2','cap2']].forEach(z=>$(z[0]).querySelectorAll('button').forEach(b=>b.onclick=()=>{cur[z[1]]=b.dataset.k;upd()}));
+ upd();
+ $('pfOk').onclick=()=>{const a=$('pfA').value.trim().replace(/\s+/g,' ');
   if(!ALIAS_RE.test(a)){$('pfErr').textContent="L'àlies ha de tenir de 3 a 16 caràcters: lletres, números, espais, - o _.";return}
-  if(k.length<2){$('pfErr').textContent='Escriu el nom del club.';return}
-  PF={alias:a,cap:cap,club:k};savePF();pfEdit=false;drawPF();drawPool();reset();say(`Hola, ${a}! Ja pots nedar`,'good')};
+  PF={alias:a,cap:cur.cap,cap2:cur.cap2,pat:cur.pat,club:CLUB};savePF();pfEdit=false;drawPF();drawPool();reset();say(`Hola, ${a}! Ja pots nedar`,'good')};
 }
-let est='lliure',S=ST[est],dist=50,niv='Igual';
+let est='lliure',ce='lliure',S=ST[ce],dist=50,niv='Igual';
+// ce = estil que es neda ara (a estils canvia cada quart de prova)
+const segOf=dd=>{if(est!=='estils')return est;const n=dist/100;return IMO[Math.min(3,Math.floor(Math.min(dd,dist-0.001)/25/n))]};
+function setEst(x){est=x;if(!DOK[x].includes(dist))dist=DOK[x].reduce((a,b)=>Math.abs(b-dist)<Math.abs(a-dist)?b:a);ce=segOf(0);S=ST[ce]}
+const baseOf=()=>est==='estils'?IMO.reduce((a,k)=>a+ST[k].base,0)/4:ST[est].base;
+const trans=()=>est==='estils'&&len<NLEN()-1&&segOf((len+1)*25)!==ce;
 let tv=0,state='menu',ph='',t=0,d=0,v=0,len=0,air=100,en=100,hold=false,lastSide='',lastTap=0,frz=0,fv=0,pushV=0,signalAt=0,react=0,splits=[],subM=[],pulls=0,ac=null,ck='',dqR='',bots=[],fin=0,qs=1;
 const NLEN=()=>dist/25;
 const fmt=x=>{x=Math.max(0,x);const m=Math.floor(x/60),s=(x-m*60).toFixed(2).replace('.',',');return m?m+':'+(x-m*60<10?'0':'')+s:s};
@@ -339,21 +384,21 @@ function saveBest(tm){try{const b=best();if(!b[BK()]||tm<b[BK()]){b[BK()]=tm;loc
 function beep(f,dur){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.value=.15*AJ.vol/70;if(!AJ.so||!AJ.vol)return;o.start();o.stop(ac.currentTime+dur)}catch(e){}}
 function say(t,c){const m=$('msg');m.textContent=t;m.className='msg'+(c?' '+c:'')}
 
-function chips(id,list,cur,set){$(id).innerHTML=list.map(k=>`<button data-v="${k}" aria-pressed="${String(k)===String(cur)}">${ST[k]?ST[k].n:(typeof k==='number'?k+' m':k)}</button>`).join('');
+function chips(id,list,cur,set){$(id).innerHTML=list.map(k=>`<button data-v="${k}" aria-pressed="${String(k)===String(cur)}">${EST.includes(k)?nomE(k):(typeof k==='number'?k+' m':k)}</button>`).join('');
  $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{if(state==='race'||state==='ready'||OFF)return;set(b.dataset.v);drawChips();reset()})}
-function drawChips(){chips('cEst',Object.keys(ST),est,x=>{est=x;S=ST[x]});chips('cDist',DIST,dist,x=>dist=+x);chips('cNiv',Object.keys(NIV),niv,x=>niv=x)}
+function drawChips(){chips('cEst',EST,est,x=>setEst(x));chips('cDist',DOK[est],dist,x=>dist=+x);chips('cNiv',Object.keys(NIV),niv,x=>niv=x)}
 
 function drawPool(){
  let h='';for(let i=0;i<NL;i++)h+=`<div class="ln${i+1===ME?' me':''}" style="top:${i*29}px"><span class="no">${i+1}</span></div>`;
  h+=`<div class="flag" style="left:20%"></div><div class="flag" style="left:80%"></div><div class="mk" style="left:60%"></div><div class="mk" style="left:40%"></div><div class="wall" style="left:0"></div><div class="wall" style="right:0"></div>`;
  for(let i=0;i<NL;i++){const me=i+1===ME;const cap=me?myCap():['#e8eef3','#d93a2b','#2f9e5a','#111','#8e5bd6','#ff8a00','#29b6c9','#e8eef3'][i],suit=me?'#14304f':'#222';
-  h+=`<svg class="sw" id="s${i}" viewBox="0 0 44 20" aria-hidden="true" style="top:${i*29+14}px"><g stroke="${me?'#f0c29d':'#d9a985'}" stroke-width="2.6" stroke-linecap="round"><line x1="13" y1="8.6" x2="2" y2="7.4"/><line x1="13" y1="11.4" x2="2" y2="12.6"/><line id="aL${i}" x1="25" y1="6.6" x2="39" y2="6"/><line id="aR${i}" x1="25" y1="13.4" x2="39" y2="14"/></g><ellipse cx="19" cy="10" rx="8.5" ry="4.8" fill="${suit}"/><circle cx="30.5" cy="10" r="4" fill="${cap}"/></svg>`}
+  h+=`<svg class="sw" id="s${i}" viewBox="0 0 44 20" aria-hidden="true" style="top:${i*29+14}px"><g stroke="${me?'#f0c29d':'#d9a985'}" stroke-width="2.6" stroke-linecap="round"><line x1="13" y1="8.6" x2="2" y2="7.4"/><line x1="13" y1="11.4" x2="2" y2="12.6"/><line id="aL${i}" x1="25" y1="6.6" x2="39" y2="6"/><line id="aR${i}" x1="25" y1="13.4" x2="39" y2="14"/></g><ellipse cx="19" cy="10" rx="8.5" ry="4.8" fill="${suit}"/>${me&&PF?capSVG(PF,'x="26" y="5.5" width="9" height="9"'):`<circle cx="30.5" cy="10" r="4" fill="${cap}"/>`}</svg>`}
  $('pool').innerHTML=h;
 }
 
 function mkBots(){
  const b=best()[BK()];
- const PF={25:1.05,50:1,100:.94,200:.87,400:.81};const ref=OFF?(dist/(S.base*PF[dist])+1)/OFF.lv:(dist/(S.base*PF[dist])+1)*NIV[niv];
+ const PF={25:1.05,50:1,100:.94,200:.87,400:.81};const ref=OFF?(dist/(baseOf()*PF[dist])+1)/OFF.lv:(dist/(baseOf()*PF[dist])+1)*NIV[niv];
  bots=[];let c=0;
  for(let i=0;i<NL;i++){if(i+1===ME){bots.push(null);continue}
   const T=ref*(0.95+Math.random()*0.11),r=0.62+Math.random()*0.2;
@@ -361,8 +406,8 @@ function mkBots(){
 }
 function botD(bt,tm){const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
 
-function reset(){perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
- mkBots();const b=best()[BK()];if(OFF){say(`${OFF.nm} (oficial): ${dist} m ${S.n.toLowerCase()}. Intent ${ntr(pend())+1} de ${NT}: compta el millor, però cada intent cansa. Fatiga: ${Math.round(F)}`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${S.n.toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
+function reset(){ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
+ mkBots();const b=best()[BK()];if(OFF){say(`${OFF.nm} (oficial): ${dist} m ${nomE(est).toLowerCase()}. Intent ${ntr(pend())+1} de ${NT}: compta el millor, però cada intent cansa. Fatiga: ${Math.round(F)}`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
 
 function start(){if(!PF){say('Primer crea el teu perfil amb un àlies','bad');$('perfil').scrollIntoView({behavior:'smooth'});return}try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
  reset();state='ready';signalAt=now()+1.6+Math.random()*1.6;say('Preparats…');beep(440,.08);ctl()}
@@ -377,7 +422,8 @@ const RULE={
  filipina:()=>'A braça només es pot fer una filipina a la sortida i a cada viratge.',
  viratge:()=>`Viratge incorrecte. A ${S.n.toLowerCase()} s'ha de tocar la paret amb les dues mans alhora.`,
  arr2:()=>`Arribada incorrecta. A ${S.n.toLowerCase()} s'ha d'arribar tocant amb les dues mans alhora.`,
- arresq:()=>"Arribada incorrecta. A esquena s'ha d'arribar d'esquena (panxa amunt)."
+ arresq:()=>"Arribada incorrecta. A esquena s'ha d'arribar d'esquena (panxa amunt).",
+ canvi:()=>ce==='esquena'?"Canvi d'estil incorrecte. En acabar l'esquena has de tocar la paret d'esquena (panxa amunt); només després et pots girar per nedar braça.":`Canvi d'estil incorrecte. En acabar la ${S.n.toLowerCase()} has de tocar la paret amb les dues mans alhora.`
 };
 
 const fromWall=()=>d-len*25;
@@ -390,7 +436,7 @@ function sortir(){
  if(state==='ready'){dq('sortida');return}
  if(state!=='race'||ph!=='block')return;
  react=t;if(react<0.4){dq('reaccio');return}
- const pf=react<=PERFR();ph='frz';frz=est==='esquena'?.5:.85;fv=est==='esquena'?1.2:4.2;pushV=B()*(est==='esquena'?1.35:1.6+0.2*Q.sor/100)*(pf?1.05:react<.8?1:.9);
+ const pf=react<=PERFR();ph='frz';frz=ce==='esquena'?.5:.85;fv=ce==='esquena'?1.2:4.2;pushV=B()*(ce==='esquena'?1.35:1.6+0.2*Q.sor/100)*(pf?1.05:react<.8?1:.9);
  if(pf){flash('Sortida perfect!');perf++}
  say(`Temps de reacció: ${fmt(react)}`,react<.8?'good':'');ctl()}
 function flash(tx){const f=$('flash');f.textContent=tx;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');beep(1320,.12)}
@@ -404,7 +450,7 @@ function braz(side){
  const eff=(q<1?1+(0.12+0.25*Q.tec/100)*(1-q):1-0.15*(q-1))*(0.97+0.06*Q.tec/100);
  let g=B()*S.k/S.r*eff*fE()*fA();
  if(S.alt&&side===lastSide){g*=.25;say('Alterna els braços!','bad')}
- lastSide=side;pp=S.alt?(side==='E'?'a':'b'):(pp==='f'?(est==='braza'?'ob':'o'):'f');
+ lastSide=side;pp=S.alt?(side==='E'?'a':'b'):(pp==='f'?(ce==='braza'?'ob':'o'):'f');
  en=Math.max(0,en-(5/S.r)*q*q*CM(q));
  if(q>1.2&&en<35)say('Massa ràpid: et cremes! Afluixa el ritme','bad');
  if(S.resp==='brac')air=Math.min(100,air+14);
@@ -427,7 +473,11 @@ function wallAct(tp){
  if(state!=='race'||(ph!=='sub'&&ph!=='swim'))return;
  const wd=wallAt()-d,last=len===NLEN()-1;
  if(!last){
-  if(tp==='volt'){
+  if(trans()){
+   if(wd>.6){v*=.6;say('Encara no toques la paret!','bad');return}
+   if(tp!==(ce==='esquena'?'esq':'toc2')){dq('canvi');return}
+   t+=wd/Math.max(v,.8);if(wd<=W()){pushV=B()*1.4;frz=.6;flash('Canvi perfect!');perf++}else{pushV=B()*1.3;frz=.75}
+  }else if(tp==='volt'){
    if(wd>1.6){v*=.5;say('Massa lluny de la paret! Perds velocitat','bad');return}
    if(wd<0.05){say("Ja ets a la paret: ara només pots fer un viratge de toc");return}
    if(S.dos){dq('viratge');return}
@@ -437,14 +487,16 @@ function wallAct(tp){
    else{pushV=B()*1.2;frz=.45;say(wd>0.8?'Voltereta massa d\'hora: perds temps':'Voltereta massa tard: perds temps','bad')}
   }else{
    if(wd>.6){v*=.6;say('Encara no toques la paret!','bad');return}
-   if(S.dos&&tp==='toc1'){dq('viratge');return}
+   if(S.dos&&tp!=='toc2'){dq('viratge');return}
    t+=wd/Math.max(v,.8);if(wd<=W()){pushV=B()*1.4;frz=.6;flash('Viratge perfect!');perf++}else{pushV=B()*1.3;frz=.75;say('Viratge de toc: arriba més just a la paret')}
   }
-  splits.push(t);len++;d=len*25;v=0;ph='frz';fv=0;pulls=0;hold=false;ck='';ctl();return;
+  splits.push(t);len++;d=len*25;v=0;ph='frz';fv=0;pulls=0;hold=false;
+  if(est==='estils'){const o=ce;ce=segOf(d);S=ST[ce];if(o!==ce){pushV*=ST[ce].base/ST[o].base;say(`Canvi d'estil: ara ${S.n.toLowerCase()}!`,'good')}}
+  ck='';ctl();return;
  }
  if(wd>.6){v*=.6;say('Encara no arribes a la paret!','bad');return}
  if(S.dos&&tp!=='toc2'){dq('arr2');return}
- if(est==='esquena'&&tp!=='esq'){dq('arresq');return}
+ if(ce==='esquena'&&tp!=='esq'){dq('arresq');return}
  t+=wd/Math.max(v,.8);d=dist;fin=t;splits.push(t);state='end';beep(880,.25);if(wd<=W()){flash('Arribada perfect!');perf++}
  const pos=1+bots.filter(b=>b&&b.T<t).length;
  const rec=saveBest(t);const op=offEnd(pos);say((pos===1?'Primer lloc!':`Has quedat ${pos}è`)+(rec?' · rècord personal!':'')+(op?` · ${op}`:''),pos<=3||rec?'good':'');result(rec);ctl();
@@ -455,7 +507,7 @@ function offEnd(pos){if(!OFF)return'';const c=SEA.cal.find(x=>x.w===OFF.w);OFF=n
  return `intent ${c.tr.length} de ${NT}`+(c.done?` · +${c.pts} punts de temporada`+(over()?' · temporada acabada!':''):` · el millor de moment val ${c.pts} punts`)}
 function result(rec){
  const b=best()[BK()];
- const rows=[["Prova",`${dist} m ${S.n.toLowerCase()}`],["Temps de reacció",react?fmt(react):'–']];
+ const rows=[["Prova",`${dist} m ${nomE(est).toLowerCase()}`],["Temps de reacció",react?fmt(react):'–']];
  splits.forEach((s,i)=>{if(i<splits.length-1||dqR)rows.push([`Parcial ${(i+1)*25} m`,fmt(s)])});
  subM.forEach((m,i)=>rows.push([i?`Subaquàtic viratge ${i}`:'Subaquàtic sortida',m.toFixed(1).replace('.',',')+' m']));
  rows.push(["Perfects",String(perf)]);rows.push(["Millor marca",b?fmt(b):'–']);
@@ -467,7 +519,7 @@ function result(rec){
 function btn(cls,id,txt,sm){return `<button class="b ${cls}" id="${id}">${txt}${sm?`<small>${sm}</small>`:''}</button>`}
 function ctl(){
  const wd=wallAt()-d,near=state==='race'&&(ph==='sub'||ph==='swim')&&wd<5,last=len===NLEN()-1;
- const key=[state,ph,near,last,est].join('|');if(key===ck)return;ck=key;
+ const key=[state,ph,near,last,est,ce,len].join('|');if(key===ck)return;ck=key;
  let h='';
  if(state==='menu'||state==='end')h=`<div class="r">${btn('go','bStart',OFF?'Començar la competició':state==='end'?'Tornar a nedar':'Començar',OFF?`oficial · intent ${ntr(pend())+1} de ${NT}`:pend()?'amistós · la competició és al botó groc':'amistós')}</div>`;
  else if(state==='ready'||(state==='race'&&ph==='block'))h=`<div class="r">${btn('go','bSortir','Sortir!',state==='ready'?'espera el PIT':'')}</div>`;
@@ -476,7 +528,7 @@ function ctl(){
   else if(S.resp==='boto')h+=`<div class="r">${btn('air','bResp','Respirar','+aire, frena una mica')}</div>`;
   h+=`<div class="r">${S.alt?btn('st','bE','Braç E')+btn('st','bD','Braç D'):btn('st','bB','Braçada')}</div>`;
   const ab=`<div class="r">${btn('ab','bAb','Abandonar')}</div>`;
-  if(near){h+=!last?`<div class="r">${btn('wl','wV','Voltereta')+btn('wl','w1','Toc 1 mà')+btn('wl','w2','Toc 2 mans')}</div>`:`<div class="r">${btn('wl','f1','Toc de cara','1 mà')+btn('wl','f2','Toc de cara','2 mans')+btn('wl','fE',"Toc d'esquena")}</div>`}
+  if(near){h+=!last?`<div class="r">${btn('wl','wV','Voltereta')+btn('wl','w1','Toc 1 mà')+btn('wl','w2','Toc 2 mans')+(ce==='esquena'?btn('wl','wE',"Toc d'esquena"):'')}</div>`+(trans()?`<div class="lab" style="text-align:center">Canvi d'estil: ${ce==='esquena'?"toca d'esquena":'toca amb les dues mans'}</div>`:''):`<div class="r">${btn('wl','f1','Toc de cara','1 mà')+btn('wl','f2','Toc de cara','2 mans')+btn('wl','fE',"Toc d'esquena")}</div>`}
   h+=ab;
  }
  $('ctl').innerHTML=h;
@@ -484,7 +536,7 @@ function ctl(){
  on('bStart',start);on('bAb',()=>{if(state!=='race')return;state='end';dqR='aband';hold=false;say('Has abandonat','bad');offEnd(0);result();ck='';ctl()});on('bSortir',sortir);on('bFil',filipina);on('bResp',respirar);
  on('bE',()=>braz('E'));on('bD',()=>braz('D'));on('bB',()=>braz('B'));
  on('wV',()=>wallAct('volt'));on('w1',()=>wallAct('toc1'));on('w2',()=>wallAct('toc2'));
- on('f1',()=>wallAct('toc1'));on('f2',()=>wallAct('toc2'));on('fE',()=>wallAct('esq'));
+ on('wE',()=>wallAct('esq'));on('f1',()=>wallAct('toc1'));on('f2',()=>wallAct('toc2'));on('fE',()=>wallAct('esq'));
  const s=$('bSub');if(s){const up=()=>{hold=false;s.classList.remove('on')};
   s.addEventListener('pointerdown',ev=>{ev.preventDefault();hold=true;s.classList.add('on');try{s.setPointerCapture(ev.pointerId)}catch(e){}});
   ['pointerup','pointercancel','lostpointercapture'].forEach(x=>s.addEventListener(x,up));}
@@ -499,7 +551,7 @@ function hud(){
  const sub=state==='race'&&(ph==='sub'||ph==='frz');
  place(ME-1,d,sub);pose(ME-1,sub||state!=='race'?'stream':pp);
  const par=Math.floor(tv*S.r)%2;
- bots.forEach((b,i)=>{if(!b)return;const bd=state==='menu'||state==='ready'?0:botD(b,tv),bs=tv<b.r+1.6||(bd%25<6&&bd>20&&bd<dist);pose(i,bd>=dist||state==='menu'||state==='ready'?'stream':bs?'stream':S.alt?(par?'a':'b'):(par?'f':(est==='braza'?'ob':'o')))});
+ bots.forEach((b,i)=>{if(!b)return;const bd=state==='menu'||state==='ready'?0:botD(b,tv),bs=tv<b.r+1.6||(bd%25<6&&bd>20&&bd<dist),bk=segOf(bd);pose(i,bd>=dist||state==='menu'||state==='ready'?'stream':bs?'stream':ST[bk].alt?(par?'a':'b'):(par?'f':(bk==='braza'?'ob':'o')))});
  bots.forEach((b,i)=>{if(b)place(i,state==='menu'||state==='ready'?0:botD(b,tv),false)});
  const fw=fromWall();
  let rt='&nbsp;';
@@ -508,11 +560,11 @@ function hud(){
  $('sotaTxt').innerHTML=rt;
  const wdd=wallAt()-d,G=$('gauge'),nearG=state==='race'&&(ph==='sub'||ph==='swim')&&wdd<4;
  G.classList.toggle('on',nearG);
- if(nearG){const sc=x=>Math.min(100,x/4*100)+'%',w=W(),last=len===NLEN()-1,volt=!last&&!S.dos;
+ if(nearG){const sc=x=>Math.min(100,x/4*100)+'%',w=W(),last=len===NLEN()-1,volt=!last&&!S.dos&&!trans();
   const c=volt?0.8:0,pl=Math.max(0,c-w),ph2=c+w,gl=Math.max(0,c-w*3),gh=volt?c+w*3:0.6;
   $('gz').style.left=sc(gl);$('gz').style.width=`calc(${sc(gh)} - ${sc(gl)})`;
   $('gp').style.left=sc(pl);$('gp').style.width=`calc(${sc(ph2)} - ${sc(pl)})`;
-  $('gm').style.left=sc(wdd);$('gl').textContent=wdd.toFixed(1).replace('.',',')+' m · '+(volt?'voltereta':last?'arribada':'toc');}
+  $('gm').style.left=sc(wdd);$('gl').textContent=wdd.toFixed(1).replace('.',',')+' m · '+(volt?'voltereta':last?'arribada':trans()?"canvi d'estil":'toc');}
  $('enBar').style.width=en+'%';$('enBar').style.background=en<30?'var(--red)':'var(--ok)';
  $('airBar').style.width=air+'%';$('airBar').style.background=air<25?'var(--red)':'#4aa3e8';
 }
@@ -561,7 +613,7 @@ function drawQ(){const wf=weekF(),ses=wf.ses;$('ses').textContent=ses;$('desc').
  const fc=F<45?'var(--ok)':F<70?'var(--y)':'var(--red)',pc=pend(),nc=nextC();
  $('temp').innerHTML=`<div class="tp"><div><b>${over()?'Temporada acabada':pc?`Setmana ${WK} de ${NW} · toca competir`:`Setmana ${WK+1} de ${NW}`}</b></div>
  <div style="margin-top:4px">Fatiga: <b class="num">${Math.round(F)}</b> · ${fName()}</div><div class="fb"><i style="width:${F}%;background:${fc}"></i></div>
- <table>${SEA.cal.map(c=>`<tr class="${c===nc?'nx':''}"><td>Setm. ${c.w} · ${c.nm}: ${c.dist} m ${ST[c.est].n.toLowerCase()}</td><td class="num">${c.done?(c.pos?`${c.pos}è · ${fmt(c.t)} · ${c.pts} p`:(c.dq==='aband'?'Aband.':'Desq.')+' · 0 p'):c===pc?(ntr(c)?`intent ${ntr(c)}/${NT} · ${c.pos?c.pos+'è · '+c.pts+' p':'0 p'}`:'ara!'):'–'}</td></tr>`).join('')}
+ <table>${SEA.cal.map(c=>`<tr class="${c===nc?'nx':''}"><td>Setm. ${c.w} · ${c.nm}: ${c.dist} m ${nomE(c.est).toLowerCase()}</td><td class="num">${c.done?(c.pos?`${c.pos}è · ${fmt(c.t)} · ${c.pts} p`:(c.dq==='aband'?'Aband.':'Desq.')+' · 0 p'):c===pc?(ntr(c)?`intent ${ntr(c)}/${NT} · ${c.pos?c.pos+'è · '+c.pts+' p':'0 p'}`:'ara!'):'–'}</td></tr>`).join('')}
  <tr><td><b>Punts de temporada</b></td><td class="num"><b>${SEA.cal.reduce((a,c)=>a+(c.pts||0),0)}</b> / ${PTS[0]*SEA.cal.length}</td></tr></table></div>`;
  const bs=$('bSet');bs.disabled=!!pc&&!ntr(pc);bs.textContent=over()?'Temporada nova':pc?(ntr(pc)?`Tancar la competició (${pc.pts} p)`:'Primer, neda la competició'):'Fer la setmana';
  $('qrows').innerHTML=TR.map(x=>{const k=x[0],dl=DLT[k];return `<div class="qr"><span>${x[1]}<br><span class="ct">fatiga +${COST[k]}</span></span><span class="bar"><i style="width:${Q[k]}%"></i></span><span class="num" style="text-align:right">${Math.round(Q[k])}${dl?`<br><span class="dl" style="color:${dl>0?'var(--ok)':'var(--red)'}">${dl>0?'+':''}${dl}</span>`:''}</span><span class="pm"><button data-m="${k}" aria-label="Menys ${x[2]}">−</button><span class="num">${P[k]}</span><button data-p="${k}" aria-label="Més ${x[2]}">+</button></span></div>`}).join('');
@@ -577,9 +629,9 @@ $('bSet').onclick=()=>{if(state==='race'||state==='ready')return;
  say(pend()?`Setmana feta. Ara toca la competició: ${pend().nm}!`:wf.ses===0?'Setmana de descans: recuperes, però les qualitats baixen una mica':mult<0.6?'Setmana feta, però amb tanta fatiga has millorat poc':'Setmana feta! Mira com han canviat les barres',pend()||mult>=0.6?'good':'bad')};
 $('bRst').onclick=()=>{if(state==='race'||state==='ready')return;Q={};WK=0;F=0;SEA=null;OFF=null;DLT={};try{localStorage.removeItem('cnnNed')}catch(e){}loadQ();drawQ();lligaBtn();reset();say('Nedador nou: totes les qualitats a 40, temporada 1')};
 $('bFitxa').onclick=()=>$('fitxa').scrollIntoView({behavior:'smooth'});
-function lligaBtn(){const b=$('bLliga'),pc=pend(),nc=nextC();b.textContent=pc?`Competició: ${pc.nm} · ${pc.dist} m ${ST[pc.est].n.toLowerCase()} · intent ${ntr(pc)+1}/${NT}`:nc?`Propera (setm. ${nc.w}): ${nc.dist} m ${ST[nc.est].n.toLowerCase()} · practicar`:'Temporada acabada'}
+function lligaBtn(){const b=$('bLliga'),pc=pend(),nc=nextC();b.textContent=pc?`Competició: ${pc.nm} · ${pc.dist} m ${nomE(pc.est).toLowerCase()} · intent ${ntr(pc)+1}/${NT}`:nc?`Propera (setm. ${nc.w}): ${nc.dist} m ${nomE(nc.est).toLowerCase()} · practicar`:'Temporada acabada'}
 $('bLliga').onclick=()=>{if(state==='race'||state==='ready')return;const pc=pend(),c=pc||nextC();if(!c){$('fitxa').scrollIntoView({behavior:'smooth'});return}
- OFF=pc?{w:pc.w,nm:pc.nm,lv:pc.lv}:null;est=c.est;S=ST[est];dist=c.dist;drawChips();reset();if(!pc)say(`Amistós per preparar la setmana ${c.w}: ${dist} m ${S.n.toLowerCase()}`);window.scrollTo({top:0,behavior:'smooth'})};
+ OFF=pc?{w:pc.w,nm:pc.nm,lv:pc.lv}:null;dist=c.dist;setEst(c.est);drawChips();reset();if(!pc)say(`Amistós per preparar la setmana ${c.w}: ${dist} m ${nomE(est).toLowerCase()}`);window.scrollTo({top:0,behavior:'smooth'})};
 // PANTALLA D'INICI I AJUSTOS (v5.2). NOM: nom provisional del joc, fàcil de canviar aquí.
 const NOM='Navàs <b>Swim Pro</b>';
 let AJ={so:true,vol:70,vib:true};
@@ -591,7 +643,7 @@ $('ajVib').onclick=()=>{AJ.vib=!AJ.vib;saveAJ();drawAJ();if(AJ.vib)try{navigator
 $('ajVol').oninput=()=>{AJ.vol=+$('ajVol').value;saveAJ();drawAJ()};
 $('ajProva').onclick=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}beep(990,.18)};
 function drawIni(){$('iNom').innerHTML=NOM;
- $('iWho').innerHTML=PF?`<span class="capd" style="background:${esc(PF.cap)}"></span><div><b>${esc(PF.alias)}</b><span>${esc(PF.club)}</span></div>`:`<span class="capd" style="background:var(--line)"></span><div><b>Encara no tens nedador</b><span>El crearàs en entrar a jugar (només àlies i club).</span></div>`}
+ $('iWho').innerHTML=PF?`<span class="capd">${capSVG(PF)}</span><div><b>${esc(PF.alias)}</b><span>${esc(PF.club)}</span></div>`:`<span class="capd" style="background:var(--line)"></span><div><b>Encara no tens nedador</b><span>El crearàs en entrar a jugar (només àlies i club).</span></div>`}
 function goScr(g){const busy=state==='race'||state==='ready';if(busy)return;
  if(g==='ind'||g==='his'){document.body.dataset.scr='joc';document.body.dataset.mode=g;$('tMode').textContent=g==='ind'?'Individual':'Mode història';
   if(g==='ind'&&OFF){OFF=null}drawPF();reset();window.scrollTo({top:0});return}
