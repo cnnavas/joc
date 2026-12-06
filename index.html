@@ -167,6 +167,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Música<small>Música de fons (més fluixa durant la cursa)</small></span><button class="sw2" id="ajMus" role="switch" aria-label="Música"></button></div>
    <div class="r"><span>Efectes<small>Aigua, xiulet, cansament, públic…</small></span><button class="sw2" id="ajEfx" role="switch" aria-label="Efectes"></button></div>
    <div class="r"><span>Veu «Preparats!»<small>Abans del pit de sortida</small></span><button class="sw2" id="ajVeu" role="switch" aria-label="Veu de sortida"></button></div>
+   <div class="r" style="display:block"><span>Quina veu de sortida?<small>Toca'n una per escoltar-la</small></span><div class="chips" id="ajVtp" style="margin-top:6px"><button type="button" data-v="grav">🎙️ Gravada (anglès)</button><button type="button" data-v="mob">📱 Del mòbil (català)</button></div></div>
    <div class="r"><span>Vibració<small>Al mòbil, quan et desqualifiquen</small></span><button class="sw2" id="ajVib" role="switch" aria-label="Vibració"></button></div>
    <div class="r" id="ajFsR"><span>Pantalla completa<small>En començar a nedar, el joc ocupa tota la pantalla</small></span><button class="sw2" id="ajFs" role="switch" aria-label="Pantalla completa"></button></div>
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
@@ -806,10 +807,10 @@ $('bLliga').onclick=()=>{if(state==='race'||state==='ready')return;const pc=pend
  OFF=pc?{w:pc.w,nm:pc.nm,lv:pc.lv}:null;dist=c.dist;setEst(c.est);drawChips();reset();if(!pc)say(`Amistós per preparar la setmana ${c.w}: ${dist} m ${nomE(est).toLowerCase()}`);window.scrollTo({top:0,behavior:'smooth'})};
 // PANTALLA D'INICI I AJUSTOS (v5.2). NOM: nom provisional del joc, fàcil de canviar aquí.
 const NOM='Navàs <b>Swim Pro</b>';
-let AJ={so:true,vol:70,vib:true,mus:true,efx:true,veu:true,fs:matchMedia('(pointer:coarse)').matches};
+let AJ={so:true,vol:70,vib:true,mus:true,efx:true,veu:true,vtp:'grav',fs:matchMedia('(pointer:coarse)').matches};
 try{Object.assign(AJ,JSON.parse(localStorage.getItem('cnnAjustos')||'{}'))}catch(e){}
 function saveAJ(){try{localStorage.setItem('cnnAjustos',JSON.stringify(AJ))}catch(e){}}
-function drawAJ(){$('ajFs').setAttribute('aria-checked',AJ.fs);$('ajFsR').hidden=!FSOK;$('ajSo').setAttribute('aria-checked',AJ.so);['Mus','Efx','Veu'].forEach(k=>{const b=$('aj'+k);b.setAttribute('aria-checked',AJ[k.toLowerCase()]);b.disabled=!AJ.so});sndVol();sndMusic();$('ajVib').setAttribute('aria-checked',AJ.vib);$('ajVol').value=AJ.vol;$('ajVol').disabled=!AJ.so;$('ajVolT').textContent=AJ.so?AJ.vol+' %':'So apagat'}
+function drawAJ(){document.querySelectorAll('#ajVtp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===AJ.vtp);b.disabled=!AJ.so||!AJ.veu});$('ajFs').setAttribute('aria-checked',AJ.fs);$('ajFsR').hidden=!FSOK;$('ajSo').setAttribute('aria-checked',AJ.so);['Mus','Efx','Veu'].forEach(k=>{const b=$('aj'+k);b.setAttribute('aria-checked',AJ[k.toLowerCase()]);b.disabled=!AJ.so});sndVol();sndMusic();$('ajVib').setAttribute('aria-checked',AJ.vib);$('ajVol').value=AJ.vol;$('ajVol').disabled=!AJ.so;$('ajVolT').textContent=AJ.so?AJ.vol+' %':'So apagat'}
 // PANTALLA COMPLETA I APP (v5.6). A l'iPhone no hi ha API: cal «Afegir a la pantalla d'inici».
 const FSOK=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
 const STANDALONE=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
@@ -829,6 +830,7 @@ $('ajSo').onclick=()=>{AJ.so=!AJ.so;saveAJ();drawAJ()};
 $('ajVib').onclick=()=>{AJ.vib=!AJ.vib;saveAJ();drawAJ();if(AJ.vib)try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}};
 $('ajVol').oninput=()=>{AJ.vol=+$('ajVol').value;saveAJ();drawAJ()};
 ['Mus','Efx','Veu'].forEach(k=>$('aj'+k).onclick=()=>{const q=k.toLowerCase();AJ[q]=!AJ[q];saveAJ();drawAJ()});
+document.querySelectorAll('#ajVtp button').forEach(b=>b.onclick=()=>{AJ.vtp=b.dataset.v;saveAJ();drawAJ();sndUnlock();sndStop();sndVoice()});
 $('ajProva').onclick=()=>{sndUnlock();if(AJ.efx)SFX.whistle(.5);setTimeout(()=>sndVoice(()=>{setTimeout(()=>{beep(990,.18);setTimeout(()=>sfx('splash'),500)},700)}),AJ.efx?650:0)};
 // SONS (v5.6, Jaime 5/12/2026). Tot es genera aquí amb Web Audio: no hi ha cap fitxer de so ni drets d'autor.
 // Opcional: si poses «preparats.mp3» (la veu de sortida), «aigua.mp3» (soroll d'aigua en bucle) o «musica.mp3» al costat de l'index.html, el joc els fa servir.
@@ -895,9 +897,9 @@ const SFX={
 };
 function sfx(n,k){if(!SND.ok||!AJ.so||!AJ.efx)return;try{SFX[n](k)}catch(e){}}
 
-// VEU «Preparats!»: 1) preparats.mp3 si existeix 2) veu del mòbil en català 3) en castellà 4) res
+// VEU «Preparats!»: el jugador tria a Ajustos (AJ.vtp): 'grav' = preparats.mp3 (si no hi és, la del mòbil) · 'mob' = veu del mòbil en català, o en castellà
 function sndVoice(done){done=done||(()=>{});if(!AJ.so||!AJ.veu){done();return}
- if(SND.veu){try{const a=SND.veu;a.currentTime=0;a.volume=Math.min(1,AJ.vol/100);a.onended=done;a.play().catch(()=>sndTTS(done));return}catch(e){}}
+ if(SND.veu&&AJ.vtp!=='mob'){try{const a=SND.veu;a.currentTime=0;a.volume=Math.min(1,AJ.vol/100);a.onended=done;a.play().catch(()=>sndTTS(done));return}catch(e){}}
  sndTTS(done)}
 function sndTTS(done){const sy=window.speechSynthesis;if(!sy){done();return}
  try{const vs=sy.getVoices()||[],v=vs.find(x=>/^ca/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));
