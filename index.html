@@ -172,7 +172,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v5.6</div>
+ <div class="ver">Prototip v5.7</div>
 </section>
 
 <style>
@@ -184,7 +184,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .chips button[aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:#fff}
 .lab{font-size:12px;color:var(--mut);margin:4px 0 3px}
 </style>
-<div class="top"><button class="back" id="bMenu">← Menú</button><h1 id="tMode" style="flex:1">Individual</h1><span>v5.6</span></div>
+<div class="top"><button class="back" id="bMenu">← Menú</button><h1 id="tMode" style="flex:1">Individual</h1><span>v5.7</span></div>
 <style>
 .pf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .pf .row{display:flex;align-items:center;gap:10px}
@@ -297,6 +297,8 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .ctl .r.hc2{grid-auto-columns:auto;justify-content:space-around}
 .b.hc{width:96px;height:96px;min-height:0;border-radius:50%;background:var(--card);border:3px solid var(--y);color:var(--ink);font-size:15px}
 .b.hc.on{background:var(--y);color:#2a2200}
+.b.go.sx{min-height:74px;font-size:20px;opacity:.55}.b.go.sx.arm{opacity:1}.b.go.sx.on{background:var(--ok);color:#06210f;opacity:1}
+#fLab{min-height:2.6em;font-weight:600}
 </style>
 <div class="ctl ar" id="ctl"></div>
 
@@ -350,7 +352,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 <details class="rules">
 <summary>Com es juga i quines normes vigila el jutge</summary>
 <ul>
-<li><b>Sortida:</b> espera el «PIT!». Si surts abans o amb una reacció inferior a 0,40 s, sortida avançada. Si reacciones ràpid (just per sobre de 0,40 s), sortida perfect; com més entrenes sortides, més ampla és la zona.</li>
+<li><b>Sortida amb reflexos:</b> quan diguin «Preparats», posa <b>dos dits</b> sobre els dos cercles grocs i no els moguis. Quan soni el «PIT!», aixeca'ls i prem de seguida els <b>dos botons SALTA</b> de sota. El temps de reacció va del PIT fins que prems el segon botó. Si aixeques un dit abans del PIT, sortida nul·la. Si l'aixeques menys de 0,10 s després del PIT, sortida avançada (has endevinat el senyal). Reacció ràpida = sortida perfect; com més entrenes sortides, més ampla és la zona. Amb teclat: mantén Z i M i, al PIT, prem X i N (o l'espai).</li>
 <li><b>Subaquàtic</b> (lliure, esquena, papallona): mantén premut (o la tecla S) i vas més ràpid que nedant: de 1,35 a 1,6 vegades la teva velocitat base, segons la qualitat de subaquàtic. Gastes aire i una mica d'energia, també a les proves llargues. El cap ha de sortir <b>abans dels 15 m</b>, a la sortida i a cada viratge.</li>
 <li><b>Braça:</b> només <b>una filipina</b> a la sortida i a cada viratge.</li>
 <li><b>Braça i papallona:</b> a braça, «Braçada» i després «Cama». A papallona, «Braçada», «Cama», «Recobrament» i «Cama» (dues cames per cada braçada). El botó que toca s'il·lumina; si t'equivoques d'ordre, perds velocitat.</li>
@@ -403,7 +405,7 @@ const REG=()=>(1.6+1.6*Q.res/100)*(1-0.25*fat());
 const CM=q=>q>1?1.3-0.6*Q.lac/100:1.15-0.3*Q.res/100;
 const W=()=>0.06+0.17*Q.vir/100;
 const SUBV=()=>1.35+0.25*Q.sub/100;
-const PERFR=()=>0.5+0.15*Q.sor/100;
+const PERFR=()=>0.55+0.15*Q.sor/100;
 const DIST=[25,50,100,200,400],NIV={'Fàcil':1.1,'Igual':1.0,'Difícil':0.93};
 const CLUBS=['CN Dofins','CE Tauró','CN Onada','Club Marea','CN Corrent','CE Esquitx','CN Remolí'];
 const ME=4,NL=8;
@@ -504,18 +506,18 @@ function mkBots(){
 }
 function botD(bt,tm){const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
 
-function reset(){sndStop();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
+function reset(){sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
  mkBots();const b=best()[BK()];if(OFF){say(`${OFF.nm} (oficial): ${dist} m ${nomE(est).toLowerCase()}. Intent ${ntr(pend())+1} de ${NT}: compta el millor, però cada intent cansa. Fatiga: ${Math.round(F)}`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
 
 function start(){if(!PF){say('Primer crea el teu perfil amb un àlies','bad');$('perfil').scrollIntoView({behavior:'smooth'});return}try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
- reset();state='ready';signalAt=now()+1.6+Math.random()*1.6;say('Preparats…');sndUnlock();sndPrep();ctl()}
+ reset();state='ready';signalAt=Infinity;say('Preparats… posa dos dits als cercles grocs');sndUnlock();sndPrep();ctl()}
 
 function dq(r){if(state!=='race'&&state!=='ready')return;state='end';dqR=r;hold=false;try{AJ.vib&&navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}sndStop();sfx('dq');say('Desqualificat!','bad');offEnd(0);result();ctl()}
 
 const RULE={
  aband:()=>'Has abandonat la prova.',
  sortida:()=>'Sortida nul·la: has sortit abans del senyal.',
- reaccio:()=>'Sortida avançada: temps de reacció per sota de 0,40 s. Has endevinat el senyal en lloc de reaccionar-hi.',
+ reaccio:()=>'Sortida avançada: has aixecat els dits menys de 0,10 s després del PIT. Ningú reacciona tan ràpid: has endevinat el senyal en lloc de reaccionar-hi.',
  quinze:()=>`Massa metres sota l'aigua. A ${S.n.toLowerCase()} el cap ha de sortir abans dels 15 m, a la sortida i a cada viratge.`,
  filipina:()=>'A braça només es pot fer una filipina a la sortida i a cada viratge.',
  viratge:()=>`Viratge incorrecte. A ${S.n.toLowerCase()} s'ha de tocar la paret amb les dues mans alhora.`,
@@ -531,12 +533,30 @@ const fE=()=>Math.min(1,0.08+0.92*en/30);
 const fA=()=>air>0?1:0.3;
 
 function sortir(){
- if(state==='ready'){dq('sortida');return}
  if(state!=='race'||ph!=='block')return;
- react=t;if(react<0.4){dq('reaccio');return}
- const pf=react<=PERFR();ph='frz';frz=ce==='esquena'?.5:.85;fv=ce==='esquena'?1.2:4.2;pushV=B()*(ce==='esquena'?1.35:1.6+0.2*Q.sor/100)*(pf?1.05:react<.8?1:.9);
+ react=t;
+ const pf=react<=PERFR();ph='frz';frz=ce==='esquena'?.5:.85;fv=ce==='esquena'?1.2:4.2;pushV=B()*(ce==='esquena'?1.35:1.6+0.2*Q.sor/100)*(pf?1.05:react<.9?1:.9);
  if(pf){flash('Sortida perfect!');perf++}
- say(`Temps de reacció: ${fmt(react)}`,react<.8?'good':'');ctl()}
+ say(`Temps de reacció: ${fmt(react)}`,react<.9?'good':'');ctl()}
+// SORTIDA AMB REFLEXOS (v5.7, idea de Jaime 6/12/2026): «Preparats» = dos dits als cercles; PIT = aixecar-los i prémer els dos botons SALTA
+let FG={},FGs={E:0,D:0},prepOK=false,armed=false,liftT=0,jmp={E:0,D:0},fLb='';
+function stRst(){FG={};FGs={E:0,D:0};prepOK=false;armed=false;liftT=0;jmp={E:0,D:0};fLb=''}
+const inBlock=()=>state==='race'&&ph==='block';
+function fgDown(s){if(paused||state!=='ready')return;if(s==='B')FGs.E=FGs.D=1;else FGs[s]=1;fgDraw()}
+function fgUp(s){const was=s==='B'?FGs.E||FGs.D:FGs[s];if(s==='B')FGs.E=FGs.D=0;else FGs[s]=0;if(!was)return;fgDraw();if(paused)return;
+ if(state==='ready'){if(armed)dq('sortida');return}
+ if(inBlock()&&!liftT){liftT=Math.max(t,.001);if(liftT<0.10)dq('reaccio')}}
+function jump(s){if(paused)return;
+ if(state==='ready'){if(armed)dq('sortida');return}
+ if(!inBlock())return;
+ if(s==='B')jmp.E=jmp.D=1;else jmp[s]=1;fgDraw();
+ if(jmp.E&&jmp.D){if(!liftT)liftT=Math.max(t,.001);if(liftT<0.10){dq('reaccio');return}sortir()}}
+function fgDraw(){['E','D'].forEach(x=>{const c=$('fc'+x);if(c)c.classList.toggle('on',!!FGs[x]);const j=$('fj'+x);if(j){j.classList.toggle('on',!!jmp[x]);j.classList.toggle('arm',inBlock())}});
+ const l=$('fLab');if(!l)return;
+ const tx=inBlock()?'PIT! Aixeca els dits i prem els dos SALTA':armed?'Quiet… no aixequis els dits fins al PIT!':FGs.E&&FGs.D?'Molt bé, quiet… escolta el jutge':'Posa un dit a cada cercle groc i deixa\'ls quiets';
+ if(tx!==fLb){fLb=tx;l.textContent=tx}}
+['pointerup','pointercancel'].forEach(x=>document.addEventListener(x,e=>{const s=FG[e.pointerId];if(s){delete FG[e.pointerId];fgUp(s)}},true));
+document.addEventListener('contextmenu',e=>{if(document.body.classList.contains('racing'))e.preventDefault()});
 function flash(tx){const f=$('flash');f.textContent=tx;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');sfx('ding')}
 
 function braz(side){
@@ -634,10 +654,10 @@ function result(rec){
 function btn(cls,id,txt,sm){return `<button class="b ${cls}" id="${id}">${txt}${sm?`<small>${sm}</small>`:''}</button>`}
 function ctl(){
  const wd=wallAt()-d,near=state==='race'&&(ph==='sub'||ph==='swim')&&wd<5,last=len===NLEN()-1;
- const key=[state,ph,near,last,est,ce,len].join('|');if(key===ck)return;ck=key;
+ const key=state==='ready'||inBlock()?'start|'+est:[state,ph,near,last,est,ce,len].join('|');if(key===ck)return;ck=key;
  let h='';
  if(state==='menu'||state==='end')h=`<div class="r">${btn('go','bStart',OFF?'Començar la competició':state==='end'?'Tornar a nedar':'Començar',OFF?`oficial · intent ${ntr(pend())+1} de ${NT}`:pend()?'amistós · la competició és al botó groc':'amistós')}</div>`;
- else if(state==='ready'||(state==='race'&&ph==='block'))h=`<div class="r">${btn('go','bSortir','Sortir!',state==='ready'?'espera el PIT':'')}</div>`;
+ else if(state==='ready'||inBlock())h=`<div class="r hc2">${btn('hc','fcE','Dit E')+btn('hc','fcD','Dit D')}</div><div class="lab" id="fLab" style="text-align:center"></div><div class="r">${btn('go sx','fjE','SALTA')+btn('go sx','fjD','SALTA')}</div>`;
  else if(state==='race'){
   if(ph==='sub')h+=`<div class="r">${S.sub?btn('sub','bSub','Subaquàtic','mantén premut · ×'+SUBV().toFixed(2).replace('.',',')):btn('sub','bFil','Filipina','només una!')}</div>`;
   else if(S.resp==='boto')h+=`<div class="r">${btn('air','bResp','Respirar','+aire, frena una mica')}</div>`;
@@ -651,6 +671,10 @@ function ctl(){
  const on=(id,f)=>{const e=$(id);if(e)e.addEventListener('pointerdown',ev=>{ev.preventDefault();f()})};
  on('bStart',start);{const bs=$('bStart');if(bs)bs.addEventListener('click',fsOn)}on('bSortir',sortir);on('bFil',filipina);on('bResp',respirar);
  on('bE',()=>braz('E'));on('bD',()=>braz('D'));on('bB',()=>braz('B'));on('bK',()=>braz('K'));on('bR',()=>braz('R'));on('hE',()=>hand('E'));on('hD',()=>hand('D'));
+ ['E','D'].forEach(x=>{const c=$('fc'+x),j=$('fj'+x);
+  if(c)c.addEventListener('pointerdown',ev=>{ev.preventDefault();const s=ev.pointerType==='mouse'?'B':x;FG[ev.pointerId]=s;fgDown(s)});
+  if(j)j.addEventListener('pointerdown',ev=>{ev.preventDefault();jump(ev.pointerType==='mouse'?'B':x)})});
+ if($('fLab')){fLb='';fgDraw()}
  on('wV',()=>wallAct('volt'));on('w1',()=>wallAct('toc1'));
  on('wE',()=>wallAct('esq'));on('fE',()=>wallAct('hE'));on('fD',()=>wallAct('hD'));on('fC',()=>wallAct('cara'));
  const s=$('bSub');if(s){const up=()=>{hold=false;s.classList.remove('on')};
@@ -695,7 +719,8 @@ let prev=now();
 function loop(){
  const n=now();let dt=Math.min(.05,n-prev);prev=n;sndTick();
  if(paused){requestAnimationFrame(loop);return}
- if(state==='ready'&&n>=signalAt){state='race';ph='block';t=0;tv=0;say('PIT!','good');beep(990,.18);ck='';}
+ if(state==='ready'&&prepOK&&!armed&&FGs.E&&FGs.D){armed=true;signalAt=n+1.1+Math.random()*1.4;fgDraw()}
+ if(state==='ready'&&armed&&n>=signalAt){state='race';ph='block';t=0;tv=0;liftT=0;say('PIT!','good');beep(990,.18);fgDraw()}
  if(state==='race'){
   t+=dt;
   if(ph==='frz'){frz-=dt;d+=fv*dt;if(frz<=0){ph='sub';v=pushV;ck='';sfx('splash',splits.length===0&&ce!=='esquena'?1:.45);say(S.sub?'Mantén «Subaquàtic»… i surt abans dels 15 m':'Fes la filipina i comença a nedar')}}
@@ -725,7 +750,7 @@ function racing(o){if(o===rcOn)return;rcOn=o;document.body.classList.toggle('rac
 matchMedia('(orientation:landscape) and (max-height:500px)').addEventListener('change',e=>{if(e.matches)pausar()});
 function aband(){if(state!=='race'&&state!=='ready')return;sndStop();state='end';dqR='aband';hold=false;say('Has abandonat','bad');offEnd(0);result();ck='';ctl()}
 function pauDraw(){$('pSo').setAttribute('aria-checked',AJ.so);$('pMus').setAttribute('aria-checked',AJ.mus);$('pVib').setAttribute('aria-checked',AJ.vib);$('pRei').hidden=!!OFF;$('pauCt').textContent=OFF?'Comptarà com un intent abandonat de la competició.':'La prova comptarà com a abandonada.'}
-function pausar(){if(paused||(state!=='race'&&state!=='ready'))return;paused=true;pauAt=now();hold=false;const s=$('bSub');if(s)s.classList.remove('on');
+function pausar(){if(paused||(state!=='race'&&state!=='ready'))return;paused=true;pauAt=now();hold=false;if(state==='ready'){armed=false;FG={};FGs={E:0,D:0};fgDraw()}const s=$('bSub');if(s)s.classList.remove('on');
  $('pauM').hidden=false;$('pauC').hidden=true;pauDraw();$('pau').hidden=false}
 function seguir(){if(!paused)return;const dl=now()-pauAt;paused=false;signalAt+=dl;lastTap+=dl;kickAt+=dl;if(hp)hp.t0+=dl;prev=now();$('pau').hidden=true}
 $('bPau').onclick=pausar;$('pCont').onclick=seguir;$('pNo').onclick=seguir;
@@ -741,7 +766,8 @@ const subOn=o=>{hold=o;const s=$('bSub');if(s)s.classList.toggle('on',o)};
 document.addEventListener('keydown',e=>{if(document.body.dataset.scr==='inici')return;if(e.repeat||inTxt(e)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
  if(paused){if(k==='Escape'||k==='p'){e.preventDefault();if(!$('pauC').hidden){$('pauM').hidden=false;$('pauC').hidden=true}else seguir()}return}
  if((k==='Escape'||k==='p')&&(state==='race'||state==='ready')){e.preventDefault();pausar();return}
- if(k===' '){e.preventDefault();if(state==='menu'||state==='end'){fsOn();start()}else sortir();return}
+ if(k===' '){e.preventDefault();if(state==='menu'||state==='end'){fsOn();start()}else jump('B');return}
+ if(state==='ready'||inBlock()){if(k==='z')fgDown('E');if(k==='m')fgDown('D');if(k==='x')jump('E');if(k==='n')jump('D');return}
  if(k.startsWith('Arrow'))e.preventDefault();
  if(SEQ[ce]){if(k==='ArrowUp')braz('B');if(k==='ArrowRight')braz('K');if(k==='ArrowLeft')braz('R')}else{if(k==='ArrowLeft')braz('E');if(k==='ArrowRight')braz('D')}
  if(k==='ArrowDown'&&S.resp==='boto')respirar();
@@ -752,7 +778,7 @@ document.addEventListener('keydown',e=>{if(document.body.dataset.scr==='inici')r
  if(k==='z'||k==='m'){const sd=k==='z'?'E':'D';if(nw&&S.dos)hand(sd);else if(nw&&lst)wallAct('h'+sd)}
  if(k==='v')wallAct('volt');if(k==='1'&&!lst)wallAct('toc1');if(k==='e'&&!lst)wallAct('esq');if(k==='c'&&lst)wallAct('cara');
 });
-document.addEventListener('keyup',e=>{if((e.key||'').toLowerCase()==='s')subOn(false)});
+document.addEventListener('keyup',e=>{const k=(e.key||'').toLowerCase();if(k==='s')subOn(false);if(k==='z')fgUp('E');if(k==='m')fgUp('D')});
 window.addEventListener('blur',()=>subOn(false));
 function weekF(){const ses=TR.reduce((a,x)=>a+P[x[0]],0),c=TR.reduce((a,x)=>a+P[x[0]]*COST[x[0]],0);return{ses:ses,c:c,f:Math.max(0,Math.min(100,F+c-FREC-FDES*(10-ses)))}}
 function drawQ(){const wf=weekF(),ses=wf.ses;$('ses').textContent=ses;$('desc').textContent=10-ses;$('fprev').textContent=Math.round(wf.f);$('wk').textContent=`· temporada ${SEA.n}`;
@@ -805,8 +831,8 @@ $('ajVol').oninput=()=>{AJ.vol=+$('ajVol').value;saveAJ();drawAJ()};
 ['Mus','Efx','Veu'].forEach(k=>$('aj'+k).onclick=()=>{const q=k.toLowerCase();AJ[q]=!AJ[q];saveAJ();drawAJ()});
 $('ajProva').onclick=()=>{sndUnlock();if(AJ.efx)SFX.whistle(.5);setTimeout(()=>sndVoice(()=>{setTimeout(()=>{beep(990,.18);setTimeout(()=>sfx('splash'),500)},700)}),AJ.efx?650:0)};
 // SONS (v5.6, Jaime 5/12/2026). Tot es genera aquí amb Web Audio: no hi ha cap fitxer de so ni drets d'autor.
-// Opcional: si poses «preparats.mp3» (la teva veu) o «musica.mp3» al costat de l'index.html, el joc els fa servir.
-var SND={ok:false,m:null,fx:null,mu:null,nz:null,cr:null,mLv:-1,crLv:-1,next:0,step:0,iv:null,pantAt:0,tok:0,veu:null,musF:null,musEl:null,ttsOk:false};
+// Opcional: si poses «preparats.mp3» (la veu de sortida), «aigua.mp3» (soroll d'aigua en bucle) o «musica.mp3» al costat de l'index.html, el joc els fa servir.
+var SND={wa:null,waLp:null,waSrc:null,waBuf:null,waRaw:null,waLv:-1,ok:false,m:null,fx:null,mu:null,nz:null,cr:null,mLv:-1,crLv:-1,next:0,step:0,iv:null,pantAt:0,tok:0,veu:null,musF:null,musEl:null,ttsOk:false};
 function sndAC(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac}
 function sndInit(){if(SND.ok||!sndAC())return;SND.ok=true;
  const cp=ac.createDynamicsCompressor();cp.connect(ac.destination);
@@ -816,6 +842,12 @@ function sndInit(){if(SND.ok||!sndAC())return;SND.ok=true;
  const s=ac.createBufferSource();s.buffer=b;s.loop=true;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=700;f.Q.value=.7;
  SND.cr=ac.createGain();SND.cr.gain.value=0;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.35;lg.gain.value=.3;
  const am=ac.createGain();am.gain.value=1;lfo.connect(lg);lg.connect(am.gain);s.connect(f);f.connect(am);am.connect(SND.cr);SND.cr.connect(SND.fx);s.start();lfo.start();
+ // AIGUA (v5.7): so d'aigua en bucle mentre nedes; generat si no hi ha aigua.mp3
+ SND.wa=ac.createGain();SND.wa.gain.value=0;SND.waLp=ac.createBiquadFilter();SND.waLp.type='lowpass';SND.waLp.frequency.value=9000;SND.waLp.connect(SND.wa);SND.wa.connect(SND.fx);
+ {const ws=ac.createBufferSource();ws.buffer=b;ws.loop=true;const wf=ac.createBiquadFilter();wf.type='bandpass';wf.frequency.value=520;wf.Q.value=.5;
+  const wm=ac.createGain();wm.gain.value=.7;const wl=ac.createOscillator(),wg=ac.createGain();wl.frequency.value=1.1;wg.gain.value=.35;wl.connect(wg);wg.connect(wm.gain);
+  ws.connect(wf);wf.connect(wm);wm.connect(SND.waLp);ws.start(0,.7);wl.start();SND.waSrc=ws}
+ sndWaFile();
  sndVol();sndMusEl();sndMusic()}
 function sndVol(){if(!SND.ok)return;const t=ac.currentTime;SND.m.gain.setTargetAtTime(AJ.so?AJ.vol/100:0,t,.05);SND.fx.gain.setTargetAtTime(AJ.efx?1:0,t,.05);SND.mLv=-1}
 function sndUnlock(){sndInit();sndAC();
@@ -825,6 +857,9 @@ document.addEventListener('visibilitychange',()=>{if(!ac)return;try{document.hid
 // fitxers opcionals al costat de l'index.html
 function sndFile(n,cb){try{fetch(n,{method:'HEAD'}).then(r=>{if(r.ok){const a=new Audio(n);a.preload='auto';cb(a)}}).catch(()=>{})}catch(e){}}
 sndFile('preparats.mp3',a=>SND.veu=a);
+try{fetch('aigua.mp3').then(r=>r.ok?r.arrayBuffer():null).then(x=>{if(x){SND.waRaw=x;sndWaFile()}}).catch(()=>{})}catch(e){}
+function sndWaFile(){if(!SND.ok||!SND.waRaw||SND.waBuf)return;const x=SND.waRaw;SND.waRaw=null;
+ try{ac.decodeAudioData(x,bf=>{SND.waBuf=bf;try{SND.waSrc&&SND.waSrc.stop()}catch(e){}const s=ac.createBufferSource();s.buffer=bf;s.loop=true;s.connect(SND.waLp);s.start();SND.waSrc=s},()=>{})}catch(e){}}
 sndFile('musica.mp3',a=>{a.loop=true;SND.musF=a;sndMusEl();sndMusic()});
 function sndMusEl(){if(!SND.ok||!SND.musF||SND.musEl)return;try{const s=ac.createMediaElementSource(SND.musF);s.connect(SND.mu);SND.musEl=SND.musF}catch(e){SND.musF=null}}
 
@@ -868,11 +903,10 @@ function sndTTS(done){const sy=window.speechSynthesis;if(!sy){done();return}
  try{const vs=sy.getVoices()||[],v=vs.find(x=>/^ca/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));
   const u=new SpeechSynthesisUtterance('Preparats!');u.lang=v?v.lang:'ca-ES';if(v)u.voice=v;u.rate=1;u.volume=Math.min(1,AJ.vol/100);u.onend=done;u.onerror=done;sy.cancel();sy.speak(u)}catch(e){done()}}
 try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
-// seqüència de sortida: xiulet llarg, «Preparats!», silenci i PIT
+// seqüència de sortida: xiulet llarg, «Preparats!» i, quan tens els dos dits als cercles, silenci i PIT
 function sndPrep(){const tk=++SND.tok;
- if(!SND.ok||!AJ.so){signalAt=now()+1.6+Math.random()*1.6;return}
- const go=()=>{if(tk!==SND.tok||state!=='ready')return;SND.tok++;signalAt=(paused?pauAt:now())+1.1+Math.random()*1.4};
- signalAt=now()+60;
+ if(!SND.ok||!AJ.so){setTimeout(()=>{if(tk===SND.tok&&state==='ready')prepOK=true},1200);return}
+ const go=()=>{if(tk!==SND.tok||state!=='ready')return;SND.tok++;prepOK=true};
  if(AJ.efx)SFX.whistle(.8);
  setTimeout(()=>{if(tk!==SND.tok||state!=='ready')return;if(paused){go();return}sndVoice(go)},AJ.efx?1000:100);
  setTimeout(go,4800)}
@@ -898,6 +932,8 @@ function sndMusic(){if(!SND.ok)return;const on=AJ.so&&AJ.mus;
 function sndTick(){if(!SND.ok)return;const t=ac.currentTime,rc=state==='race'&&!paused;
  const ml=!AJ.mus?0:state==='ready'?0:paused?.25:state==='race'?.45:1;
  if(ml!==SND.mLv){SND.mLv=ml;SND.mu.gain.setTargetAtTime(ml*.6,t,ml?.6:.15)}
+ const wl=rc&&ph==='swim'?(SND.waBuf?.5:.16):rc&&(ph==='sub'||ph==='frz')?(SND.waBuf?.35:.1):0,uw=rc&&ph!=='swim';
+ if(wl!==SND.waLv){SND.waLv=wl;SND.wa.gain.setTargetAtTime(wl,t,wl?.25:.3);SND.waLp.frequency.setTargetAtTime(uw?650:9000,t,.15)}
  const cl=rc?(len===NLEN()-1?.22:.09):0;
  if(cl!==SND.crLv){SND.crLv=cl;SND.cr.gain.setTargetAtTime(cl,t,cl?.8:.4)}
  if(rc&&ph==='swim'&&(en<30||air<=0)){const n=now();if(n>=SND.pantAt){sfx('pant',air<=0?1:1-en/45);SND.pantAt=n+.75+en/30*.8}}}
