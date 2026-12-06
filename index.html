@@ -77,8 +77,19 @@ body[data-sub=menu] #iMenu{position:relative;z-index:1;margin-top:0;justify-cont
 body:not([data-sub=menu]) .cover{display:none}
 body:not([data-sub=menu]) .ini.noimg .logo{display:none}
 .ini .ver{position:absolute;right:10px;bottom:calc(4px + env(safe-area-inset-bottom));font-size:11px;color:var(--mut);z-index:2}
-.ini .mb{min-height:58px;padding:10px 14px;margin-bottom:8px;font-size:23px}
-.ini .who{margin-bottom:8px;padding:8px 12px}
+/* v6.7 MENÚ D'INICI ESTIL JOC (Jaime 6/12/2026): sense botons grans al mig; botons a baix i als costats, la portada es veu sencera */
+body[data-sub=menu] .cover::after{height:22%}
+#iMenu .isd{position:absolute;bottom:96px;display:flex;flex-direction:column;gap:10px;z-index:2}
+#iMenu .isl{left:0}#iMenu .isr{right:0}
+.ib{width:62px;height:62px;border-radius:18px;border:2px solid var(--y);background:rgba(17,17,17,.74);color:#fff;font:600 11px/1 Barlow,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.ib span{font-size:24px;line-height:1}
+.ib:active,.pb:active{transform:scale(.94)}
+#iMenu .ibot{position:absolute;left:0;right:0;bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:2}
+.pb{min-height:62px;border-radius:16px;border:2px solid #111;font:700 24px/1 "Barlow Condensed",sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.pb span{font-size:22px}
+.pb.y{background:var(--y);color:#2a2200}.pb.k{background:#111;color:#fff;border-color:var(--y)}
+#iMenu .itip{position:absolute;right:70px;bottom:96px;max-width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#iMenu .itip[hidden]{display:none}
 .inst{margin-top:2px}
 .ipan>.back{align-self:flex-start}
 .ipan h2{margin:6px 0 2px}
@@ -246,13 +257,19 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
  <div class="cover"><img src="portada.webp" alt="Navàs Swim Pro: nedadors del CN Navàs saltant a la piscina" onerror="this.closest('.ini').classList.add('noimg')"><h1 class="sr">Navàs Swim Pro · Club Natació Navàs</h1></div>
  <div class="logo"><small>Club Natació Navàs</small><h1 id="iNom"></h1><p>El joc de natació del club</p></div>
  <div id="iMenu">
-  <div class="who" id="iWho"></div>
-  <button class="mb y" data-go="ind">🏊 Individual<small>Carrera ràpida: tria estil, distància i rivals, i neda.</small></button>
-  <button class="mb k" data-go="his">⭐ Mode història<small>El teu nedador: entrena, competeix i fes la temporada.</small></button>
-  <button class="mb" data-go="fit">👤 El meu nedador<small>La teva fitxa: gorro, qualitats, estat i millors marques.</small></button>
-  <button class="mb" data-go="mul">👥 Multijugador<small>1 contra 1, relleus i rànquing amb els companys.</small></button>
-  <button class="mb" data-go="aju">⚙️ Ajustos<small>So, volum, vibració i pantalla completa.</small></button>
-  <div class="inst" id="iInst" hidden></div>
+  <div class="isd isl">
+   <button class="ib" data-go="fit" aria-label="El meu nedador"><span>👤</span>Nedador</button>
+   <button class="ib" data-go="mul" aria-label="Multijugador"><span>👥</span>Multi</button>
+  </div>
+  <div class="isd isr">
+   <button class="ib" data-go="aju" aria-label="Ajustos"><span>⚙️</span>Ajustos</button>
+   <div id="iInst" hidden></div>
+  </div>
+  <div class="itip" id="iTip" hidden></div>
+  <div class="ibot">
+   <button class="pb y" data-go="ind"><span>🏊</span>Individual</button>
+   <button class="pb k" data-go="his"><span>⭐</span>Història</button>
+  </div>
  </div>
  <div id="iMul" class="ipan" hidden>
   <button class="back" data-go="menu">← Tornar</button>
@@ -283,7 +300,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v6.6</div>
+ <div class="ver">Prototip v6.7</div>
 </section>
 
 <style>
@@ -1165,10 +1182,10 @@ function fsOn(){if(!AJ.fs||STANDALONE)return;const d=document.documentElement;if
  try{const r=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen&&d.webkitRequestFullscreen();
   if(r&&r.then)r.then(()=>{try{const o=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait');if(o&&o.catch)o.catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 let instEv=null;
-function drawInst(){const el=$('iInst');if(STANDALONE){el.hidden=true;return}
- if(instEv){el.hidden=false;el.innerHTML='<button id="bInst">📲 Instal·la el joc al mòbil</button><div style="margin-top:4px">S\'obrirà a pantalla completa, com una app.</div>';$('bInst').onclick=()=>{instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;drawInst()})};return}
- if(IOS){el.hidden=false;el.innerHTML="📲 Per jugar a pantalla completa a l'iPhone: toca <b>Compartir</b> i després <b>«Afegir a la pantalla d'inici»</b>. Obre el joc des de la icona.";return}
- el.hidden=true}
+function drawInst(){const el=$('iInst'),tp=$('iTip');tp.hidden=true;if(STANDALONE||(!instEv&&!IOS)){el.hidden=true;return}
+ el.hidden=false;el.innerHTML='<button class="ib" id="bInst" aria-label="Instal·la el joc"><span>📲</span>Instal·la</button>';
+ $('bInst').onclick=()=>{if(instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;drawInst()});return}
+  tp.innerHTML="📲 Per jugar a pantalla completa a l'iPhone: toca <b>Compartir</b> i després <b>«Afegir a la pantalla d'inici»</b>. Obre el joc des de la icona.";tp.hidden=!tp.hidden}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;drawInst()});
 addEventListener('appinstalled',()=>{instEv=null;drawInst()});
 $('ajFs').onclick=()=>{AJ.fs=!AJ.fs;saveAJ();drawAJ()};
@@ -1286,8 +1303,7 @@ function sndTick(){if(!SND.ok)return;const t=ac.currentTime,rc=state==='race'&&!
  if(cl!==SND.crLv){SND.crLv=cl;SND.cr.gain.setTargetAtTime(cl,t,cl?.8:.4)}
  if(rc&&ph==='swim'&&(en<30||air<=0)){const n=now();if(n>=SND.pantAt){sfx('pant',air<=0?1:1-en/45);SND.pantAt=n+.75+en/30*.8}}}
 
-function drawIni(){$('iNom').innerHTML=NOM;drawInst();
- $('iWho').innerHTML=PF?`<span class="capd">${capSVG(PF)}</span><div><b>${esc(PF.alias)}</b><span>${esc(PF.club)} · ${catN(PF.cat)}</span></div>`:`<span class="capd" style="background:var(--line)"></span><div><b>Encara no tens nedador</b><span>El crearàs en entrar a jugar (només àlies i club).</span></div>`}
+function drawIni(){$('iNom').innerHTML=NOM;drawInst()}
 function goScr(g){const busy=state==='race'||state==='ready';if(busy)return;scrJoc=false;
  if(g==='ind'||g==='his'){document.body.dataset.scr='joc';document.body.dataset.mode=g;$('tMode').textContent=g==='ind'?'Individual':'Mode història';
   if(g==='ind'&&OFF){OFF=null}if(g==='his'){slDel=-1;setPg('slot');return}setPg('set');drawPF();reset();return}
