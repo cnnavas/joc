@@ -131,7 +131,9 @@ body[data-pg=slot] #slots{display:flex!important;flex:1;min-height:0;flex-direct
 .eg button:disabled{opacity:.4}
 .eg button.ds{grid-column:span 3;min-height:44px;background:var(--bg)}
 .eg button.fet{border-color:var(--ok)}
-.wkd{display:grid;gap:8px}.wkd button{min-height:58px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:16px;color:inherit}
+.wkd{display:grid;gap:8px}
+.wkh{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.3}.wkh b{display:block;font-size:16px}.wkh span{color:var(--mut)}
+.wch{display:flex;flex-wrap:wrap;gap:6px}.wch button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 10px;font-weight:600;font-size:13px}.wkd button{min-height:58px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:16px;color:inherit}
 .wkd button small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 .wkd button.y{background:var(--y);border-color:var(--y);color:#2a2200}.wkd button.y small{color:#2a2200}
 .qr2{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
@@ -281,7 +283,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v6.5</div>
+ <div class="ver">Prototip v6.6</div>
 </section>
 
 <style>
@@ -525,16 +527,38 @@ let perf=0,pp='f';
 const TR=[['vel','Velocitat','Entreno de velocitat'],['res','Resistència','Aeròbic'],['lac','Làctic','Sèries làctiques'],['tec','Tècnica','Tècnica i drills'],['sor','Sortida','Sortides'],['vir','Viratge','Viratges'],['sub','Subaquàtic','Subaquàtic']];
 let Q={},P={},WK=0,DLT={},F=0,SEA=null,OFF=null;
 // Temporada: NW setmanes; competicions oficials a les setmanes de CW. Fatiga F 0-100.
-const NW=12,CW=[3,6,9,12],CLV=[1.0,1.04,1.08,1.13],PTS=[10,8,6,5,4,3,2,1];
+const NW=12,PTS=[10,8,6,5,4,3,2,1];
 const COST={vel:7,res:5,lac:8,tec:3,sor:3,vir:3,sub:4},FREC=12,FDES=6,FRACE=6;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-function newSea(n){return{n:n,cal:CW.map((w,i)=>{const p=rProva(i===CW.length-1);return{w:w,nm:i===CW.length-1?'Campionat':'Jornada '+(i+1),est:p.est,dist:p.dist,lv:CLV[i]+0.03*(n-1),done:false}})}}
+// CALENDARI PER CATEGORIA (v6.6, Pas 4; Perfil del nedador v2 §8 i proves de la Lliga Catalana 2026-27 sense 75/150/300)
+const PCAT=(()=>{const st=['lliure','esquena','braza','papa'],o={};
+ o.pbj=[...st.map(e=>[e,25]),...st.map(e=>[e,50]),['lliure',100],['estils',100]];
+ o.ben=[...[25,50,100].flatMap(d=>st.map(e=>[e,d])),['lliure',200],['estils',100],['estils',200]];
+ o.ale=[...[50,100,200].flatMap(d=>st.map(e=>[e,d])),['lliure',400],['estils',100],['estils',200],['estils',400]];
+ o.inf=[...[50,100,200].flatMap(d=>st.map(e=>[e,d])),['lliure',400],['estils',200],['estils',400]];
+ o.jun=o.abj=o.sen=o.inf;return o})();
+// tipus: [nom curt, probabilitat setmanal, proves, multiplicador de punts, nivell dels rivals]
+const CTIP={lliga:['Jornada de lliga',.40,1,1,1.00],trofeu:['Trofeu per invitació',.25,2,1,1.02],control:['Control de marques',.20,1,.5,.98],open:['Festival / Open',.15,0,1,1.00],
+ ter:['Important',0,2,2,1.06],copa:['Important',0,2,2,1.06],fin:['Important',0,2,3,1.10]};
+const IMPW=[4,8,12];
+function newSea(n,cat){cat=cat||'pbj';const P=PCAT[cat]||PCAT.inf,cn=catN(cat),gran=P.filter(x=>x[1]>=50),sl=(a,k)=>pickN(a,k).map(x=>({est:x[0],dist:x[1],tr:[]}));
+ const it=pickN(['ter','copa'],2).concat(['fin']),cal=[];let nl=0;
+ for(let w=1;w<=NW;w++){let t,nm,msg='';const ii=IMPW.indexOf(w);
+  if(ii>=0){t=it[ii];nm=t==='ter'?`Campionat Territorial ${cn} d'Hivern`:t==='copa'?`Copa Interclubs ${cn} del Principat`:(cat==='pbj'||cat==='ben'?`Final Territorial ${cn}`:`Campionat Estatal ${cn}`)}
+  else{const r=Math.random();t=r<.40?'lliga':r<.65?'trofeu':r<.85?'control':'open';
+   if(t==='lliga')nm=`Jornada ${++nl} de la Lliga Catalana ${cn}`;
+   else if(t==='trofeu'){const h=pick(CLUBS);nm=`Trofeu ${h}`;msg=`El ${h} et convida al seu trofeu!`}
+   else if(t==='control')nm='Control de marques de la Federació';
+   else nm=pick(['Open de Tardor','Festival de Nadal',"Open d'Hivern",'Festival de Primavera'])}
+  const T=CTIP[t],np=t==='open'?1+Math.floor(Math.random()*2):T[2];
+  cal.push({w:w,t:t,imp:ii>=0,nm:nm,msg:msg,mult:T[3],lv:T[4]+0.03*(n-1),ch:t==='control',pv:t==='control'?[]:sl(ii>=0?gran:P,np),done:false})}
+ return{n:n,cat:cat,cal:cal}}
 // MODE HISTÒRIA (v6.5, Pas 3 aprovat per Jaime 6/12/2026): 3 partides, cadascuna amb el seu nedador. Clau cnnHist.
 // Tothom comença a Prebenjamí amb les qualitats a 25. Sostre de qualitats per categoria (TOPE).
 const TOPE={pbj:50,ben:60,ale:70,inf:80,jun:90,abj:95,sen:100};
 let HS={cur:-1,s:[null,null,null]},HD=null,pfNew=-1;
 function newSlot(pf){const q={};['vel','res','lac','tec','sor','vir','sub','for','flx'].forEach(k=>q[k]=25);
- return{pf:Object.assign({},pf),cat:'pbj',Q:q,F:0,E:100,H:70,day:0,fr:0,fmax:3,avui:[],WK:0,SEA:newSea(1),DLT:{},C:0,wkQ:Object.assign({},q),wk:''}}
+ return{pf:Object.assign({},pf),cat:'pbj',Q:q,F:0,E:100,H:70,day:0,fr:0,fmax:3,avui:[],WK:0,SEA:newSea(1,'pbj'),DLT:{},C:0,wkQ:Object.assign({},q),wk:''}}
 function saveHist(){try{localStorage.setItem('cnnHist',JSON.stringify(HS))}catch(e){}}
 function useSlot(i){HD=HS.s[i];HS.cur=i;['vel','res','lac','tec','sor','vir','sub','for','flx'].forEach(k=>{if(HD.Q[k]==null)HD.Q[k]=25});
  Q=HD.Q;F=HD.F;SEA=HD.SEA;WK=HD.WK;DLT=HD.DLT||{};PF=avDef(Object.assign({},HD.pf));savePF();saveHist()}
@@ -543,11 +567,16 @@ function loadQ(){try{const o=JSON.parse(localStorage.getItem('cnnHist')||'null')
  // primera vegada: el nedador que ja tenies passa a la partida 1 (la història comença de nou, a Prebenjamí)
  if(!localStorage.getItem('cnnHist')&&PF){HS.s[0]=newSlot(PF);HS.cur=0;saveHist()}
  if(HS.cur>=0&&HS.s[HS.cur])useSlot(HS.cur);else{HS.cur=-1;HD=null;Q={};['vel','res','lac','tec','sor','vir','sub','for','flx'].forEach(k=>Q[k]=25);SEA=newSea(1);WK=0;F=0}
- SEA.cal.forEach(c=>{if(!c.done&&!(c.tr&&c.tr.length)&&!(DOK[c.est]||[]).includes(c.dist)){const p=rProva(c.nm==='Campionat');c.est=p.est;c.dist=p.dist}})}
+ if(HD&&(!SEA.cal.length||!SEA.cal[0].pv)){HD.SEA=SEA=newSea(SEA.n||1,HD.cat)}}
 function saveQ(){if(!HD)return;HD.Q=Q;HD.F=F;HD.SEA=SEA;HD.WK=WK;HD.DLT=DLT;saveHist()}
 const pend=()=>SEA.cal.find(c=>c.w===WK&&!c.done);
+// competició d'aquesta setmana (es veu des de dilluns) i prova oficial que s'està nedant
+const thisC=()=>SEA.cal.find(c=>c.w===(HD&&HD.day>4?WK:WK+1));
+const offPv=()=>{if(!OFF)return null;const c=SEA.cal.find(x=>x.w===OFF.w);return c&&c.pv?c.pv[OFF.i]:null};
+const cPts=c=>(c.pv||[]).reduce((a,x)=>a+(x.pts||0),0);
+const pvTxt=c=>c.ch&&!c.pv.length?'tries tu la prova':(c.pv||[]).map(x=>`${x.dist} m ${nomE(x.est).toLowerCase()}`).join(' i ');
 const NT=3,ntr=c=>c&&c.tr?c.tr.length:0;
-function bestOf(c){const ok=c.tr.filter(x=>x.pos).sort((a,b)=>a.pos-b.pos||a.t-b.t)[0];c.pos=ok?ok.pos:0;c.t=ok?ok.t:null;c.dq=ok?'':c.tr[c.tr.length-1].dq;c.pts=ok?PTS[ok.pos-1]:0}
+function bestOf(c,m){const ok=c.tr.filter(x=>x.pos).sort((a,b)=>a.pos-b.pos||a.t-b.t)[0];c.pos=ok?ok.pos:0;c.t=ok?ok.t:null;c.dq=ok?'':c.tr[c.tr.length-1].dq;c.pts=ok?Math.round(PTS[ok.pos-1]*(m||1)*10)/10:0}
 const nextC=()=>SEA.cal.find(c=>!c.done);
 const over=()=>!nextC();
 // v6.3: a Individual el nedador és de nivell estàndard de la categoria triada i va fresc (sense fatiga)
@@ -737,7 +766,7 @@ function mkBots(){
 function botD(bt,tm){const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
 
 function reset(){setQR();sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
- mkBots();const b=best()[BK()];if(OFF){say(`${OFF.nm} (oficial): ${dist} m ${nomE(est).toLowerCase()}. Intent ${ntr(pend())+1} de ${NT}: compta el millor, però cada intent cansa. Fatiga: ${Math.round(F)}`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
+ mkBots();const b=best()[BK()];if(OFF){say(`${OFF.nm} (oficial): ${dist} m ${nomE(est).toLowerCase()}. Intent ${ntr(offPv())+1} de ${NT}: compta el millor, però cada intent cansa. Fatiga: ${Math.round(F)}`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
 
 function start(){if(!PF){drawPF();say('Primer crea el teu perfil amb un àlies','bad');return}
  if(document.body.dataset.pg&&document.body.dataset.pg!=='set')return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
@@ -882,9 +911,9 @@ function wallAct(tp){
  const rec=saveBest(t);sfx('tap');sfx('cheer',pos<=3?1:.6);if(pos===1)sfx('fanfare');if(rec)sfx('rec');const op=offEnd(pos);say((pos===1?'Primer lloc!':`Has quedat ${pos}è`)+(rec?' · rècord personal!':'')+(op?` · ${op}`:'')+(wh?" · has tocat amb la mà de l'última braçada: l'altra arribava abans":tq.pen?' · arribada massa enganxada a la paret':''),pos<=3||rec?'good':'');result(rec);ctl();
 }
 
-function offEnd(pos){if(!OFF)return'';const c=SEA.cal.find(x=>x.w===OFF.w);OFF=null;if(!c||c.done)return'';
- c.tr=c.tr||[];c.tr.push({pos:pos,t:pos?t:null,dq:pos?'':dqR});bestOf(c);if(c.tr.length>=NT)c.done=true;F=Math.min(100,F+FRACE);saveQ();drawQ();lligaBtn();
- return `intent ${c.tr.length} de ${NT}`+(c.done?` · +${c.pts} punts de temporada`+(over()?' · temporada acabada!':''):` · el millor de moment val ${c.pts} punts`)}
+function offEnd(pos){if(!OFF)return'';const c=SEA.cal.find(x=>x.w===OFF.w),pv=offPv();OFF=null;if(!c||c.done||!pv||pv.done)return'';
+ pv.tr.push({pos:pos,t:pos?t:null,dq:pos?'':dqR});bestOf(pv,c.mult);if(pv.tr.length>=NT)pv.done=true;F=Math.min(100,F+FRACE);saveQ();drawQ();lligaBtn();
+ return `intent ${pv.tr.length} de ${NT}`+(pv.done?` · ${pv.pts} punts`:` · el millor de moment val ${pv.pts} punts`)}
 function result(rec){
  const b=best()[BK()];
  const rows=[["Prova",`${dist} m ${nomE(est).toLowerCase()}`],["Temps de reacció",react?fmt(react):'–']];
@@ -902,7 +931,7 @@ function ctl(){
  const key=state==='ready'||inBlock()?'start|'+est:[state,ph,near,last,est,ce,len,canSA(),rEndOn].join('|');if(key===ck)return;ck=key;
  let h='';
  if(state==='end'&&scrJoc)h=rEndOn?`<div class="r">${btn('wl','bTorna','Canviar de prova','estil, distància, rivals')+btn('go','bStart','Tornar a nedar',pend()?'amistós':'la mateixa prova')}</div>`:'';
- else if(state==='menu'||state==='end')h=`<div class="r">${btn('go','bStart',OFF?'Començar la competició':state==='end'?'Tornar a nedar':'Començar',OFF?`oficial · intent ${ntr(pend())+1} de ${NT}`:pend()?'amistós · la competició és al botó groc':'amistós')}</div>`;
+ else if(state==='menu'||state==='end')h=`<div class="r">${btn('go','bStart',OFF?'Començar la competició':state==='end'?'Tornar a nedar':'Començar',OFF?`oficial · intent ${ntr(offPv())+1} de ${NT}`:pend()?'amistós · la competició oficial, a Entrenar':'amistós')}</div>`;
  else if(state==='ready'||inBlock())h=`<div class="r hc2">${btn('hc','fcE','Dit E')+btn('hc','fcD','Dit D')}</div><div class="lab" id="fLab" style="text-align:center"></div><div class="r">${btn('go sx','fjE','SALTA')+btn('go sx','fjD','SALTA')}</div>`;
  else if(state==='race'){
   let w='';
@@ -1068,11 +1097,11 @@ function descansar(){if(!HD||HD.fr>=HD.fmax)return;F=Math.max(0,F-5);HD.E=Math.m
 function nextDay(){if(!HD)return;lastUp=[];OFF=null;
  if(HD.day<4){night();HD.day++;morning();saveQ();drawQ();say(`Bon dia! ${DIES[HD.day]}: energia ${HD.E}`);return}
  if(HD.day===4){night();HD.fr=HD.fmax;WK++;HD.day=5;HD.wk='';DLT={};Q9.forEach(x=>{const k=x[0];DLT[k]=Math.round((Q[k]-(HD.wkQ[k]||Q[k]))*10)/10});saveQ();drawQ();lligaBtn();
-  say(pend()?`Cap de setmana de competició: ${pend().nm}!`:'Cap de setmana: tria què fas','good');return}
+  say(pend()?`Cap de setmana: ${pend().nm}!`:'Cap de setmana: tria què fas','good');return}
  // cap de setmana → dilluns
- const pc=pend();if(pc){if(ntr(pc))pc.done=true;else{pc.done=true;pc.tr=[];pc.pos=0;pc.pts=0;pc.dq='salt'}}
+ const pc=pend();if(pc){pc.done=true;pc.pv.forEach(x=>{if(!ntr(x)){x.pos=0;x.pts=0;x.dq='salt'}x.done=true});if(!pc.pv.length)pc.salt=true}
  if(HD.wk==='ent')night();HD.wk='';HD.day=0;HD.fmax=3;HD.C=0;HD.wkQ=Object.assign({},Q);
- if(over()){SEA=newSea(SEA.n+1);WK=0;say(`Temporada ${SEA.n}! Els rivals són una mica més forts`,'good')}else say(`Setmana ${WK+1}: a entrenar!`,'good');
+ if(over()){SEA=newSea(SEA.n+1,HD.cat);WK=0;say(`Temporada ${SEA.n}! Els rivals són una mica més forts`,'good')}else say(`Setmana ${WK+1}: a entrenar!`,'good');
  morning();saveQ();drawQ();lligaBtn()}
 function wkDo(w){if(!HD||HD.day<5||HD.wk)return;
  if(w==='ent'){HD.wk='ent';HD.fmax=2;morning();say('Avui entrenes: tens 2 franges','good')}
@@ -1085,18 +1114,26 @@ function drawQ(){$('dHd').textContent=dayHd();
  const stt=`<div class="dst"><div>Energia del dia <b>${Math.round(HD.E)}</b><div class="bb"><i style="width:${HD.E}%;background:var(--ok)"></i></div></div><div>Fatiga · ${fName()} <b>${Math.round(F)}</b><div class="bb"><i style="width:${F}%;background:${fc}"></i></div></div></div>`;
  let h=stt;
  if(wke&&HD.wk!=='ent'){
-  const cp=pc?`<button class="y" id="wC">${ntr(pc)?`Competició: ${pc.nm} · intent ${ntr(pc)+1}/${NT}`:`Competir: ${pc.nm}`}<small>${pc.dist} m ${nomE(pc.est).toLowerCase()} · cada intent +${FRACE} de fatiga${ntr(pc)?` · ara: ${pc.pos?pc.pos+'è':'0 p'}`:''}</small></button>`:`<button disabled>Aquest cap de setmana no hi ha competició<small>${nc?`La propera: setmana ${nc.w}, ${nc.nm}`:''}</small></button>`;
-  h+=`<div class="wkd">${cp}${HD.wk?`<button disabled>${HD.wk==='desc'?'Has descansat':'Fet'}</button>`:`<button id="wE">Entrenar<small>un dia extra amb 2 franges</small></button><button id="wD">Descansar<small>−15 de fatiga</small></button>`}</div>`;
+  const comp=pc&&pc.pv.some(x=>ntr(x));let cp='';
+  if(pc&&!HD.wk){cp=`<div class="wkh"><b>${pc.imp?'⭐ ':''}${esc(pc.nm)}</b><span>${pc.msg?esc(pc.msg)+' · ':''}${pc.imp?'Competició important · punts ×'+pc.mult:pc.mult<1?'Punts ×0,5: ideal per fer marca':''} · cada intent +${FRACE} de fatiga, fins a ${NT} per prova</span></div>`;
+   if(pc.ch&&!pc.pv.length)cp+=`<div class="chs wch">${(PCAT[HD.cat]||PCAT.inf).map((x,i)=>`<button data-ch="${i}">${x[1]} ${nomE(x[0]).toLowerCase()}</button>`).join('')}</div>`;
+   cp+=pc.pv.map((x,i)=>`<button class="y" data-pv="${i}" ${x.done?'disabled':''}>${x.dist} m ${nomE(x.est).toLowerCase()}<small>${ntr(x)?`${x.pos?x.pos+'è · '+fmt(x.t)+' · '+x.pts+' p':'0 p'}${x.done?'':` · intent ${ntr(x)+1}/${NT}`}`:'Nedar (oficial)'}</small></button>`).join('')}
+  else if(!pc)cp=`<button disabled>Aquest cap de setmana no hi ha competició</button>`;
+  h+=`<div class="wkd">${cp}${HD.wk?`<button disabled>${HD.wk==='desc'?'Has descansat':'Fet'}</button>`:comp?'':`<button id="wE">Entrenar en lloc de competir<small>un dia extra amb 2 franges</small></button><button id="wD">Descansar<small>−15 de fatiga</small></button>`}</div>`;
  }else{
+  {const tc=thisC();if(tc&&HD.day<5)h+=`<div class="frg" style="color:var(--ink)">🏁 Aquest cap de setmana: <b>${tc.imp?'⭐ ':''}${esc(tc.nm)}</b> · ${pvTxt(tc)}</div>`}
   h+=`<div class="frg">Franges d'avui${[0,1,2].slice(0,HD.fmax).map(i=>`<i class="${i<HD.fr?'u':''}"></i>`).join('')}${HD.fr>=HD.fmax?' · ja has acabat el dia':''}</div><div class="eg">`+ENT.map(e=>{const n=HD.avui.filter(x=>x===e[0]).length;return `<button data-e="${e[0]}" class="${n?'fet':''}" ${HD.fr>=HD.fmax||HD.E<e[2]?'disabled':''}>${e[1]}${n?' ✓':''}<small>⚡${e[2]} · ${qN(e[4])}</small></button>`}).join('')+`<button class="ds" id="bDes" ${HD.fr>=HD.fmax?'disabled':''}>😴 Descansar <small style="display:inline">· +20 d'energia, −5 de fatiga</small></button></div>`}
  $('dia').innerHTML=h;
  $('dia').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>train(b.dataset.e));
- const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on('bDes',descansar);on('wE',()=>wkDo('ent'));on('wD',()=>wkDo('desc'));on('wC',()=>{setPg('set');$('bLliga').click()});
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on('bDes',descansar);on('wE',()=>wkDo('ent'));on('wD',()=>wkDo('desc'));on('wC',()=>{});
+ $('dia').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const x=(PCAT[HD.cat]||PCAT.inf)[+b.dataset.ch];pc.pv=[{est:x[0],dist:x[1],tr:[]}];saveQ();drawQ()});
+ $('dia').querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pv,x=pc.pv[i];if(x.done)return;OFF={w:pc.w,i:i,nm:pc.nm,lv:pc.lv};dist=x.dist;setEst(x.est);drawChips();setPg('set');reset();lligaBtn()});
  $('qrows').innerHTML=`<p class="nt" style="margin:0 0 4px">Sostre a ${catN(HD.cat)}: ${top}. Entre parèntesis, el que ha canviat l'última setmana.</p>`+Q9.map(x=>{const k=x[0],v=Q[k],dl=DLT[k]||0;return `<div class="qr2 ${lastUp.includes(k)?'up':''}"><span>${x[1]}</span><span class="bar"><i style="width:${v}%"></i><u style="left:${top}%"></u></span><span class="n">${n1(v)}${dl?`<br><small style="color:${dl>0?'var(--ok)':'var(--red)'}">(${dl>0?'+':''}${n1(dl)})</small>`:''}</span></div>`}).join('');
  $('temp').innerHTML=`<div class="tp"><div><b>${catN(HD.cat)} · Temporada ${SEA.n}</b></div>
- <table>${SEA.cal.map(c=>`<tr class="${c===nc?'nx':''}"><td>Setm. ${c.w} · ${c.nm}: ${c.dist} m ${nomE(c.est).toLowerCase()}</td><td class="num">${c.done?(c.pos?`${c.pos}è · ${fmt(c.t)} · ${c.pts} p`:(c.dq==='salt'?'No hi vas anar':c.dq==='aband'?'Aband.':'Desq.')+' · 0 p'):c===pc?(ntr(c)?`intent ${ntr(c)}/${NT} · ${c.pos?c.pos+'è · '+c.pts+' p':'0 p'}`:'aquest cap de setmana!'):'–'}</td></tr>`).join('')}
- <tr><td><b>Punts de temporada</b></td><td class="num"><b>${SEA.cal.reduce((a,c)=>a+(c.pts||0),0)}</b> / ${PTS[0]*SEA.cal.length}</td></tr></table></div>`;
- const bs=$('bSet');bs.textContent=HD.day<4?'Dia següent →':HD.day===4?'Acabar la setmana →':pc&&!ntr(pc)?'Saltar-la i començar la setmana →':'Començar la setmana →'}
+ <p class="nt" style="margin:2px 0 6px">⭐ = important (es veuen des de l'inici). Les altres es coneixen el dilluns de cada setmana.</p>
+ <table>${SEA.cal.filter(c=>c.imp||c.w<=WK+1).map(c=>`<tr class="${c===nc?'nx':''}"><td>Setm. ${c.w} · ${c.imp?'⭐ ':''}${esc(c.nm)}<br><small style="color:var(--mut)">${pvTxt(c)}</small></td><td class="num">${c.done?(c.pv.some(x=>x.pos)?`${String(cPts(c)).replace('.',',')} p`:c.pv.some(x=>x.dq&&x.dq!=='salt')?'0 p':'No hi vas anar'):c===pc?(c.pv.some(x=>ntr(x))?`${String(cPts(c)).replace('.',',')} p`:'aquest cap de setmana!'):'–'}</td></tr>`).join('')}
+ <tr><td><b>Punts de temporada</b></td><td class="num"><b>${String(Math.round(SEA.cal.reduce((a,c)=>a+cPts(c),0)*10)/10).replace('.',',')}</b></td></tr></table></div>`;
+ const bs=$('bSet');bs.textContent=HD.day<4?'Dia següent →':HD.day===4?'Acabar la setmana →':pc&&!pc.pv.some(x=>ntr(x))&&!HD.wk?'Saltar-la i començar la setmana →':'Començar la setmana →'}
 $('bSet').onclick=()=>{if(state==='race'||state==='ready')return;nextDay()};
 $('bRst').onclick=()=>{if(state==='race'||state==='ready')return;setPg('slot')};
 // PARTIDES (3)
@@ -1111,9 +1148,9 @@ function drawSlots(){$('slotL').innerHTML=HS.s.map((d,i)=>d?`<div class="sl"><sp
  L.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{pfNew=+b.dataset.new;pfEdit=true;drawPF()})}
 function pfSaved(){if(pfNew>=0){const i=pfNew;pfNew=-1;HS.s[i]=newSlot(PF);useSlot(i);drawQ();lligaBtn();return}if(HD){HD.pf=Object.assign({},PF);saveHist()}}
 $('bFitxa').onclick=()=>{if(state==='race'||state==='ready')return;setPg('ent')};
-function lligaBtn(){const b=$('bLliga'),pc=pend(),nc=nextC();b.textContent=pc?`Competició: ${pc.nm} · ${pc.dist} m ${nomE(pc.est).toLowerCase()} · intent ${ntr(pc)+1}/${NT}`:nc?`Propera (setm. ${nc.w}): ${nc.dist} m ${nomE(nc.est).toLowerCase()} · practicar`:'Temporada acabada'}
-$('bLliga').onclick=()=>{if(state==='race'||state==='ready')return;const pc=pend(),c=pc||nextC();if(!c){$('fitxa').scrollIntoView({behavior:'smooth'});return}
- OFF=pc?{w:pc.w,nm:pc.nm,lv:pc.lv}:null;dist=c.dist;setEst(c.est);drawChips();reset();if(!pc)say(`Amistós per preparar la setmana ${c.w}: ${dist} m ${nomE(est).toLowerCase()}`);window.scrollTo({top:0,behavior:'smooth'})};
+function lligaBtn(){const b=$('bLliga'),nc=nextC(),pv=offPv(),x=nc&&nc.pv[0];b.textContent=OFF&&pv?`Oficial: ${OFF.nm} · ${pv.dist} m ${nomE(pv.est).toLowerCase()} · intent ${ntr(pv)+1}/${NT}`:x?`Practicar: ${x.dist} m ${nomE(x.est).toLowerCase()} (setm. ${nc.w})`:nc?`Propera: ${nc.nm} (setm. ${nc.w})`:'Temporada acabada'}
+$('bLliga').onclick=()=>{if(state==='race'||state==='ready'||OFF)return;const c=nextC(),x=c&&c.pv[0];if(!x){setPg('ent');return}
+ dist=x.dist;setEst(x.est);drawChips();reset();say(`Amistós per preparar ${c.nm}: ${dist} m ${nomE(est).toLowerCase()}. Les proves oficials es neden el cap de setmana, des d'Entrenar.`)};
 // PANTALLA D'INICI I AJUSTOS (v5.2). NOM: nom provisional del joc, fàcil de canviar aquí.
 const NOM='Navàs <b>Swim Pro</b>';
 let AJ={so:true,vol:70,vib:true,mus:true,efx:true,veu:true,vtp:'grav',fs:matchMedia('(pointer:coarse)').matches};
