@@ -110,6 +110,36 @@ body[data-pg=set] #res{display:none}
 .pnav .ok{width:auto;margin:0;padding:0 18px;min-height:50px}
 .pnav .lnk{min-height:50px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;font-weight:600;font-size:14px}
 #fitxa{margin-top:0;flex:1;min-height:0}
+/* v6.5 ENTRENAMENT DIA A DIA i PARTIDES (Jaime 6/12/2026) */
+#slots{display:none!important}
+body[data-pg=slot] #slots{display:flex!important;flex:1;min-height:0;flex-direction:column;gap:10px}
+#slots h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0}
+.sl{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sl .av{width:40px;height:88px;flex:none}.sl .av svg{width:100%;height:100%}
+.sl .nm{flex:1;min-width:0;line-height:1.2}.sl .nm b{font:700 22px/1.1 "Barlow Condensed",sans-serif;display:block}.sl .nm span{font-size:13px;color:var(--mut)}
+.sl .bt{display:flex;flex-direction:column;gap:6px}
+.sl button{min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;padding:0 12px}
+.sl button.y{background:var(--y);border-color:var(--y);color:#2a2200}.sl button.r{color:var(--red)}
+.sl.buit{border-style:dashed;min-height:88px}
+.dst{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin-bottom:8px}
+.dst .bb{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:3px}.dst .bb i{display:block;height:100%;border-radius:5px}
+.dst b{float:right}
+.frg{font-size:13px;color:var(--mut);margin:0 0 6px}.frg i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pool);margin-left:4px;vertical-align:-1px}.frg i.u{background:var(--line)}
+.eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.eg button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:56px;padding:4px 3px;font-weight:600;font-size:13px;line-height:1.15;color:inherit}
+.eg button small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
+.eg button:disabled{opacity:.4}
+.eg button.ds{grid-column:span 3;min-height:44px;background:var(--bg)}
+.eg button.fet{border-color:var(--ok)}
+.wkd{display:grid;gap:8px}.wkd button{min-height:58px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:16px;color:inherit}
+.wkd button small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.wkd button.y{background:var(--y);border-color:var(--y);color:#2a2200}.wkd button.y small{color:#2a2200}
+.qr2{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.qr2 .bar{position:relative;height:10px;border-radius:5px;background:var(--line);overflow:visible}
+.qr2 .bar i{display:block;height:100%;background:var(--pool);border-radius:5px;transition:width .5s}
+.qr2 .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.qr2.up .bar i{background:var(--ok)}
+.qr2 .n{text-align:right;font-variant-numeric:tabular-nums}
 #fitxa .hlp{display:none}
 #fitxa .qr{margin:5px 0}
 #reg{flex:1;min-height:0;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -146,6 +176,8 @@ body[data-scr=inici] .wrap>:not(#inici):not(style):not(script){display:none!impo
 body:not([data-scr=inici]) #inici{display:none}
 body[data-mode=ind] #fitxa,body[data-mode=ind] #rowL{display:none}
 body[data-mode=his] #rowInd{display:none}
+body[data-mode=his] #rowCat{display:none}
+#cCat button{font-size:13px;padding-left:2px;padding-right:2px}
 .ini{padding-top:10px}
 .ini .logo{background:#111;color:#fff;border-radius:18px;padding:22px 18px 18px;text-align:center;position:relative;overflow:hidden;margin-bottom:12px}
 .ini .logo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--y) 0 22px,#111 22px 44px)}
@@ -249,7 +281,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v6.2</div>
+ <div class="ver">Prototip v6.5</div>
 </section>
 
 <style>
@@ -270,6 +302,17 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .pf .who span{font-size:13px;color:var(--mut)}
 .pf .capd{width:34px;height:34px;border-radius:50%;flex:none;display:block;overflow:hidden}
 .pf .capv{width:96px;height:96px;margin:2px auto 0}
+/* v6.4 NEDADOR DE COS SENCER (Jaime 6/12/2026) */
+.pf .avrow{display:flex;gap:10px;align-items:flex-start}
+.pf .avp{width:120px;height:264px;flex:none}
+.pf .avp svg{width:100%;height:100%}
+.pf .avo{flex:1;min-width:0}
+.pf .avo .caps button{width:34px;height:34px}
+.pf .chs{display:flex;flex-wrap:wrap;gap:6px}
+.pf .chs button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:42px;padding:0 12px;font-weight:600;font-size:14px;color:inherit}
+.pf .chs button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);background:var(--y);color:#2a2200}
+.fh .av{width:52px;height:114px;flex:none;margin:-6px 0}
+.fh .av svg{width:100%;height:100%}
 .pf .pats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .pf .pats button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;min-height:44px;color:inherit}
 .pf .pats button svg{width:34px;height:34px}
@@ -293,7 +336,8 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .pf .ok{margin-top:6px;width:100%;min-height:46px;border:0;border-radius:10px;background:var(--pool);color:#fff;font-weight:600}
 </style>
 <div class="pf" id="perfil"></div>
-<div class="lab" id="rowInd" style="font-size:13px;margin-bottom:6px">Carrera ràpida amb el teu nedador. Per entrenar i fer la temporada, ves al Mode història.</div>
+<div class="lab" id="rowInd" style="font-size:13px;margin-bottom:6px">Carrera ràpida: tries la categoria i neden nedadors de nivell estàndard d'aquella categoria (tu i els rivals). Per entrenar i fer la temporada, ves al Mode història.</div>
+<div id="rowCat"><div class="lab">Categoria</div><div class="chips" id="cCat"></div></div>
 <div class="lab">Estil</div><div class="chips" id="cEst"></div>
 <div class="lab">Distància (piscina de 25 m)</div><div class="chips" id="cDist"></div>
 <div class="lab">Rivals</div><div class="chips" id="cNiv"></div>
@@ -433,14 +477,15 @@ body.racing .wz .lab{margin:0}
 .qr .ct{font-size:11px;color:var(--mut)}
 </style>
 <div class="fx" id="fitxa">
-<h2>El teu nedador <span id="wk" style="font-size:15px;color:var(--mut);font-weight:500"></span></h2>
-<div id="temp"></div>
-<p>Reparteix les sessions de la setmana. Cada qualitat millora el que entrenes i baixa una mica si no la toques. Com més alta, més costa pujar-la. Cada sessió cansa (el número petit és la fatiga que suma); les sessions que no fas són descans. Amb molta fatiga millores menys i a la piscina vas més lent.</p>
+<h2 id="dHd">Entrenament</h2>
+<p>Cada dia tens 3 franges i una barra d'energia. Prem un entreno i la qualitat puja al moment (com més alta, més costa). Cada entreno gasta energia i suma fatiga. «Descansar» ocupa una franja: recuperes energia i fatiga. «Dia següent» acaba el dia: les franges que no fas són descans. Repetir el mateix entreno el mateix dia rendeix menys. Amb molta fatiga millores poc i a la piscina vas més lent. El cap de setmana tries: competir, entrenar o descansar.</p>
+<p>Què fa cada qualitat a la carrera: <b>velocitat</b> = velocitat màxima; <b>resistència</b> = recuperes més i gastes menys; <b>làctic</b> = l'esprint gasta menys; <b>tècnica</b> = el ritme eficient avança més; <b>sortida</b> = zona perfect de reacció més ampla i millor capbussada; <b>viratge</b> = zona verda més ampla; <b>subaquàtic</b> = més ràpid i menys aire sota l'aigua; <b>força</b> = més impuls (properament a la cursa); <b>flexibilitat</b> = menys risc de lesió (properament). Al Mode història cada categoria té un sostre: a Prebenjamí no es pot passar de 50.</p>
+<div id="dia"></div>
 <div id="qrows"></div>
-<div style="font-size:14px;margin-top:6px">Sessions: <b id="ses">0</b>/10 · descans: <b id="desc">10</b> · fatiga després de la setmana: <b id="fprev" class="num">0</b></div>
-<div class="fxb"><button class="pr" id="bSet">Fer la setmana</button><button id="bRst">Nedador nou</button></div>
-<p style="margin-top:10px">Què fa cada qualitat a la carrera: <b>velocitat</b> = velocitat màxima; <b>resistència</b> = recuperes més i gastes menys; <b>làctic</b> = l'esprint gasta menys; <b>tècnica</b> = el ritme eficient avança més; <b>sortida</b> = zona perfect de reacció més ampla i millor capbussada; <b>viratge</b> = zona verda més ampla; <b>subaquàtic</b> = més ràpid i menys aire sota l'aigua.</p>
+<div id="temp"></div>
+<div class="fxb" id="dBt"><button class="pr" id="bSet">Dia següent →</button><button id="bRst">Partides</button></div>
 </div>
+<div id="slots" class="pgk"><h2>Tria la partida</h2><div id="slotL"></div><p class="nt">Cada partida és un nedador diferent amb la seva història. Tothom comença a <b>Prebenjamí</b> amb les qualitats a 25.</p></div>
 
 <details class="rules">
 <summary>Com es juga i quines normes vigila el jutge</summary>
@@ -454,7 +499,7 @@ body.racing .wz .lab{margin:0}
 <li><b>Barra de la paret:</b> a prop de la paret apareix una barra amb la distància. Prem el viratge o l'arribada quan la marca sigui a la zona verda: <b>perfect!</b> A la groga perds una mica; fora, molt. Als tocs la zona verda és al mig: si arribes massa enganxat a la paret (zona vermella), la braçada queda encallada i també perds temps.</li><li><b>Viratge:</b> braça i papallona, toc amb les dues mans alhora: apareixen dos cercles i els has de prémer a la vegada (amb els dos dits). Lliure i esquena, voltereta: el punt perfect és a 0,8 m de la paret (la zona verda s'eixampla entrenant viratges); més lluny de 1,6 m no la pots fer.</li>
 <li><b>Teclat:</b> espai = començar / sortir · ← → = braç esquerre i dret (lliure i esquena) · braça i papallona: ↑ = braçada, → = cama, ← = recobrament · ↓ = respirar · S (mantenir) = subaquàtic · F = filipina · V = voltereta · 1 = toc 1 mà · Z i M = mà esquerra i mà dreta (els dos cercles alhora, o la mà de l'arribada) · E = toc d'esquena · C = toc de cara · A = segon alè · Esc o P = pausa (continuar, reiniciar o abandonar).</li>
 <li><b>Arribada:</b> braça i papallona, els dos cercles alhora; esquena, d'esquena; lliure i esquena, toca amb la mà <b>contrària a l'última braçada</b> (la que ja ve endavant): si toques amb la mateixa mà, perds temps.</li>
-<li><b>Proves:</b> lliure de 25 a 400 m; esquena, braça i papallona fins a 200 m; estils 100, 200 i 400 m.</li>
+<li><b>Proves:</b> lliure de 25 a 400 m; esquena, braça i papallona fins a 200 m; estils 100, 200 i 400 m.</li><li><b>Categories:</b> a Individual tries la categoria (de Prebenjamí a Sènior). Tu i els rivals sou nedadors de nivell estàndard d'aquella categoria, i els temps s'assemblen als reals (un 50 lliure prebenjamí, uns 52 s; sènior, uns 27 s). Els rivals són de clubs amb sobrenom.</li>
 <li><b>Estils:</b> cada quart de la prova un estil, en aquest ordre: <b>papallona, esquena, braça i lliure</b>. Comences amb salt de palanca. En cada <b>canvi d'estil</b> has d'acabar com en l'arribada de l'estil que deixes: papallona → esquena, toc amb les <b>dues mans</b>; esquena → braça, toc <b>d'esquena</b> (panxa amunt) i després gires; braça → lliure, toc amb les <b>dues mans</b>. Una voltereta en un canvi és desqualificació. Dins de cada estil, els viratges són els del seu estil.</li>
 </ul>
 </details>
@@ -472,6 +517,7 @@ const ST={
 // Estils individuals: 100, 200 i 400 m, en l'ordre papallona, esquena, braça, lliure.
 const EST=['lliure','esquena','braza','papa','estils'];
 const IMO=['papa','esquena','braza','lliure'];
+// v6.4: Jaime (6/12/2026) NO vol 75, 150 ni 300 m al joc.
 const DOK={lliure:[25,50,100,200,400],esquena:[25,50,100,200],braza:[25,50,100,200],papa:[25,50,100,200],estils:[100,200,400]};
 const nomE=k=>k==='estils'?'Estils':ST[k].n;
 function rProva(camp){const e=pick(EST);let ds=DOK[e];if(camp)ds=ds.filter(x=>x>=50&&x<=200);return{est:e,dist:pick(ds)}}
@@ -483,24 +529,47 @@ const NW=12,CW=[3,6,9,12],CLV=[1.0,1.04,1.08,1.13],PTS=[10,8,6,5,4,3,2,1];
 const COST={vel:7,res:5,lac:8,tec:3,sor:3,vir:3,sub:4},FREC=12,FDES=6,FRACE=6;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function newSea(n){return{n:n,cal:CW.map((w,i)=>{const p=rProva(i===CW.length-1);return{w:w,nm:i===CW.length-1?'Campionat':'Jornada '+(i+1),est:p.est,dist:p.dist,lv:CLV[i]+0.03*(n-1),done:false}})}}
-function loadQ(){try{const o=JSON.parse(localStorage.getItem('cnnNed')||'null');if(o){Q=o.Q;if(o.SEA){WK=o.WK||0;F=o.F||0;SEA=o.SEA}}}catch(e){}TR.forEach(x=>{if(Q[x[0]]==null)Q[x[0]]=40;P[x[0]]=0});if(!SEA){SEA=newSea(1);WK=0;F=0}
+// MODE HISTÒRIA (v6.5, Pas 3 aprovat per Jaime 6/12/2026): 3 partides, cadascuna amb el seu nedador. Clau cnnHist.
+// Tothom comença a Prebenjamí amb les qualitats a 25. Sostre de qualitats per categoria (TOPE).
+const TOPE={pbj:50,ben:60,ale:70,inf:80,jun:90,abj:95,sen:100};
+let HS={cur:-1,s:[null,null,null]},HD=null,pfNew=-1;
+function newSlot(pf){const q={};['vel','res','lac','tec','sor','vir','sub','for','flx'].forEach(k=>q[k]=25);
+ return{pf:Object.assign({},pf),cat:'pbj',Q:q,F:0,E:100,H:70,day:0,fr:0,fmax:3,avui:[],WK:0,SEA:newSea(1),DLT:{},C:0,wkQ:Object.assign({},q),wk:''}}
+function saveHist(){try{localStorage.setItem('cnnHist',JSON.stringify(HS))}catch(e){}}
+function useSlot(i){HD=HS.s[i];HS.cur=i;['vel','res','lac','tec','sor','vir','sub','for','flx'].forEach(k=>{if(HD.Q[k]==null)HD.Q[k]=25});
+ Q=HD.Q;F=HD.F;SEA=HD.SEA;WK=HD.WK;DLT=HD.DLT||{};PF=avDef(Object.assign({},HD.pf));savePF();saveHist()}
+function loadQ(){try{const o=JSON.parse(localStorage.getItem('cnnHist')||'null');if(o&&Array.isArray(o.s))HS=o}catch(e){}
+ while(HS.s.length<3)HS.s.push(null);
+ // primera vegada: el nedador que ja tenies passa a la partida 1 (la història comença de nou, a Prebenjamí)
+ if(!localStorage.getItem('cnnHist')&&PF){HS.s[0]=newSlot(PF);HS.cur=0;saveHist()}
+ if(HS.cur>=0&&HS.s[HS.cur])useSlot(HS.cur);else{HS.cur=-1;HD=null;Q={};['vel','res','lac','tec','sor','vir','sub','for','flx'].forEach(k=>Q[k]=25);SEA=newSea(1);WK=0;F=0}
  SEA.cal.forEach(c=>{if(!c.done&&!(c.tr&&c.tr.length)&&!(DOK[c.est]||[]).includes(c.dist)){const p=rProva(c.nm==='Campionat');c.est=p.est;c.dist=p.dist}})}
-function saveQ(){try{localStorage.setItem('cnnNed',JSON.stringify({Q:Q,WK:WK,F:F,SEA:SEA}))}catch(e){}}
+function saveQ(){if(!HD)return;HD.Q=Q;HD.F=F;HD.SEA=SEA;HD.WK=WK;HD.DLT=DLT;saveHist()}
 const pend=()=>SEA.cal.find(c=>c.w===WK&&!c.done);
 const NT=3,ntr=c=>c&&c.tr?c.tr.length:0;
 function bestOf(c){const ok=c.tr.filter(x=>x.pos).sort((a,b)=>a.pos-b.pos||a.t-b.t)[0];c.pos=ok?ok.pos:0;c.t=ok?ok.t:null;c.dq=ok?'':c.tr[c.tr.length-1].dq;c.pts=ok?PTS[ok.pos-1]:0}
 const nextC=()=>SEA.cal.find(c=>!c.done);
 const over=()=>!nextC();
-const fat=()=>F/100;
+// v6.3: a Individual el nedador és de nivell estàndard de la categoria triada i va fresc (sense fatiga)
+const IND=()=>document.body.dataset.mode==='ind';
+const fat=()=>IND()?0:F/100;
+// CATEGORIES a la cursa (Pas 2, Jaime 6/12/2026): kCat = velocitat de la categoria (jugador i rivals); QSTD = nivell estàndard a Individual
+const KCAT={pbj:.55,ben:.65,ale:.74,inf:.83,jun:.91,abj:.96,sen:1},QSTD={pbj:30,ben:40,ale:50,inf:60,jun:70,abj:75,sen:80};
+let icat=null,QR={};
+const RCAT=()=>IND()?(icat||(PF&&PF.cat)||'pbj'):((HD&&HD.cat)||'pbj');
+const KC=()=>KCAT[RCAT()]||1;
+function setQR(){if(IND()){const v=QSTD[RCAT()]||50;QR={};TR.forEach(x=>QR[x[0]]=v);QR.for=QR.flx=v}else QR=Q}
 const fName=()=>F<20?'Fresc':F<45?'En forma':F<70?'Cansat':'Esgotat';
-const B=()=>S.base*(0.9+0.2*Q.vel/100)*(1-0.08*fat());
-const REG=()=>(1.6+1.6*Q.res/100)*(1-0.25*fat());
-const CM=q=>q>1?1.3-0.6*Q.lac/100:1.15-0.3*Q.res/100;
-const W=()=>0.06+0.17*Q.vir/100;
-const SUBV=()=>1.35+0.25*Q.sub/100;
-const PERFR=()=>0.55+0.15*Q.sor/100;
+const B=()=>S.base*KC()*(0.9+0.2*QR.vel/100)*(1-0.08*fat());
+const REG=()=>(1.6+1.6*QR.res/100)*(1-0.25*fat());
+const CM=q=>q>1?1.3-0.6*QR.lac/100:1.15-0.3*QR.res/100;
+const W=()=>0.06+0.17*QR.vir/100;
+const SUBV=()=>1.35+0.25*QR.sub/100;
+const PERFR=()=>0.55+0.15*QR.sor/100;
 const DIST=[25,50,100,200,400],NIV={'Fàcil':1.1,'Igual':1.0,'Difícil':0.93};
-const CLUBS=['CN Dofins','CE Tauró','CN Onada','Club Marea','CN Corrent','CE Esquitx','CN Remolí'];
+// CLUBS RIVALS (Jaime 6/12/2026): mai el nom real ni el del poble sense canviar; sobrenoms amb imaginació. L'únic club real és el CN Navàs.
+const CLUBS=['C.N. Dissabte d\'Ell','C.N. Balcó Mullat','C.N. Estany Gran','C.N. Sant Nedreu','C.N. Ciutat Comtal','C.N. La Infermeria','C.N. Poble Lliure','C.E. Mare Nostrum','C.N. Acusats de Plom','C.N. Llonganissa','C.N. Legió Romana','C.N. Gra d\'Olla','C.N. Tortugues de l\'Ebre','C.N. Sant Content','C.N. Capgrossos','C.N. Mà Rasa','C.N. Terra Ferma','Grup d\'Excursionistes Mullats','C.N. Lloro de Mar','Fed. de les Valls','C.N. Pelegrins de l\'Aigua','U.E. Enciams','C.N. Aigües Calentes','C.N. Corneta','C.N. Saltimbanquis','C.N. Volcans','C.N. Empat','C.N. Atlètic-Platgeta','C.N. Maragda','C.N. Santa Eterna','C.N. Dimonis','C.N. Sal i Ous','C.N. Vall de Granotes','C.E.N. Bala Ràpida','C.N. Cala Bella','C.N. Sant Bou','C.N. Castell de Sorra','C.N. Sant Adriàtic','C.N. Aeroport','C.N. Vila de Gossos','C.N. Senyera','C.N. Remolins Reials','C.N. Gamba Vermella','C.E.A. Carnestoltes','C.N. Serradora','C.N. Figues Seques','C.N. Medalla d\'Or','C.E. Profes de Gimnàs','C.E.N. Cabra de Mar','C.N. Bombolles','C.N. Cérvols','C.N. Martell','C.D. Ben Sec','C.N. Poble Mullat','A.N. Grams Nets','C.N. Salt Lent','C.N. Fars','C.N. Matinet','C.N. Patum','C.N. Muntanya de Sal','C.N. Gegants'];
+const pickN=(a,n)=>{const c=a.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c.slice(0,n)};
 const ME=4,NL=8;
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -525,10 +594,41 @@ function capArt(p,k){let o='';
  return o}
 let capN=0;
 function capSVG(c,at){const n=++capN;return `<svg viewBox="0 0 64 64" ${at||'width="100%" height="100%"'} aria-hidden="true"><defs><clipPath id="cp${n}"><circle cx="32" cy="32" r="31"/></clipPath></defs><g clip-path="url(#cp${n})"><rect width="64" height="64" fill="${c.cap}"/>${capArt(c.pat,c.cap2)}</g><circle cx="32" cy="32" r="30.5" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="2"/></svg>`}
+// NEDADOR DE COS SENCER (v6.4, idea de Jaime 6/12/2026): figura, pell, gorro, banyador, ulleres i material, dibuixats pel joc.
+// Material: de moment es tria a la foto; quan arribi la botiga només sortirà el que tinguis.
+const PELLS=['#f6d2b5','#e8b48f','#c98e66','#9a6644','#6b4429'];
+const GOGS=[['#222b33','Fumades'],['#1e6fd9','Blau mirall'],['#b9c3cc','Plata mirall'],['#ff1f8e','Rosa'],['#ff8a00','Taronja mirall'],['#2f9e5a','Verdes'],['#F2C230','Grogues']];
+const MATS=[['ale','Aletes'],['pal','Pales'],['tub','Tub frontal']];
+function avDef(c){c.fig=c.fig==='noia'?'noia':'noi';if(!PELLS.includes(c.skin))c.skin=PELLS[1];const ok=k=>COLS.some(x=>x[0]===k);if(!ok(c.sw))c.sw=COLS[1][0];if(!ok(c.sw2))c.sw2=COLS[0][0];if(!PATS.some(x=>x[0]===c.spat))c.spat='ratlla';if(!GOGS.some(x=>x[0]===c.gog))c.gog=GOGS[0][0];if(!Array.isArray(c.mat))c.mat=[];c.mat=c.mat.filter(m=>MATS.some(x=>x[0]===m));return c}
+function avSVG(c0,at){const c=avDef(Object.assign({},c0)),n=++capN,k=c.skin,dk='rgba(0,0,0,.28)',M=m=>c.mat.includes(m),noia=c.fig==='noia';
+ const suit=noia?'M36 58 L41 58 L44 70 L56 70 L59 58 L64 58 L67 106 Q61 118 54 124 L46 124 Q39 118 33 106 Z':'M31 104 L69 104 L71 152 L53 152 L50 124 L47 152 L29 152 Z';
+ const tors=noia?'M31 60 Q50 53 69 60 Q66 84 67 106 L66 116 L34 116 L33 106 Q34 84 31 60 Z':'M29 60 Q50 52 71 60 L68 108 L32 108 Z';
+ const cap='M31.4 37 A18.6 19.5 0 0 1 68.6 37 Q50 31.5 31.4 37 Z';
+ let o=`<svg viewBox="0 0 100 222" ${at||''} aria-hidden="true"><defs><clipPath id="av${n}s"><path d="${suit}"/></clipPath><clipPath id="av${n}c"><path d="${cap}"/></clipPath></defs>`;
+ // cames i peus (aletes a sota si en té)
+ if(M('ale'))o+=`<path d="M30 202 L26 220 L48 220 L45 202 Z M55 202 L52 220 L74 220 L70 202 Z" fill="#F2C230" stroke="#111" stroke-width="1.5"/>`;
+ o+=`<g stroke="${k}" stroke-linecap="round"><line x1="41" y1="112" x2="39" y2="200" stroke-width="14"/><line x1="59" y1="112" x2="61" y2="200" stroke-width="14"/></g>`;
+ o+=`<ellipse cx="37" cy="204" rx="7" ry="4.5" fill="${k}"/><ellipse cx="63" cy="204" rx="7" ry="4.5" fill="${k}"/>`;
+ // braços, tronc, coll
+ o+=`<g stroke="${k}" stroke-linecap="round" stroke-width="9"><line x1="31" y1="62" x2="22" y2="120"/><line x1="69" y1="62" x2="78" y2="120"/></g>`;
+ o+=`<path d="${tors}" fill="${k}"/><rect x="45" y="47" width="10" height="10" fill="${k}"/>`;
+ if(!noia)o+=`<path d="M44 74 q6 3 12 0" stroke="${dk}" stroke-width="1.2" fill="none"/>`;
+ // banyador (amb el disseny)
+ o+=`<g clip-path="url(#av${n}s)"><rect x="20" y="50" width="60" height="110" fill="${c.sw}"/><g transform="translate(18 54) scale(1.5)">${capArt(c.spat,c.sw2)}</g></g><path d="${suit}" fill="none" stroke="${dk}" stroke-width="1"/>`;
+ // mans (i pales)
+ o+=`<circle cx="22" cy="122" r="5.5" fill="${k}"/><circle cx="78" cy="122" r="5.5" fill="${k}"/>`;
+ if(M('pal'))o+=`<rect x="13" y="114" width="16" height="20" rx="5" fill="#ffd84d" fill-opacity=".85" stroke="#111" stroke-width="1.2"/><rect x="71" y="114" width="16" height="20" rx="5" fill="#ffd84d" fill-opacity=".85" stroke="#111" stroke-width="1.2"/>`;
+ // cap, orelles, gorro
+ o+=`<circle cx="32" cy="38" r="3.5" fill="${k}"/><circle cx="68" cy="38" r="3.5" fill="${k}"/><ellipse cx="50" cy="34" rx="18" ry="19" fill="${k}"/>`;
+ o+=`<g clip-path="url(#av${n}c)"><rect x="28" y="12" width="44" height="28" fill="${c.cap}"/><g transform="translate(31 13) scale(.58)">${capArt(c.pat,c.cap2)}</g></g><path d="${cap}" fill="none" stroke="${dk}" stroke-width="1"/>`;
+ // ulleres (tira + vidres) i cara
+ o+=`<line x1="31.6" y1="37.5" x2="68.4" y2="37.5" stroke="${c.gog}" stroke-width="2.6"/><ellipse cx="43" cy="38.5" rx="5.6" ry="4" fill="${c.gog}" stroke="#111" stroke-width="1"/><ellipse cx="57" cy="38.5" rx="5.6" ry="4" fill="${c.gog}" stroke="#111" stroke-width="1"/><ellipse cx="41.5" cy="37.3" rx="1.8" ry="1" fill="#fff" opacity=".6"/><ellipse cx="55.5" cy="37.3" rx="1.8" ry="1" fill="#fff" opacity=".6"/>`;
+ o+=M('tub')?`<path d="M50 47 L50 12 Q50 6 55 6" stroke="#F2C230" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="47.5" rx="4" ry="2.4" fill="#111"/>`:`<path d="M45 46 Q50 50 55 46" stroke="#5a2a1a" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+ return o+'</svg>'}
 const ALIAS_RE=/^[A-Za-zÀ-ÿ·0-9 _-]{3,16}$/;
 let PF=null,pfEdit=false;
 function loadPF(){try{PF=JSON.parse(localStorage.getItem('cnnPerfil')||'null')}catch(e){PF=null}
- if(PF){PF.club=CLUB;const ok=k=>COLS.some(x=>x[0]===k);if(!ok(PF.cap))PF.cap=COLS[0][0];if(!ok(PF.cap2))PF.cap2=PF.cap===COLS[1][0]?COLS[0][0]:COLS[1][0];if(!PATS.some(x=>x[0]===PF.pat))PF.pat=PF.cap===PF.cap2?'llis':'ratlla';if(!CATS.some(x=>x[0]===PF.cat))PF.cat='pbj';savePF()}}
+ if(PF){PF.club=CLUB;const ok=k=>COLS.some(x=>x[0]===k);if(!ok(PF.cap))PF.cap=COLS[0][0];if(!ok(PF.cap2))PF.cap2=PF.cap===COLS[1][0]?COLS[0][0]:COLS[1][0];if(!PATS.some(x=>x[0]===PF.pat))PF.pat=PF.cap===PF.cap2?'llis':'ratlla';if(!CATS.some(x=>x[0]===PF.cat))PF.cat='pbj';avDef(PF);savePF()}}
 function savePF(){try{localStorage.setItem('cnnPerfil',JSON.stringify(PF))}catch(e){}}
 const myName=()=>PF?PF.alias:'Tu';
 const myClub=()=>CLUB;
@@ -537,38 +637,58 @@ function randAlias(){const a=['Dofí','Tauró','Llampec','Foca','Orca','Coet','O
 function drawPF(){const el=$('perfil');const ed=!(PF&&!pfEdit);el.classList.toggle('ed',ed);if(document.body.dataset.scr==='joc')setPg(ed?'pf':document.body.dataset.pg==='pf'?'set':document.body.dataset.pg||'set');
  if(PF&&!pfEdit){el.innerHTML=`<div class="row"><span class="capd">${capSVG(PF)}</span><div class="who"><b>${esc(PF.alias)}</b><span>${esc(PF.club)} · ${catN(PF.cat)}</span></div><button class="lnk" id="pfE">Editar perfil</button></div>`;
   $('pfE').onclick=()=>{if(state==='race'||state==='ready')return;pfEdit=true;drawPF()};return}
- const cur=PF?Object.assign({},PF):{alias:'',cap:COLS[0][0],cap2:COLS[1][0],pat:'ratlla',cat:'pbj'};
+ const cur=avDef(PF?Object.assign({},PF,{mat:(PF.mat||[]).slice()}):{alias:'',cap:COLS[0][0],cap2:COLS[1][0],pat:'ratlla',cat:'pbj'});
  const sw=(id,k)=>`<div class="caps" id="${id}">${COLS.map(c=>`<button type="button" data-k="${c[0]}" style="background:${c[0]}" aria-label="${c[1]}" title="${c[1]}" aria-pressed="${c[0]===cur[k]}"></button>`).join('')}</div>`;
- el.innerHTML=`<div class="pst" data-s="1"><h2>${PF?'Edita el teu perfil':'Crea el teu nedador'}</h2>
+ el.innerHTML=`<div class="pst" data-s="1"><h2>${pfNew>=0?`Nou nedador · partida ${pfNew+1}`:PF?'Edita el teu perfil':'Crea el teu nedador'}</h2>
 <p>Els altres només veuran el teu <b>àlies</b> i el teu <b>club</b>. No hi posis el teu nom real, ni cognoms, ni dades personals.</p>
 <label for="pfA">Àlies (3–16 lletres o números)</label>
 <div class="al"><input id="pfA" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(cur.alias)}" placeholder="p. ex. Dofí Groc 27"><button class="lnk" id="pfR" type="button">🎲 Un a l'atzar</button></div>
-</div><div class="pst" data-s="2"><label>El teu gorro</label>
-<div class="capv" id="pfV"></div>
+</div><div class="pst" data-s="2"><h2>El teu nedador</h2><div class="avrow"><div class="avp"></div><div class="avo">
+<label>Figura</label><div class="chs" id="pfF"><button type="button" data-f="noi">Nedador</button><button type="button" data-f="noia">Nedadora</button></div>
+<label>Color de pell</label><div class="caps" id="pfSk">${PELLS.map((c,i)=>`<button type="button" data-k="${c}" style="background:${c}" aria-label="To de pell ${i+1}"></button>`).join('')}</div>
+</div></div>
+</div><div class="pst" data-s="3"><label>El teu gorro</label><div class="avrow"><div class="avp"></div><div class="avo">
 <label>Color del gorro</label>${sw('pfC1','cap')}
 <label>Color dels detalls</label>${sw('pfC2','cap2')}
-</div><div class="pst" data-s="3"><label>Disseny</label><div class="pats" id="pfP"></div>
-</div><div class="pst" data-s="4"><label>Categoria on comences</label>
+</div></div>
+</div><div class="pst" data-s="4"><label>Disseny del gorro</label><div class="pats" id="pfP"></div>
+</div><div class="pst" data-s="5"><label>El teu banyador</label><div class="avrow"><div class="avp"></div><div class="avo">
+<label>Color del banyador</label>${sw('pfS1','sw')}
+<label>Color dels detalls</label>${sw('pfS2','sw2')}
+</div></div>
+</div><div class="pst" data-s="6"><label>Disseny del banyador</label><div class="pats" id="pfSP"></div>
+</div><div class="pst" data-s="7"><label>Ulleres i material</label><div class="avrow"><div class="avp"></div><div class="avo">
+<label>Ulleres</label><div class="caps" id="pfG">${GOGS.map(g=>`<button type="button" data-k="${g[0]}" style="background:${g[0]}" aria-label="${g[1]}" title="${g[1]}"></button>`).join('')}</div>
+<label>Material a la foto</label><div class="chs" id="pfM">${MATS.map(m=>`<button type="button" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>
+<p style="margin-top:6px">De moment el pots provar a la foto. Més endavant es comprarà amb monedes.</p>
+</div></div>
+</div><div class="pst" data-s="8"><label>Categoria preferida (per a Individual)</label>
 <div class="cats" id="pfK">${CATS.map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===cur.cat}">${c[1]}<small>${c[2]}</small></button>`).join('')}</div>
-<p style="margin-top:4px">Tria la categoria amb què vols jugar. És del joc, no cal que sigui la teva edat real. Al Mode història, si comences petit, aniràs pujant i desbloquejant proves.</p>
+<p style="margin-top:4px">És la categoria que sortirà marcada a Individual. És del joc, no cal que sigui la teva edat real. Al Mode història tothom comença a Prebenjamí i va pujant.</p>
 <label>Club</label>
 <div class="club"><b>${CLUB}</b><span>fix, no es pot canviar</span></div>
 </div><div class="err" id="pfErr" aria-live="polite"></div><div class="pnav"><button class="lnk" id="pfB" type="button"></button><span id="pfN"></span><button class="ok" id="pfOk" type="button"></button></div>`;
  $('pfR').onclick=()=>{$('pfA').value=randAlias()};
- const upd=()=>{$('pfV').innerHTML=capSVG(cur);
-  [['pfC1','cap'],['pfC2','cap2']].forEach(z=>$(z[0]).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur[z[1]])));
+ const upd=()=>{el.querySelectorAll('.avp').forEach(x=>x.innerHTML=avSVG(cur));
+  [['pfC1','cap'],['pfC2','cap2'],['pfS1','sw'],['pfS2','sw2'],['pfSk','skin'],['pfG','gog']].forEach(z=>$(z[0]).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur[z[1]])));
+  $('pfF').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===cur.fig));
+  $('pfM').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',cur.mat.includes(b.dataset.m)));
   $('pfP').innerHTML=PATS.map(q=>`<button type="button" data-p="${q[0]}" aria-pressed="${q[0]===cur.pat}">${capSVG({cap:cur.cap,cap2:cur.cap2,pat:q[0]})}<span>${q[1]}</span></button>`).join('');
-  $('pfP').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.pat=b.dataset.p;upd()})};
- [['pfC1','cap'],['pfC2','cap2']].forEach(z=>$(z[0]).querySelectorAll('button').forEach(b=>b.onclick=()=>{cur[z[1]]=b.dataset.k;upd()}));
+  $('pfP').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.pat=b.dataset.p;upd()});
+  $('pfSP').innerHTML=PATS.map(q=>`<button type="button" data-p="${q[0]}" aria-pressed="${q[0]===cur.spat}">${capSVG({cap:cur.sw,cap2:cur.sw2,pat:q[0]})}<span>${q[1]}</span></button>`).join('');
+  $('pfSP').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.spat=b.dataset.p;upd()})};
+ [['pfC1','cap'],['pfC2','cap2'],['pfS1','sw'],['pfS2','sw2'],['pfSk','skin'],['pfG','gog']].forEach(z=>$(z[0]).querySelectorAll('button').forEach(b=>b.onclick=()=>{cur[z[1]]=b.dataset.k;upd()}));
+ $('pfF').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.fig=b.dataset.f;upd()});
+ $('pfM').querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;cur.mat=cur.mat.includes(m)?cur.mat.filter(x=>x!==m):cur.mat.concat(m);upd()});
  $('pfK').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.cat=b.dataset.c;$('pfK').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  upd();
- let ps=1;const NS=4,go=n=>{ps=n;el.querySelectorAll('.pst').forEach(x=>x.hidden=+x.dataset.s!==ps);$('pfN').textContent=ps+' / '+NS;$('pfB').textContent=ps>1?'← Enrere':PF?'Cancel·lar':'← Menú';$('pfOk').textContent=ps<NS?'Següent →':'Desar perfil';$('pfErr').textContent=''};go(1);
- $('pfB').onclick=()=>{if(ps>1)go(ps-1);else if(PF){pfEdit=false;drawPF();reset()}else goScr('menu')};
+ let ps=1;const NS=8,go=n=>{ps=n;el.querySelectorAll('.pst').forEach(x=>x.hidden=+x.dataset.s!==ps);$('pfN').textContent=ps+' / '+NS;$('pfB').textContent=ps>1?'← Enrere':PF?'Cancel·lar':'← Menú';$('pfOk').textContent=ps<NS?'Següent →':'Desar perfil';$('pfErr').textContent=''};go(1);
+ $('pfB').onclick=()=>{if(ps>1)go(ps-1);else if(pfNew>=0){pfNew=-1;pfEdit=false;setPg('slot')}else if(PF){pfEdit=false;drawPF();reset()}else goScr('menu')};
  $('pfA').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('pfOk').click()}};
  $('pfOk').onclick=()=>{const a=$('pfA').value.trim().replace(/\s+/g,' ');
   if(!ALIAS_RE.test(a)){go(1);$('pfErr').textContent="L'àlies ha de tenir de 3 a 16 caràcters: lletres, números, espais, - o _.";return}
   if(ps<NS){go(ps+1);return}
-  PF={alias:a,cap:cur.cap,cap2:cur.cap2,pat:cur.pat,cat:cur.cat,club:CLUB};savePF();pfEdit=false;drawPF();drawPool();reset();say(`Hola, ${a}! Ja pots nedar`,'good')};
+  PF={alias:a,cap:cur.cap,cap2:cur.cap2,pat:cur.pat,cat:cur.cat,club:CLUB,fig:cur.fig,skin:cur.skin,sw:cur.sw,sw2:cur.sw2,spat:cur.spat,gog:cur.gog,mat:cur.mat};savePF();pfSaved();pfEdit=false;drawPF();drawPool();reset();say(`Hola, ${a}! Ja pots nedar`,'good')};
 }
 let est='lliure',ce='lliure',S=ST[ce],dist=50,niv='Igual';
 // ce = estil que es neda ara (a estils canvia cada quart de prova)
@@ -591,7 +711,9 @@ function say(t,c){const m=$('msg');m.textContent=t;m.className='msg ar'+(c?' '+c
 
 function chips(id,list,cur,set){$(id).innerHTML=list.map(k=>`<button data-v="${k}" aria-pressed="${String(k)===String(cur)}">${EST.includes(k)?nomE(k):(typeof k==='number'?k+' m':k)}</button>`).join('');
  $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{if(state==='race'||state==='ready'||OFF)return;set(b.dataset.v);drawChips();reset()})}
-function drawChips(){chips('cEst',EST,est,x=>setEst(x));chips('cDist',DOK[est],dist,x=>dist=+x);chips('cNiv',Object.keys(NIV),niv,x=>niv=x)}
+function drawChips(){{const cc=RCAT();$('cCat').innerHTML=CATS.map(c=>`<button data-v="${c[0]}" aria-pressed="${c[0]===cc}" title="${c[1]} (${c[2]})">${{pbj:'Prebenj.',abj:'Abs. jove'}[c[0]]||c[1]}</button>`).join('');
+  $('cCat').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(state==='race'||state==='ready'||OFF)return;icat=b.dataset.v;drawChips();reset()})}
+ chips('cEst',EST,est,x=>setEst(x));chips('cDist',DOK[est],dist,x=>dist=+x);chips('cNiv',Object.keys(NIV),niv,x=>niv=x)}
 
 function drawPool(){
  let h='';for(let i=0;i<NL;i++)h+=`<div class="ln${i+1===ME?' me':''}" style="top:${i*29}px"><span class="no">${i+1}</span></div>`;
@@ -603,15 +725,18 @@ function drawPool(){
 
 function mkBots(){
  const b=best()[BK()];
- const PF={25:1.05,50:1,100:.94,200:.87,400:.81};const ref=OFF?(dist/(baseOf()*PF[dist])+1)/OFF.lv:(dist/(baseOf()*PF[dist])+1)*NIV[niv];
- bots=[];let c=0;
+ const PF={25:1.05,50:1,100:.94,200:.87,400:.81}[dist]||.9;
+ // v6.3: rivals de la mateixa categoria (kCat); a Individual, del mateix nivell estàndard que tu
+ const kb=baseOf()*KC()*(IND()?0.9+0.2*(QSTD[RCAT()]||50)/100:1);
+ const ref=OFF?(dist/(kb*PF)+1)/OFF.lv:(dist/(kb*PF)+1)*NIV[niv];
+ bots=[];let c=0;const nb=pickN(CLUBS,NL);
  for(let i=0;i<NL;i++){if(i+1===ME){bots.push(null);continue}
   const T=ref*(0.95+Math.random()*0.11),r=0.62+Math.random()*0.2;
-  bots.push({n:CLUBS[c++],T:T,r:r,ph:Math.random()*6});}
+  bots.push({n:nb[c++],T:T,r:r,ph:Math.random()*6});}
 }
 function botD(bt,tm){const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
 
-function reset(){sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
+function reset(){setQR();sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
  mkBots();const b=best()[BK()];if(OFF){say(`${OFF.nm} (oficial): ${dist} m ${nomE(est).toLowerCase()}. Intent ${ntr(pend())+1} de ${NT}: compta el millor, però cada intent cansa. Fatiga: ${Math.round(F)}`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
 
 function start(){if(!PF){drawPF();say('Primer crea el teu perfil amb un àlies','bad');return}
@@ -645,7 +770,7 @@ const aGast=()=>2-eL();
 const aResp=()=>0.6+0.4*eL();
 // amb poc aire gaires no recuperes energia
 const regA=()=>REG()*(0.3+0.7*air/100);
-const SAV=()=>20+20*Q.res/100;
+const SAV=()=>20+20*QR.res/100;
 const canSA=()=>state==='race'&&ph==='swim'&&!sa&&en<20;
 function segonAle(){if(!canSA())return;sa=1;saT=1.5;flash('Segon alè!');say('Segon alè: respira fondo i torna-hi','good');ck='';ctl()}
 // aire a 0: el nedador s'agafa a la corxera, respira i després pot seguir
@@ -654,7 +779,7 @@ function corda(){ph='corda';crT=0;crOK=false;hold=false;say("Sense aire! T'agafe
 function sortir(){
  if(state!=='race'||ph!=='block')return;
  react=t;
- const pf=react<=PERFR();ph='frz';frz=ce==='esquena'?.5:.85;fv=ce==='esquena'?1.2:4.2;pushV=B()*(ce==='esquena'?1.35:1.6+0.2*Q.sor/100)*(pf?1.05:react<.9?1:.9);
+ const pf=react<=PERFR();ph='frz';frz=ce==='esquena'?.5:.85;fv=ce==='esquena'?1.2:4.2;pushV=B()*(ce==='esquena'?1.35:1.6+0.2*QR.sor/100)*(pf?1.05:react<.9?1:.9);
  if(pf){flash('Sortida perfect!');perf++}
  say(`Temps de reacció: ${fmt(react)}`,react<.9?'good':'');ctl()}
 // SORTIDA AMB REFLEXOS (v5.7, idea de Jaime 6/12/2026): «Preparats» = dos dits als cercles; PIT = aixecar-los i prémer els dos botons SALTA
@@ -690,7 +815,7 @@ function braz(side){
  const tt=now();let q=qs;
  if(!sq||side==='B'){const dtp=tt-lastTap;lastTap=tt;q=Math.min(2,Math.max(0.4,1/dtp/S.r));qs=qs*.5+q*.5}
  const fr=sq?FRS[ce][si]:1;
- const eff=(q<1?1+(0.12+0.25*Q.tec/100)*(1-q):1-0.15*(q-1))*(0.97+0.06*Q.tec/100);
+ const eff=(q<1?1+(0.12+0.25*QR.tec/100)*(1-q):1-0.15*(q-1))*(0.97+0.06*QR.tec/100);
  let g=B()*S.k/S.r*eff*fE()*fr;
  if(!sq&&side===lastSide){g*=.25;say('Alterna els braços!','bad')}
  if(!sq){lastSide=side;pp=side==='E'?'a':'b';brC++}
@@ -855,7 +980,7 @@ function loop(){
   t+=dt;
   if(ph==='frz'){frz-=dt;d+=fv*dt;if(frz<=0){ph='sub';v=pushV;ck='';sfx('splash',splits.length===0&&ce!=='esquena'?1:.45);say(S.sub?'Mantén «Subaquàtic»… i surt abans dels 15 m':'Fes la filipina i comença a nedar')}}
   else if(ph==='sub'){
-   if(S.sub&&hold&&air>0){v+=(B()*SUBV()*fE()-v)*2.2*dt;air=Math.max(0,air-dt*(20-8*Q.sub/100)*aGast());en=Math.max(0,en-dt*2.5)}
+   if(S.sub&&hold&&air>0){v+=(B()*SUBV()*fE()-v)*2.2*dt;air=Math.max(0,air-dt*(20-8*QR.sub/100)*aGast());en=Math.max(0,en-dt*2.5)}
    else{v*=Math.exp(-.55*dt);air=Math.max(0,air-dt*8*aGast());en=Math.min(100,en+dt*regA()*1.3)}
    d+=v*dt;
    if(S.sub&&fromWall()>15)dq('quinze');
@@ -922,26 +1047,69 @@ document.addEventListener('keydown',e=>{if(document.body.dataset.scr==='inici')r
 });
 document.addEventListener('keyup',e=>{const k=(e.key||'').toLowerCase();if(k==='s')subOn(false);if(k==='z')fgUp('E');if(k==='m')fgUp('D')});
 window.addEventListener('blur',()=>subOn(false));
-function weekF(){const ses=TR.reduce((a,x)=>a+P[x[0]],0),c=TR.reduce((a,x)=>a+P[x[0]]*COST[x[0]],0);return{ses:ses,c:c,f:Math.max(0,Math.min(100,F+c-FREC-FDES*(10-ses)))}}
-function drawQ(){const wf=weekF(),ses=wf.ses;$('ses').textContent=ses;$('desc').textContent=10-ses;$('fprev').textContent=Math.round(wf.f);$('wk').textContent=`· temporada ${SEA.n}`;
- const fc=F<45?'var(--ok)':F<70?'var(--y)':'var(--red)',pc=pend(),nc=nextC();
- $('temp').innerHTML=`<div class="tp"><div><b>${over()?'Temporada acabada':pc?`Setmana ${WK} de ${NW} · toca competir`:`Setmana ${WK+1} de ${NW}`}</b></div>
- <div style="margin-top:4px">Fatiga: <b class="num">${Math.round(F)}</b> · ${fName()}</div><div class="fb"><i style="width:${F}%;background:${fc}"></i></div>
- <table>${SEA.cal.map(c=>`<tr class="${c===nc?'nx':''}"><td>Setm. ${c.w} · ${c.nm}: ${c.dist} m ${nomE(c.est).toLowerCase()}</td><td class="num">${c.done?(c.pos?`${c.pos}è · ${fmt(c.t)} · ${c.pts} p`:(c.dq==='aband'?'Aband.':'Desq.')+' · 0 p'):c===pc?(ntr(c)?`intent ${ntr(c)}/${NT} · ${c.pos?c.pos+'è · '+c.pts+' p':'0 p'}`:'ara!'):'–'}</td></tr>`).join('')}
+// ENTRENAMENT DIA A DIA (Perfil del nedador v2, §4): [clau, nom, energia, càrrega, principal (pes 1), secundària (pes)]
+const ENT=[['aer','Aeròbic llarg',25,5,'res','tec',.3],['vel','Velocitat 25s',30,7,'vel','sor',.2],['lac','Sèries làctiques',35,8,'lac','res',.4],
+ ['tec','Tècnica i drills',15,3,'tec','flx',.2],['sor','Sortides',15,3,'sor','vel',.3],['vir','Viratges',15,3,'vir','sub',.3],
+ ['sub','Subaquàtic',20,4,'sub','res',.2],['gim','Gimnàs: força',25,6,'for','vel',.2],['est','Estiraments',10,1,'flx','',0]];
+const DIES=['Dilluns','Dimarts','Dimecres','Dijous','Divendres'];
+const qN=k=>(Q9.find(x=>x[0]===k)||[k,k])[1];
+const n1=x=>(Math.round(x*10)/10).toFixed(1).replace('.',',');
+let lastUp=[];
+function dayHd(){if(!HD)return'Entrenament';return HD.day>4?`Cap de setmana · setmana ${WK} de ${NW}`:`${DIES[HD.day]} · setmana ${WK+1} de ${NW}`}
+function morning(){HD.E=Math.round(100-0.4*F);HD.fr=0;HD.avui=[]}
+function night(){const free=Math.max(0,HD.fmax-HD.fr);F=Math.max(0,F-(4+0.1*F)-3*free)}
+function train(k){if(!HD||state==='race'||state==='ready')return;const e=ENT.find(x=>x[0]===k);if(!e)return;
+ if(HD.day>4&&HD.wk!=='ent')return;if(HD.fr>=HD.fmax){say("Avui ja has fet les franges. Prem «Dia següent»",'bad');return}if(HD.E<e[2]){say("No et queda prou energia per a aquest entreno",'bad');return}
+ const mF=Math.max(0.1,Math.min(1,1-F/110)),mH=0.6+0.5*HD.H/100,mR=HD.avui.includes(k)?0.7:1,top=TOPE[HD.cat]||100,g=[];lastUp=[];
+ [[e[4],1],[e[5],e[6]]].forEach(z=>{if(!z[0])return;const o=Q[z[0]],d=2*z[1]*(1-o/100)*mF*mH*mR;Q[z[0]]=Math.min(top,o+d);const r=Q[z[0]]-o;lastUp.push(z[0]);g.push(r>0.005?`${qN(z[0])} +${n1(r)}`:`${qN(z[0])} ja és al sostre (${top})`)});
+ HD.E-=e[2];F=Math.min(100,F+e[3]);HD.fr++;HD.avui.push(k);HD.C=(HD.C||0)+e[3];saveQ();drawQ();
+ say(`${e[1]}: ${g.join(' · ')}`+(mF<0.6?' (estàs cansat: millores poc)':mR<1?' (repetit avui: rendeix menys)':''),mF<0.6?'bad':'good')}
+function descansar(){if(!HD||HD.fr>=HD.fmax)return;F=Math.max(0,F-5);HD.E=Math.min(100,HD.E+20);HD.fr++;HD.avui.push('desc');lastUp=[];saveQ();drawQ();say('Descans: +20 d\'energia i −5 de fatiga','good')}
+function nextDay(){if(!HD)return;lastUp=[];OFF=null;
+ if(HD.day<4){night();HD.day++;morning();saveQ();drawQ();say(`Bon dia! ${DIES[HD.day]}: energia ${HD.E}`);return}
+ if(HD.day===4){night();HD.fr=HD.fmax;WK++;HD.day=5;HD.wk='';DLT={};Q9.forEach(x=>{const k=x[0];DLT[k]=Math.round((Q[k]-(HD.wkQ[k]||Q[k]))*10)/10});saveQ();drawQ();lligaBtn();
+  say(pend()?`Cap de setmana de competició: ${pend().nm}!`:'Cap de setmana: tria què fas','good');return}
+ // cap de setmana → dilluns
+ const pc=pend();if(pc){if(ntr(pc))pc.done=true;else{pc.done=true;pc.tr=[];pc.pos=0;pc.pts=0;pc.dq='salt'}}
+ if(HD.wk==='ent')night();HD.wk='';HD.day=0;HD.fmax=3;HD.C=0;HD.wkQ=Object.assign({},Q);
+ if(over()){SEA=newSea(SEA.n+1);WK=0;say(`Temporada ${SEA.n}! Els rivals són una mica més forts`,'good')}else say(`Setmana ${WK+1}: a entrenar!`,'good');
+ morning();saveQ();drawQ();lligaBtn()}
+function wkDo(w){if(!HD||HD.day<5||HD.wk)return;
+ if(w==='ent'){HD.wk='ent';HD.fmax=2;morning();say('Avui entrenes: tens 2 franges','good')}
+ else if(w==='desc'){HD.wk='desc';F=Math.max(0,F-15);say('Cap de setmana de descans: −15 de fatiga','good')}
+ saveQ();drawQ()}
+function drawQ(){$('dHd').textContent=dayHd();
+ if(!HD){$('dia').innerHTML='<p>Tria una partida per entrenar.</p>';$('qrows').innerHTML='';$('temp').innerHTML='';return}
+ const fc=F<45?'var(--ok)':F<70?'var(--y)':'var(--red)',pc=pend(),nc=nextC(),wke=HD.day>4;
+ const top=TOPE[HD.cat]||100;
+ const stt=`<div class="dst"><div>Energia del dia <b>${Math.round(HD.E)}</b><div class="bb"><i style="width:${HD.E}%;background:var(--ok)"></i></div></div><div>Fatiga · ${fName()} <b>${Math.round(F)}</b><div class="bb"><i style="width:${F}%;background:${fc}"></i></div></div></div>`;
+ let h=stt;
+ if(wke&&HD.wk!=='ent'){
+  const cp=pc?`<button class="y" id="wC">${ntr(pc)?`Competició: ${pc.nm} · intent ${ntr(pc)+1}/${NT}`:`Competir: ${pc.nm}`}<small>${pc.dist} m ${nomE(pc.est).toLowerCase()} · cada intent +${FRACE} de fatiga${ntr(pc)?` · ara: ${pc.pos?pc.pos+'è':'0 p'}`:''}</small></button>`:`<button disabled>Aquest cap de setmana no hi ha competició<small>${nc?`La propera: setmana ${nc.w}, ${nc.nm}`:''}</small></button>`;
+  h+=`<div class="wkd">${cp}${HD.wk?`<button disabled>${HD.wk==='desc'?'Has descansat':'Fet'}</button>`:`<button id="wE">Entrenar<small>un dia extra amb 2 franges</small></button><button id="wD">Descansar<small>−15 de fatiga</small></button>`}</div>`;
+ }else{
+  h+=`<div class="frg">Franges d'avui${[0,1,2].slice(0,HD.fmax).map(i=>`<i class="${i<HD.fr?'u':''}"></i>`).join('')}${HD.fr>=HD.fmax?' · ja has acabat el dia':''}</div><div class="eg">`+ENT.map(e=>{const n=HD.avui.filter(x=>x===e[0]).length;return `<button data-e="${e[0]}" class="${n?'fet':''}" ${HD.fr>=HD.fmax||HD.E<e[2]?'disabled':''}>${e[1]}${n?' ✓':''}<small>⚡${e[2]} · ${qN(e[4])}</small></button>`}).join('')+`<button class="ds" id="bDes" ${HD.fr>=HD.fmax?'disabled':''}>😴 Descansar <small style="display:inline">· +20 d'energia, −5 de fatiga</small></button></div>`}
+ $('dia').innerHTML=h;
+ $('dia').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>train(b.dataset.e));
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on('bDes',descansar);on('wE',()=>wkDo('ent'));on('wD',()=>wkDo('desc'));on('wC',()=>{setPg('set');$('bLliga').click()});
+ $('qrows').innerHTML=`<p class="nt" style="margin:0 0 4px">Sostre a ${catN(HD.cat)}: ${top}. Entre parèntesis, el que ha canviat l'última setmana.</p>`+Q9.map(x=>{const k=x[0],v=Q[k],dl=DLT[k]||0;return `<div class="qr2 ${lastUp.includes(k)?'up':''}"><span>${x[1]}</span><span class="bar"><i style="width:${v}%"></i><u style="left:${top}%"></u></span><span class="n">${n1(v)}${dl?`<br><small style="color:${dl>0?'var(--ok)':'var(--red)'}">(${dl>0?'+':''}${n1(dl)})</small>`:''}</span></div>`}).join('');
+ $('temp').innerHTML=`<div class="tp"><div><b>${catN(HD.cat)} · Temporada ${SEA.n}</b></div>
+ <table>${SEA.cal.map(c=>`<tr class="${c===nc?'nx':''}"><td>Setm. ${c.w} · ${c.nm}: ${c.dist} m ${nomE(c.est).toLowerCase()}</td><td class="num">${c.done?(c.pos?`${c.pos}è · ${fmt(c.t)} · ${c.pts} p`:(c.dq==='salt'?'No hi vas anar':c.dq==='aband'?'Aband.':'Desq.')+' · 0 p'):c===pc?(ntr(c)?`intent ${ntr(c)}/${NT} · ${c.pos?c.pos+'è · '+c.pts+' p':'0 p'}`:'aquest cap de setmana!'):'–'}</td></tr>`).join('')}
  <tr><td><b>Punts de temporada</b></td><td class="num"><b>${SEA.cal.reduce((a,c)=>a+(c.pts||0),0)}</b> / ${PTS[0]*SEA.cal.length}</td></tr></table></div>`;
- const bs=$('bSet');bs.disabled=!!pc&&!ntr(pc);bs.textContent=over()?'Temporada nova':pc?(ntr(pc)?`Tancar la competició (${pc.pts} p)`:'Primer, neda la competició'):'Fer la setmana';
- $('qrows').innerHTML=TR.map(x=>{const k=x[0],dl=DLT[k];return `<div class="qr"><span>${x[1]}<br><span class="ct">fatiga +${COST[k]}</span></span><span class="bar"><i style="width:${Q[k]}%"></i></span><span class="num" style="text-align:right">${Math.round(Q[k])}${dl?`<br><span class="dl" style="color:${dl>0?'var(--ok)':'var(--red)'}">${dl>0?'+':''}${dl}</span>`:''}</span><span class="pm"><button data-m="${k}" aria-label="Menys ${x[2]}">−</button><span class="num">${P[k]}</span><button data-p="${k}" aria-label="Més ${x[2]}">+</button></span></div>`}).join('');
- $('qrows').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(TR.reduce((a,x)=>a+P[x[0]],0)<10){P[b.dataset.p]++;drawQ()}});
- $('qrows').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(P[b.dataset.m]>0){P[b.dataset.m]--;drawQ()}});}
-$('bSet').onclick=()=>{if(state==='race'||state==='ready')return;
- if(over()){SEA=newSea(SEA.n+1);WK=0;F=0;DLT={};saveQ();drawQ();lligaBtn();say(`Temporada ${SEA.n}: els rivals són una mica més forts`,'good');return}
- const pc=pend();if(pc){if(!ntr(pc)){say('Aquesta setmana toca competir: prem el botó groc de dalt','bad');return}
-  pc.done=true;saveQ();drawQ();lligaBtn();say(`${pc.nm} tancada: ${pc.pts} punts`+(over()?' · temporada acabada!':''),'good');return}
- const wf=weekF(),fm=F+wf.c/2,mult=Math.max(0.1,Math.min(1,1-fm/110));
- DLT={};TR.forEach(x=>{const k=x[0],o=Q[k];if(P[k]>0){for(let j=0;j<P[k];j++)Q[k]=Math.min(100,Q[k]+4*mult*(1-Q[k]/100))}else Q[k]=Math.max(10,Q[k]-1.5);DLT[k]=Math.round(Q[k]-o);P[k]=0});
- F=wf.f;WK++;saveQ();drawQ();lligaBtn();
- say(pend()?`Setmana feta. Ara toca la competició: ${pend().nm}!`:wf.ses===0?'Setmana de descans: recuperes, però les qualitats baixen una mica':mult<0.6?'Setmana feta, però amb tanta fatiga has millorat poc':'Setmana feta! Mira com han canviat les barres',pend()||mult>=0.6?'good':'bad')};
-$('bRst').onclick=()=>{if(state==='race'||state==='ready')return;Q={};WK=0;F=0;SEA=null;OFF=null;DLT={};try{localStorage.removeItem('cnnNed')}catch(e){}loadQ();drawQ();lligaBtn();reset();say('Nedador nou: totes les qualitats a 40, temporada 1')};
+ const bs=$('bSet');bs.textContent=HD.day<4?'Dia següent →':HD.day===4?'Acabar la setmana →':pc&&!ntr(pc)?'Saltar-la i començar la setmana →':'Començar la setmana →'}
+$('bSet').onclick=()=>{if(state==='race'||state==='ready')return;nextDay()};
+$('bRst').onclick=()=>{if(state==='race'||state==='ready')return;setPg('slot')};
+// PARTIDES (3)
+let slDel=-1;
+function drawSlots(){$('slotL').innerHTML=HS.s.map((d,i)=>d?`<div class="sl"><span class="av">${avSVG(d.pf)}</span><div class="nm"><b>${esc(d.pf.alias)}</b><span>Partida ${i+1} · ${catN(d.cat)} · Temporada ${d.SEA.n} · ${d.day>4?'cap de setmana':DIES[d.day]+', setmana '+(d.WK+1)}</span></div><div class="bt">${slDel===i?`<button class="r" data-x="${i}">Sí, esborra-la</button><button data-n="1">No</button>`:`<button class="y" data-j="${i}">Jugar</button><button class="r" data-d="${i}">Esborrar</button>`}</div></div>`
+  :`<div class="sl buit"><div class="nm"><b>Partida ${i+1}</b><span>Buida</span></div><div class="bt"><button class="y" data-new="${i}">Nova partida</button></div></div>`).join('');
+ const L=$('slotL');
+ L.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{useSlot(+b.dataset.j);slDel=-1;setPg('set');drawPF();drawQ();lligaBtn();drawChips();reset();say(`Hola, ${PF.alias}! ${dayHd()}`,'good')});
+ L.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{slDel=+b.dataset.d;drawSlots()});
+ L.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{slDel=-1;drawSlots()});
+ L.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const i=+b.dataset.x;HS.s[i]=null;if(HS.cur===i){HS.cur=-1;HD=null}slDel=-1;saveHist();drawSlots()});
+ L.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{pfNew=+b.dataset.new;pfEdit=true;drawPF()})}
+function pfSaved(){if(pfNew>=0){const i=pfNew;pfNew=-1;HS.s[i]=newSlot(PF);useSlot(i);drawQ();lligaBtn();return}if(HD){HD.pf=Object.assign({},PF);saveHist()}}
 $('bFitxa').onclick=()=>{if(state==='race'||state==='ready')return;setPg('ent')};
 function lligaBtn(){const b=$('bLliga'),pc=pend(),nc=nextC();b.textContent=pc?`Competició: ${pc.nm} · ${pc.dist} m ${nomE(pc.est).toLowerCase()} · intent ${ntr(pc)+1}/${NT}`:nc?`Propera (setm. ${nc.w}): ${nc.dist} m ${nomE(nc.est).toLowerCase()} · practicar`:'Temporada acabada'}
 $('bLliga').onclick=()=>{if(state==='race'||state==='ready')return;const pc=pend(),c=pc||nextC();if(!c){$('fitxa').scrollIntoView({behavior:'smooth'});return}
@@ -1085,7 +1253,7 @@ function drawIni(){$('iNom').innerHTML=NOM;drawInst();
  $('iWho').innerHTML=PF?`<span class="capd">${capSVG(PF)}</span><div><b>${esc(PF.alias)}</b><span>${esc(PF.club)} · ${catN(PF.cat)}</span></div>`:`<span class="capd" style="background:var(--line)"></span><div><b>Encara no tens nedador</b><span>El crearàs en entrar a jugar (només àlies i club).</span></div>`}
 function goScr(g){const busy=state==='race'||state==='ready';if(busy)return;scrJoc=false;
  if(g==='ind'||g==='his'){document.body.dataset.scr='joc';document.body.dataset.mode=g;$('tMode').textContent=g==='ind'?'Individual':'Mode història';
-  if(g==='ind'&&OFF){OFF=null}setPg('set');drawPF();reset();return}
+  if(g==='ind'&&OFF){OFF=null}if(g==='his'){slDel=-1;setPg('slot');return}setPg('set');drawPF();reset();return}
  if(OFF)OFF=null;
  document.body.dataset.scr='inici';document.body.dataset.sub=g;$('iMenu').hidden=g!=='menu';$('iFit').hidden=g!=='fit';if(g==='fit')drawFit();$('iMul').hidden=g!=='mul';$('iAju').hidden=g!=='aju';drawIni();drawAJ()}
 // LA MEVA FITXA (disseny aprovat per Jaime 5/12/2026). Energia, humor, monedes i material arribaran amb l'entrenament dia a dia.
@@ -1096,21 +1264,21 @@ function drawFit(){const el=$('fitBody');
  const fc=F<45?'var(--ok)':F<70?'var(--y)':'var(--red)';
  const st=(n,v,w,c,t,off)=>`<div class="${off?'off':''}"><div class="t"><span>${n}</span><b>${v}</b></div><div class="bb"><i style="width:${w}%;background:${c}"></i></div><small>${t}</small></div>`;
  const b=best(),H=[25,50,100,200,400];
- el.innerHTML=`<div class="fh"><span class="cv">${capSVG(PF)}</span><div class="nm"><b>${esc(PF.alias)}</b><span>${CLUB} · ${catN(PF.cat)} · Temporada ${SEA.n} · Setmana ${Math.min(WK+1,NW)}</span></div><button id="fitEd">Editar</button></div>
- <div class="fe">${st('Fatiga',Math.round(F),F,fc,fName())}${st('Energia del dia','–',0,'var(--ok)','Properament',1)}${st('Humor','–',0,'#4aa3e8','Properament',1)}${st('Monedes','–',0,'var(--y)','Properament',1)}</div>
+ el.innerHTML=`<div class="fh"><span class="av">${avSVG(PF)}</span><div class="nm"><b>${esc(PF.alias)}</b><span>${CLUB} · ${catN(HD?HD.cat:PF.cat)} · Temporada ${SEA.n} · Setmana ${Math.min(WK+1,NW)}</span></div><button id="fitEd">Editar</button></div>
+ <div class="fe">${st('Fatiga',Math.round(F),F,fc,fName())}${HD?st('Energia del dia',Math.round(HD.E),HD.E,'var(--ok)',HD.day>4?'Cap de setmana':DIES[HD.day]):st('Energia del dia','–',0,'var(--ok)','Tria una partida',1)}${st('Humor','–',0,'#4aa3e8','Properament',1)}${st('Monedes','–',0,'var(--y)','Properament',1)}</div>
  <div class="fc"><h3>Qualitats</h3>${Q9.map(x=>{const v=Q[x[0]]==null?40:Q[x[0]],dl=DLT[x[0]]||0;return `<div class="fq"><span>${x[1]}</span><span class="bb"><i style="width:${v}%"></i></span><span class="n">${Math.round(v)}</span><span class="d" style="color:${dl>0?'var(--ok)':dl<0?'var(--red)':'var(--mut)'}">${dl>0?'+'+dl:dl<0?dl:'·'}</span></div>`}).join('')}
- <p class="nt">De 10 a 100. La columna de la dreta és el canvi de l'última setmana d'entrenament. Força i Flexibilitat s'entrenaran amb l'entrenament dia a dia.</p></div>
+ <p class="nt">De 10 a 100. La columna de la dreta és el canvi de l'última setmana d'entrenament. Força s'entrena al gimnàs i Flexibilitat amb estiraments.</p></div>
  <div class="fc"><h3>Millors marques (piscina 25 m)</h3><table class="fm"><tr><th></th>${H.map(d=>`<th>${d}</th>`).join('')}</tr>${EST.map(e=>`<tr><td><b>${nomE(e)}</b></td>${H.map(d=>DOK[e].includes(d)?`<td class="${b[e+'_'+d]?'':'x'}">${b[e+'_'+d]?fmt(b[e+'_'+d]):'–'}</td>`:'<td class="x">·</td>').join('')}</tr>`).join('')}</table>
  <p class="nt">«–» encara no l'has nedada · «·» aquesta prova no existeix.</p></div>
  <div class="fc off" style="opacity:.6"><h3>Material i botiga</h3><p class="nt" style="font-size:14px">Properament: pales, aletes i tub (per sempre), ulleres i banyador ràpid (es gasten), comprats amb monedes.</p></div>`;
  $('fitEd').onclick=()=>{pfEdit=true;goScr('ind')};fitTabs()}
 $('inici').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goScr(b.dataset.go));
 $('bMenu').onclick=()=>{if(state==='race'||state==='ready'){say('Acaba o abandona la cursa abans de tornar al menú','bad');return}
- const g=document.body.dataset.pg;if(g==='ent'||g==='reg'){setPg('set');reset();return}if(g==='pf'&&PF){pfEdit=false;drawPF();reset();return}goScr('menu')};
+ const g=document.body.dataset.pg;if(g==='ent'||g==='reg'){setPg('set');reset();return}if(g==='pf'&&pfNew>=0){pfNew=-1;pfEdit=false;setPg('slot');return}if(g==='pf'&&PF){pfEdit=false;drawPF();reset();return}goScr('menu')};
 // v6.2 PÀGINES DE LA PANTALLA DE JOC (sense desplaçament)
 function setPg(g){const b=document.body;b.dataset.pg=g;$('bMenu').textContent=g==='set'?'← Menú':'← Tornar';
- $('tMode').textContent=g==='ent'?'Entrenament':g==='reg'?'Com es juga':g==='pf'?'El teu nedador':b.dataset.mode==='his'?'Mode història':'Individual';
- $('bReg').hidden=g!=='set';if(g==='reg')regGo(0);if(g==='ent'){drawQ();say('')}}
+ $('tMode').textContent=g==='slot'?'Mode història':g==='ent'?'Entrenament':g==='reg'?'Com es juga':g==='pf'?'El teu nedador':b.dataset.mode==='his'?'Mode història':'Individual';
+ $('bReg').hidden=g!=='set';if(g==='reg')regGo(0);if(g==='slot')drawSlots();if(g==='ent'){drawQ();say('')}}
 function tabs(host,before,defs,items,cur,onSel){const bar=document.createElement('div');bar.className='tabs';bar.setAttribute('role','tablist');
  bar.innerHTML=defs.map(d=>`<button type="button" role="tab" data-t="${d[0]}">${d[1]}</button>`).join('');host.insertBefore(bar,before);
  const sel=k=>{bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));items.forEach(it=>it[0]&&it[0].classList.toggle('tOff',it[1]!==k));onSel&&onSel(k)};
@@ -1119,7 +1287,7 @@ let fitT='e';
 function fitTabs(){const el=$('fitBody'),fh=el.querySelector('.fh');if(!fh)return;const fc=el.querySelectorAll(':scope>.fc');
  tabs(el,fh.nextSibling,[['e','Estat'],['q','Qualitats'],['m','Marques']],[[el.querySelector('.fe'),'e'],[fc[0],'q'],[fc[1],'m'],[fc[2],'e']],fitT,k=>fitT=k)}
 {const fx=$('fitxa'),h=fx.querySelector('h2');fx.querySelectorAll(':scope>p').forEach(p=>p.classList.add('hlp'));
- tabs(fx,h.nextSibling,[['s','Aquesta setmana'],['t','Temporada']],[[$('temp'),'t'],[$('qrows'),'s'],[$('ses').parentNode,'s'],[$('bSet').parentNode,'s']],'s')}
+ tabs(fx,h.nextSibling,[['s','Avui'],['q','Qualitats'],['t','Temporada']],[[$('dia'),'s'],[$('dBt'),'s'],[$('qrows'),'q'],[$('temp'),'t']],'s')}
 // COM ES JUGA: una norma per pantalla, amb Anterior / Següent
 const REGS=[...document.querySelectorAll('.rules li')].map(li=>li.innerHTML).concat([...$('fitxa').querySelectorAll('.hlp')].map((p,i)=>`<b>${i?'Qualitats':'Entrenament'}:</b> `+p.innerHTML));
 let regI=0;
