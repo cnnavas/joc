@@ -173,7 +173,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v5.9</div>
+ <div class="ver">Prototip v6.0</div>
 </section>
 
 <style>
@@ -185,7 +185,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .chips button[aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:#fff}
 .lab{font-size:12px;color:var(--mut);margin:4px 0 3px}
 </style>
-<div class="top"><button class="back" id="bMenu">← Menú</button><h1 id="tMode" style="flex:1">Individual</h1><span>v5.9</span></div>
+<div class="top"><button class="back" id="bMenu">← Menú</button><h1 id="tMode" style="flex:1">Individual</h1><span>v6.0</span></div>
 <style>
 .pf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .pf .row{display:flex;align-items:center;gap:10px}
@@ -296,6 +296,12 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .b.sub{background:#06264a;color:#cfe6ff}
 .b.sub.on{background:#4aa3e8;color:#031628}
 .b.air{background:#d6ecfb;color:#06264a}
+.b.sa{background:#ffe08a;color:#3a2a00}
+/* v6.0 avisos d'aire i energia (Jaime 6/12/2026) */
+@keyframes blk{50%{opacity:.25}}
+.meter .bar i.blk{animation:blk .7s steps(2) infinite}
+.meter .bar i.blk2{animation:blk .35s steps(2) infinite}
+.sw.crd{transition:transform .3s}
 .b.wl{background:var(--card);border:2px solid var(--y);color:var(--ink)}
 .b.ab{background:transparent;border:1px solid var(--line);color:var(--mut);min-height:44px;font-size:14px;font-weight:400}
 .b:active{transform:scale(.97)}
@@ -367,10 +373,10 @@ body.racing .wz .lab{margin:0}
 <li><b>Subaquàtic</b> (lliure, esquena, papallona): mantén premut (o la tecla S) i vas més ràpid que nedant: de 1,35 a 1,6 vegades la teva velocitat base, segons la qualitat de subaquàtic. Gastes aire i una mica d'energia, també a les proves llargues. El cap ha de sortir <b>abans dels 15 m</b>, a la sortida i a cada viratge.</li>
 <li><b>Braça:</b> només <b>una filipina</b> a la sortida i a cada viratge.</li>
 <li><b>Braça i papallona:</b> a braça, «Braçada» i després «Cama». A papallona, «Braçada», «Cama», «Recobrament» i «Cama» (dues cames per cada braçada). El botó que toca s'il·lumina; si t'equivoques d'ordre, perds velocitat.</li>
-<li><b>Aire:</b> a lliure i papallona has de prémer «Respirar» (et frena una mica), <b>com a màxim un cop per cicle</b> (lliure: braç esquerre + braç dret; papallona: una braçada completa). A esquena respires sol i a braça a cada braçada. Sense aire, gairebé no avances.</li>
-<li><b>Ritme i energia:</b> braçades lentes i llargues = <b>ritme eficient</b>: vas una mica més lent però recuperes energia. Braçades molt ràpides = <b>esprint</b>: vas més ràpid però l'energia baixa de pressa. Sense energia, gairebé t'atures. En un 50 cal esprintar; en un 400, sense eficiència no acabes.</li>
+<li><b>Aire:</b> a lliure i papallona has de prémer «Respirar» (et frena una mica), <b>com a màxim un cop per cicle</b> (lliure: braç esquerre + braç dret; papallona: una braçada completa). A esquena respires sol i a braça a cada braçada. <b>Si estàs cansat gastes més aire</b> i cada respiració en dona menys. Quan l'aire baixa de 30 la barra parpelleja en groc; sota 15, en vermell, amb pitet i vibració. <b>Si l'aire arriba a 0</b>, t'agafes a la corxera uns segons per respirar i després continues prement una braçada (perds temps).</li>
+<li><b>Ritme i energia:</b> braçades lentes i llargues = <b>ritme eficient</b>: vas una mica més lent però recuperes energia. Braçades molt ràpides = <b>esprint</b>: vas més ràpid però l'energia baixa de pressa. Amb menys de 40 d'energia vas perdent velocitat de mica en mica (sense energia, al 55 %). Recuperes energia amb el ritme eficient, lliscant, amb viratges perfectes (+8) o bons (+4) i respirant (+2); amb poc aire en recuperes poca. <b>Segon alè</b>: un cop per prova, quan tens menys de 20 d'energia (botó groc o tecla A). En un 50 cal esprintar; en un 400, sense eficiència no acabes.</li>
 <li><b>Barra de la paret:</b> a prop de la paret apareix una barra amb la distància. Prem el viratge o l'arribada quan la marca sigui a la zona verda: <b>perfect!</b> A la groga perds una mica; fora, molt. Als tocs la zona verda és al mig: si arribes massa enganxat a la paret (zona vermella), la braçada queda encallada i també perds temps.</li><li><b>Viratge:</b> braça i papallona, toc amb les dues mans alhora: apareixen dos cercles i els has de prémer a la vegada (amb els dos dits). Lliure i esquena, voltereta: el punt perfect és a 0,8 m de la paret (la zona verda s'eixampla entrenant viratges); més lluny de 1,6 m no la pots fer.</li>
-<li><b>Teclat:</b> espai = començar / sortir · ← → = braç esquerre i dret (lliure i esquena) · braça i papallona: ↑ = braçada, → = cama, ← = recobrament · ↓ = respirar · S (mantenir) = subaquàtic · F = filipina · V = voltereta · 1 = toc 1 mà · Z i M = mà esquerra i mà dreta (els dos cercles alhora, o la mà de l'arribada) · E = toc d'esquena · C = toc de cara · Esc o P = pausa (continuar, reiniciar o abandonar).</li>
+<li><b>Teclat:</b> espai = començar / sortir · ← → = braç esquerre i dret (lliure i esquena) · braça i papallona: ↑ = braçada, → = cama, ← = recobrament · ↓ = respirar · S (mantenir) = subaquàtic · F = filipina · V = voltereta · 1 = toc 1 mà · Z i M = mà esquerra i mà dreta (els dos cercles alhora, o la mà de l'arribada) · E = toc d'esquena · C = toc de cara · A = segon alè · Esc o P = pausa (continuar, reiniciar o abandonar).</li>
 <li><b>Arribada:</b> braça i papallona, els dos cercles alhora; esquena, d'esquena; lliure i esquena, toca amb la mà <b>contrària a l'última braçada</b> (la que ja ve endavant): si toques amb la mateixa mà, perds temps.</li>
 <li><b>Proves:</b> lliure de 25 a 400 m; esquena, braça i papallona fins a 200 m; estils 100, 200 i 400 m.</li>
 <li><b>Estils:</b> cada quart de la prova un estil, en aquest ordre: <b>papallona, esquena, braça i lliure</b>. Comences amb salt de palanca. En cada <b>canvi d'estil</b> has d'acabar com en l'arribada de l'estil que deixes: papallona → esquena, toc amb les <b>dues mans</b>; esquena → braça, toc <b>d'esquena</b> (panxa amunt) i després gires; braça → lliure, toc amb les <b>dues mans</b>. Una voltereta en un canvi és desqualificació. Dins de cada estil, els viratges són els del seu estil.</li>
@@ -491,7 +497,8 @@ const segOf=dd=>{if(est!=='estils')return est;const n=dist/100;return IMO[Math.m
 function setEst(x){est=x;if(!DOK[x].includes(dist))dist=DOK[x].reduce((a,b)=>Math.abs(b-dist)<Math.abs(a-dist)?b:a);ce=segOf(0);S=ST[ce]}
 const baseOf=()=>est==='estils'?IMO.reduce((a,k)=>a+ST[k].base,0)/4:ST[est].base;
 const trans=()=>est==='estils'&&len<NLEN()-1&&segOf((len+1)*25)!==ce;
-let tv=0,state='menu',ph='',t=0,d=0,v=0,len=0,air=100,en=100,hold=false,lastSide='',lastTap=0,frz=0,fv=0,pushV=0,signalAt=0,react=0,splits=[],subM=[],pulls=0,ac=null,ck='',dqR='',bots=[],fin=0,qs=1,si=0,brC=2,kickAt=-9,hp=null;
+let tv=0,state='menu',ph='',t=0,d=0,v=0,len=0,air=100,en=100,hold=false,lastSide='',lastTap=0,frz=0,fv=0,pushV=0,signalAt=0,react=0,splits=[],subM=[],pulls=0,ac=null,ck='',dqR='',bots=[],fin=0,qs=1,si=0,brC=2,kickAt=-9,hp=null,sa=0,saT=0,crT=0,crOK=false,alA=0,vbA=0;
+// sa = «Segon alè» ja fet; saT = temps que queda de Segon alè; crT/crOK = parada a la corxera (v6.0)
 // si = fase del cicle a braça/papallona; brC = braçades des de l'última respiració; hp = primer cercle premut (toc 2 mans)
 const SEQ={braza:['B','K'],papa:['B','K','R','K']},FRS={braza:[.45,.55],papa:[.55,.2,.05,.2]},TC=0.3,HW=0.25;
 const NLEN=()=>dist/25;
@@ -525,7 +532,7 @@ function mkBots(){
 }
 function botD(bt,tm){const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
 
-function reset(){sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
+function reset(){sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;$('res').innerHTML='';
  mkBots();const b=best()[BK()];if(OFF){say(`${OFF.nm} (oficial): ${dist} m ${nomE(est).toLowerCase()}. Intent ${ntr(pend())+1} de ${NT}: compta el millor, però cada intent cansa. Fatiga: ${Math.round(F)}`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
 
 function start(){if(!PF){say('Primer crea el teu perfil amb un àlies','bad');$('perfil').scrollIntoView({behavior:'smooth'});return}try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
@@ -548,8 +555,21 @@ const RULE={
 const fromWall=()=>d-len*25;
 const wallAt=()=>(len+1)*25;
 const atWall=()=>wallAt()-d<0.01;
-const fE=()=>Math.min(1,0.08+0.92*en/30);
-const fA=()=>air>0?1:0.3;
+// v6.0 (Pas 1, aprovat per Jaime 6/12/2026): energia i aire lligats
+// eL = com de ple estàs (1 amb 40 o més d'energia, 0 sense energia)
+const eL=()=>Math.min(1,en/40);
+// sense energia vas perdent velocitat de mica en mica: 100 % amb 40 o més, 55 % amb 0
+const fE=()=>0.55+0.45*eL();
+// cansat: gastes més aire (fins al doble) i cada respiració en dona menys
+const aGast=()=>2-eL();
+const aResp=()=>0.6+0.4*eL();
+// amb poc aire gaires no recuperes energia
+const regA=()=>REG()*(0.3+0.7*air/100);
+const SAV=()=>20+20*Q.res/100;
+const canSA=()=>state==='race'&&ph==='swim'&&!sa&&en<20;
+function segonAle(){if(!canSA())return;sa=1;saT=1.5;flash('Segon alè!');say('Segon alè: respira fondo i torna-hi','good');ck='';ctl()}
+// aire a 0: el nedador s'agafa a la corxera, respira i després pot seguir
+function corda(){ph='corda';crT=0;crOK=false;hold=false;say("Sense aire! T'agafes a la corxera per respirar…",'bad');try{AJ.vib&&navigator.vibrate&&navigator.vibrate(200)}catch(e){}ck='';ctl()}
 
 function sortir(){
  if(state!=='race'||ph!=='block')return;
@@ -580,6 +600,7 @@ function flash(tx){const f=$('flash');f.textContent=tx;f.classList.remove('on');
 
 function braz(side){
  if(state==='ready'){dq('sortida');return}
+ if(state==='race'&&ph==='corda'){if(!crOK)return;ph='swim';lastTap=now()-1;qs=.8;say('Som-hi! Torna a nedar','good');ck='';ctl()}
  if(state!=='race'||(ph!=='sub'&&ph!=='swim')||atWall())return;
  const sq=SEQ[ce];
  if(sq){if(side==='E'||side==='D')return;if(ph==='sub'&&side!=='B')return;
@@ -590,16 +611,16 @@ function braz(side){
  if(!sq||side==='B'){const dtp=tt-lastTap;lastTap=tt;q=Math.min(2,Math.max(0.4,1/dtp/S.r));qs=qs*.5+q*.5}
  const fr=sq?FRS[ce][si]:1;
  const eff=(q<1?1+(0.12+0.25*Q.tec/100)*(1-q):1-0.15*(q-1))*(0.97+0.06*Q.tec/100);
- let g=B()*S.k/S.r*eff*fE()*fA()*fr;
+ let g=B()*S.k/S.r*eff*fE()*fr;
  if(!sq&&side===lastSide){g*=.25;say('Alterna els braços!','bad')}
  if(!sq){lastSide=side;pp=side==='E'?'a':'b';brC++}
- else{if(side==='B'){pp=ce==='braza'?'ob':'o';brC+=2;if(S.resp==='brac')air=Math.min(100,air+14)}
+ else{if(side==='B'){pp=ce==='braza'?'ob':'o';brC+=2;if(S.resp==='brac')air=Math.min(100,air+14*aResp())}
   else if(side==='R')pp='f';else{kickAt=tt;if(ce==='braza')pp='f'}
   si=(si+1)%sq.length;hint()}
  en=Math.max(0,en-(5/S.r)*q*q*CM(q)*fr);
  if(q>1.2&&en<35)say('Massa ràpid: et cremes! Afluixa el ritme','bad');
  v=Math.min(v+g,B()*1.45*fE());if(ph==='swim')sfx('stroke');
- if(en<=0)say("Sense energia! Gairebé no avances",'bad');
+ if(en<=0)say("Sense energia: vas més lent i et costa respirar. Afluixa!",'bad');
 }
 // il·lumina el botó que toca a braça/papallona
 function hint(){const sq=SEQ[ce];document.querySelectorAll('#ctl .b.st').forEach(b=>b.classList.toggle('nx',!!sq&&state==='race'&&ph==='swim'&&b.dataset.k===sq[si]))}
@@ -607,7 +628,7 @@ function hint(){const sq=SEQ[ce];document.querySelectorAll('#ctl .b.st').forEach
 function respirar(){
  if(state!=='race'||ph!=='swim')return;
  if(brC<2){say(ce==='papa'?'Només una respiració per braçada!':'Només una respiració per cicle (braç esquerre + braç dret)!','bad');return}
- brC=0;air=Math.min(100,air+30);v*=.9;sfx('inhale');
+ brC=0;air=Math.min(100,air+30*aResp());en=Math.min(100,en+2);v*=.9;sfx('inhale');
 }
 
 function filipina(){
@@ -629,19 +650,19 @@ function wallAct(tp){
   if(trans()){
    if(wd>.6){v*=.6;say('Encara no toques la paret!','bad');return}
    if(tp!==(ce==='esquena'?'esq':'toc2')){dq('canvi');return}
-   const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Canvi perfect!');perf++}else{pushV=B()*1.3;frz=.75;say(tq.m,tq.pen?'bad':'')}
+   const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Canvi perfect!');perf++;en=Math.min(100,en+5)}else{pushV=B()*1.3;frz=.75;say(tq.m,tq.pen?'bad':'')}
   }else if(tp==='volt'){
    if(wd>1.6){v*=.5;say('Massa lluny de la paret! Perds velocitat','bad');return}
    if(wd<0.05){say("Ja ets a la paret: ara només pots fer un viratge de toc");return}
    if(S.dos){dq('viratge');return}
    const w=W(),e=Math.abs(wd-0.8);
-   if(e<=w){pushV=B()*1.6;frz=.3;flash('Viratge perfect!');perf++;say('Voltereta perfecta','good')}
-   else if(e<=w*3){pushV=B()*1.42;frz=.35;say(wd>0.8?'Voltereta una mica d\'hora':'Voltereta una mica tard')}
+   if(e<=w){pushV=B()*1.6;frz=.3;flash('Viratge perfect!');perf++;en=Math.min(100,en+8);say('Voltereta perfecta: +8 d\'energia','good')}
+   else if(e<=w*3){pushV=B()*1.42;frz=.35;en=Math.min(100,en+4);say(wd>0.8?'Voltereta una mica d\'hora':'Voltereta una mica tard')}
    else{pushV=B()*1.2;frz=.45;say(wd>0.8?'Voltereta massa d\'hora: perds temps':'Voltereta massa tard: perds temps','bad')}
   }else{
    if(wd>.6){v*=.6;say('Encara no toques la paret!','bad');return}
    if(S.dos&&tp!=='toc2'){dq('viratge');return}
-   const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Viratge perfect!');perf++}else{pushV=B()*1.3;frz=.75;say(tq.m,tq.pen?'bad':'')}
+   const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Viratge perfect!');perf++;en=Math.min(100,en+8)}else{pushV=B()*1.3;frz=.75;if(!tq.pen)en=Math.min(100,en+4);say(tq.m,tq.pen?'bad':'')}
   }
   splits.push(t);len++;d=len*25;v=0;ph='frz';fv=0;pulls=0;hold=false;si=0;sfx(tp==='volt'?'volt':'tap');
   if(est==='estils'){const o=ce;ce=segOf(d);S=ST[ce];if(o!==ce){pushV*=ST[ce].base/ST[o].base;say(`Canvi d'estil: ara ${S.n.toLowerCase()}!`,'good')}}
@@ -673,14 +694,16 @@ function result(rec){
 function btn(cls,id,txt,sm){return `<button class="b ${cls}" id="${id}">${txt}${sm?`<small>${sm}</small>`:''}</button>`}
 function ctl(){
  const wd=wallAt()-d,near=state==='race'&&(ph==='sub'||ph==='swim')&&wd<5,last=len===NLEN()-1;
- const key=state==='ready'||inBlock()?'start|'+est:[state,ph,near,last,est,ce,len].join('|');if(key===ck)return;ck=key;
+ const key=state==='ready'||inBlock()?'start|'+est:[state,ph,near,last,est,ce,len,canSA()].join('|');if(key===ck)return;ck=key;
  let h='';
  if(state==='menu'||state==='end')h=`<div class="r">${btn('go','bStart',OFF?'Començar la competició':state==='end'?'Tornar a nedar':'Començar',OFF?`oficial · intent ${ntr(pend())+1} de ${NT}`:pend()?'amistós · la competició és al botó groc':'amistós')}</div>`;
  else if(state==='ready'||inBlock())h=`<div class="r hc2">${btn('hc','fcE','Dit E')+btn('hc','fcD','Dit D')}</div><div class="lab" id="fLab" style="text-align:center"></div><div class="r">${btn('go sx','fjE','SALTA')+btn('go sx','fjD','SALTA')}</div>`;
  else if(state==='race'){
   let w='';
-  if(ph==='sub')h+=`<div class="r">${S.sub?btn('sub','bSub','Subaquàtic','mantén premut · ×'+SUBV().toFixed(2).replace('.',',')):btn('sub','bFil','Filipina','només una!')}</div>`;
-  else if(S.resp==='boto')h+=`<div class="r">${btn('air','bResp','Respirar','+aire, frena una mica')}</div>`;
+  if(ph==='corda')h+=`<div class="lab" id="crdL" style="text-align:center;font-size:15px;color:#ffb27a">Agafat a la corxera: respirant…</div>`;
+  else if(ph==='sub')h+=`<div class="r">${S.sub?btn('sub','bSub','Subaquàtic','mantén premut · ×'+SUBV().toFixed(2).replace('.',',')):btn('sub','bFil','Filipina','només una!')}</div>`;
+  else if(S.resp==='boto')h+=`<div class="r">${btn('air','bResp','Respirar','+aire, frena una mica')}${canSA()?btn('sa','bSA','Segon alè','només 1 cop · A'):''}</div>`;
+  else if(canSA())h+=`<div class="r">${btn('sa','bSA','Segon alè','només 1 cop · A')}</div>`;
   h+=`<div class="r">${S.alt?btn('st','bE','Braç E')+btn('st','bD','Braç D'):btn('st','bB','Braçada')+btn('st','bK','Cama')+(ce==='papa'?btn('st','bR','Recobrament'):'')}</div>`;
   const circ=`<div class="r hc2">${btn('hc','hE','Mà E')+btn('hc','hD','Mà D')}</div><div class="lab" style="text-align:center">Toca amb les dues mans alhora: prem els dos cercles a la vegada</div>`;
   if(near){if(S.dos)w=circ;
@@ -691,7 +714,7 @@ function ctl(){
  }
  hp=null;$('ctl').innerHTML=h;['bB','bK','bR'].forEach(x=>{const e=$(x);if(e)e.dataset.k=x[1]});hint();
  const on=(id,f)=>{const e=$(id);if(e)e.addEventListener('pointerdown',ev=>{ev.preventDefault();f()})};
- on('bStart',start);{const bs=$('bStart');if(bs)bs.addEventListener('click',fsOn)}on('bSortir',sortir);on('bFil',filipina);on('bResp',respirar);
+ on('bStart',start);{const bs=$('bStart');if(bs)bs.addEventListener('click',fsOn)}on('bSortir',sortir);on('bFil',filipina);on('bResp',respirar);on('bSA',segonAle);
  on('bE',()=>braz('E'));on('bD',()=>braz('D'));on('bB',()=>braz('B'));on('bK',()=>braz('K'));on('bR',()=>braz('R'));on('hE',()=>hand('E'));on('hD',()=>hand('D'));
  ['E','D'].forEach(x=>{const c=$('fc'+x),j=$('fj'+x);
   if(c)c.addEventListener('pointerdown',ev=>{ev.preventDefault();const s=ev.pointerType==='mouse'?'B':x;FG[ev.pointerId]=s;fgDown(s)});
@@ -705,16 +728,16 @@ function ctl(){
 }
 
 function xOf(dd){const L=Math.min(NLEN()-1,Math.floor(dd/25)),f=dd-L*25;const back=L%2===1;return{x:back?25-f:f,back:back}}
-const POSE={stream:[[41,8.6],[41,11.4]],a:[[39,5.5],[15,2.5]],b:[[15,2.5],[39,5.5]],f:[[39,5],[39,5]],o:[[16,2],[16,2]],ob:[[31,1],[31,1]]};
+const POSE={stream:[[41,8.6],[41,11.4]],a:[[39,5.5],[15,2.5]],b:[[15,2.5],[39,5.5]],f:[[39,5],[39,5]],o:[[16,2],[16,2]],ob:[[31,1],[31,1]],cr:[[30,-1],[33,8]]};
 function pose(i,m){const P2=POSE[m]||POSE.f,l=$('aL'+i),r=$('aR'+i);if(!l)return;l.setAttribute('x2',P2[0][0]);l.setAttribute('y2',P2[0][1]);r.setAttribute('x2',P2[1][0]);r.setAttribute('y2',20-P2[1][1])}
 // cames: n = normal, x = braça recollint (en X), w = braça obrint (patada), k = papallona (patada de dofí, peus junts)
 const LEG={n:[[2,7.4],[2,12.6]],x:[[4,13.5],[4,6.5]],w:[[4,2],[4,18]],k:[[8,9],[8,11]]};
 function legs(i,m){const L=LEG[m]||LEG.n,a=$('lL'+i),b=$('lR'+i),k=$('kS'+i);if(!a)return;a.setAttribute('x2',L[0][0]);a.setAttribute('y2',L[0][1]);b.setAttribute('x2',L[1][0]);b.setAttribute('y2',L[1][1]);k.setAttribute('opacity',m==='k'?.75:0)}
-function place(i,dd,sub){const e=$('s'+i);if(!e)return;const p=xOf(Math.min(dd,dist-0.001));e.style.left=`calc(${p.x/25*100}% )`;e.style.transform=p.back?'scaleX(-1)':'';e.classList.toggle('sub',!!sub)}
+function place(i,dd,sub,crd){const e=$('s'+i);if(!e)return;const p=xOf(Math.min(dd,dist-0.001));e.style.left=`calc(${p.x/25*100}% )`;e.style.transform=(crd?'translateY(-10px) ':'')+(p.back?'scaleX(-1)':'');e.classList.toggle('sub',!!sub);e.classList.toggle('crd',!!crd)}
 function hud(){
  $('bPau').classList.toggle('on',state==='race'||state==='ready');racing(state==='race'||state==='ready');$('crono').textContent=fmt(t);$('dist').textContent=Math.floor(d)+' m';$('ofT').textContent='de '+dist;
  const sub=state==='race'&&(ph==='sub'||ph==='frz');
- place(ME-1,d,sub);pose(ME-1,sub||state!=='race'?'stream':pp);
+ const crd=state==='race'&&ph==='corda';place(ME-1,d,sub,crd);pose(ME-1,crd?'cr':sub||state!=='race'?'stream':pp);
  {const sw=state==='race'&&ph==='swim',kd=now()-kickAt;legs(ME-1,!sw?'n':ce==='braza'?(kd<.25?'w':si===1?'x':'n'):ce==='papa'&&kd<.22?'k':'n')}
  const par=Math.floor(tv*S.r)%2;
  bots.forEach((b,i)=>{if(!b)return;const bd=state==='menu'||state==='ready'?0:botD(b,tv),bs=tv<b.r+1.6||(bd%25<6&&bd>20&&bd<dist),bk=segOf(bd);const st=bd>=dist||state==='menu'||state==='ready'||bs;pose(i,st?'stream':ST[bk].alt?(par?'a':'b'):(par?'f':(bk==='braza'?'ob':'o')));
@@ -723,6 +746,8 @@ function hud(){
  const fw=fromWall();
  let rt='&nbsp;';
  if(state==='race'&&ph==='sub')rt=`<span style="color:${fw>13&&S.sub?'#ff8a7a':'#9fd3ff'}">Sota l'aigua: ${fw.toFixed(1).replace('.',',')} m</span>`;
+ else if(state==='race'&&ph==='corda')rt=`<span style="color:#ffb27a">${crOK?'Ja pots continuar! Prem una braçada':'A la corxera: agafant aire…'}</span>`;
+ else if(state==='race'&&ph==='swim'&&saT>0)rt='<span style="color:#ffe08a">Segon alè…</span>';
  else if(state==='race'&&ph==='swim'){const lliscant=now()-lastTap>1.6/S.r;rt=lliscant?'<span style="color:#9fd3ff">Lliscant…</span>':qs<.85?'<span style="color:#7be0a0">Ritme eficient · recuperes</span>':qs<1.15?'<span style="color:#fff">Ritme bo</span>':'<span style="color:#ff8a7a">Esprint · gastes molt</span>'}
  $('sotaTxt').innerHTML=rt;
  const wdd=wallAt()-d,G=$('gauge'),nearG=state==='race'&&(ph==='sub'||ph==='swim')&&wdd<4;
@@ -733,8 +758,10 @@ function hud(){
   $('gz').style.left=sc(gl);$('gz').style.width=`calc(${sc(gh)} - ${sc(gl)})`;
   $('gp').style.left=sc(pl);$('gp').style.width=`calc(${sc(ph2)} - ${sc(pl)})`;
   $('gm').style.left=sc(wdd);$('gl').textContent=wdd.toFixed(1).replace('.',',')+' m · '+(volt?'voltereta':last?'arribada':trans()?"canvi d'estil":'toc');}
- $('enBar').style.width=en+'%';$('enBar').style.background=en<30?'var(--red)':'var(--ok)';
- $('airBar').style.width=air+'%';$('airBar').style.background=air<25?'var(--red)':'#4aa3e8';
+ {const rc=state==='race',eb=$('enBar'),ab=$('airBar');
+ eb.style.width=en+'%';eb.style.background=en<25?'#ff8a00':en<40?'var(--y)':'var(--ok)';eb.classList.toggle('blk',rc&&en<25);
+ ab.style.width=air+'%';ab.style.background=air<15?'var(--red)':air<30?'var(--y)':'#4aa3e8';ab.classList.toggle('blk',rc&&air<30&&air>=15);ab.classList.toggle('blk2',rc&&air<15&&ph!=='corda');
+ const cl=$('crdL');if(cl)cl.textContent=crOK?'Ja pots continuar: prem una braçada':'Agafat a la corxera: respirant…'}
 }
 
 let prev=now();
@@ -747,17 +774,26 @@ function loop(){
   t+=dt;
   if(ph==='frz'){frz-=dt;d+=fv*dt;if(frz<=0){ph='sub';v=pushV;ck='';sfx('splash',splits.length===0&&ce!=='esquena'?1:.45);say(S.sub?'Mantén «Subaquàtic»… i surt abans dels 15 m':'Fes la filipina i comença a nedar')}}
   else if(ph==='sub'){
-   if(S.sub&&hold&&air>0){v+=(B()*SUBV()*fE()-v)*2.2*dt;air=Math.max(0,air-dt*(20-8*Q.sub/100));en=Math.max(0,en-dt*2.5)}
-   else if(S.sub&&hold){v+=(B()*.5-v)*2*dt;say("Sense aire! Surt a nedar",'bad')}
-   else{v*=Math.exp(-.55*dt);air=Math.max(0,air-dt*8);en=Math.min(100,en+dt*REG())}
+   if(S.sub&&hold&&air>0){v+=(B()*SUBV()*fE()-v)*2.2*dt;air=Math.max(0,air-dt*(20-8*Q.sub/100)*aGast());en=Math.max(0,en-dt*2.5)}
+   else{v*=Math.exp(-.55*dt);air=Math.max(0,air-dt*8*aGast());en=Math.min(100,en+dt*regA()*1.3)}
    d+=v*dt;
    if(S.sub&&fromWall()>15)dq('quinze');
+   else if(air<=0)corda();
   }else if(ph==='swim'){
-   v*=Math.exp(-S.k*dt);en=Math.min(100,en+dt*REG());
-   if(S.resp==='boto')air=Math.max(0,air-dt*9);
-   else if(S.resp==='sol')air=Math.min(100,air+dt*12);
-   if(air<=0){v=Math.min(v,B()*.45);if(Math.random()<dt*2)say("T'estàs ofegant! Respira",'bad')}
+   // v6.0: recuperes més amb ritme eficient (×1,5) o lliscant (×1,3); l'aire es gasta a tots els estils
+   const llis=now()-lastTap>1.6/S.r,rm=llis?1.3:qs<.85?1.5:1;
+   v*=Math.exp(-S.k*dt);en=Math.min(100,en+dt*regA()*rm);
+   air=Math.max(0,air-dt*9*aGast());
+   if(S.resp==='sol')air=Math.min(100,air+dt*12*aResp());
+   if(saT>0){saT-=dt;en=Math.min(100,en+dt*SAV()/1.5);v=Math.min(v,B()*.85)}
    d+=v*dt;
+   if(air<=0)corda();
+   else if(air<15&&n>=alA){alA=n+.7;beep(1250,.06);if(n>=vbA){vbA=n+1.4;try{AJ.vib&&navigator.vibrate&&navigator.vibrate(40)}catch(e){}}if(S.resp==='boto')say('Respira ja!','bad');else say("Et falta l'aire: afluixa el ritme",'bad')}
+   else if(en<25&&n>=alA&&Math.random()<dt*.8){alA=n+3;say('Afluixa: recupera energia','bad')}
+  }else if(ph==='corda'){
+   // agafat a la corxera: frenes, recuperes aire (+40/s) i energia (+6/s); mínim 2 s i fins a 70 d'aire
+   v*=Math.exp(-8*dt);d+=v*dt;crT+=dt;air=Math.min(100,air+40*dt);en=Math.min(100,en+6*dt);
+   if(!crOK&&crT>=2&&air>=70){crOK=true;say('Ja pots continuar! Prem una braçada','good');beep(660,.12)}
   }
   if(state==='race'&&d>=wallAt()){d=wallAt();v=0}
   if(state==='race'&&hp&&now()-hp.t0>HW){hp=null;wallAct('toc1')}
@@ -798,7 +834,7 @@ document.addEventListener('keydown',e=>{if(document.body.dataset.scr==='inici')r
  if(k==='f'&&!S.sub)filipina();
  const nw=wallAt()-d<5,lst=len===NLEN()-1;
  if(k==='z'||k==='m'){const sd=k==='z'?'E':'D';if(nw&&S.dos)hand(sd);else if(nw&&lst)wallAct('h'+sd)}
- if(k==='v')wallAct('volt');if(k==='1'&&!lst)wallAct('toc1');if(k==='e'&&!lst)wallAct('esq');if(k==='c'&&lst)wallAct('cara');
+ if(k==='a')segonAle();if(k==='v')wallAct('volt');if(k==='1'&&!lst)wallAct('toc1');if(k==='e'&&!lst)wallAct('esq');if(k==='c'&&lst)wallAct('cara');
 });
 document.addEventListener('keyup',e=>{const k=(e.key||'').toLowerCase();if(k==='s')subOn(false);if(k==='z')fgUp('E');if(k==='m')fgUp('D')});
 window.addEventListener('blur',()=>subOn(false));
