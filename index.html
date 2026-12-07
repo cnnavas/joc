@@ -125,6 +125,38 @@ body[data-pg=set] #res{display:none}
 #slots{display:none!important}
 /* v7.0 PANTALLA DE TEMPORADA DEL MODE HISTÒRIA (Jaime 7/12/2026): el nedador, què toca avui, propera competició, premis */
 #hub{display:none!important}
+/* v7.3 MINIJOCS */
+.ctl .b.sub.nx{box-shadow:0 0 0 3px var(--y)}
+#mg{display:none!important}
+body[data-pg=mg] #mg{display:flex!important;flex:1;min-height:0;flex-direction:column;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.mgh{display:flex;justify-content:space-between;align-items:baseline}.mgh b{font:700 24px/1 "Barlow Condensed",sans-serif}.mgh span{font-size:14px;color:var(--mut);font-weight:600}
+.mgl{position:relative;height:46px;border-radius:10px;background:var(--pool);overflow:hidden;flex:none;border-top:3px dashed #e8e8e8;border-bottom:3px dashed #d93a2b}
+.mgl i{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.25)}
+.mgl span{position:absolute;top:50%;left:0;transform:translateY(-50%) scaleX(-1);font-size:28px;transition:left .25s linear}
+.mga{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.mgb{flex:none}.mgr{display:flex;gap:8px}
+.mgo{width:100%;min-height:60px;border:0;border-radius:14px;background:var(--y);color:#2a2200;font:700 24px/1 "Barlow Condensed",sans-serif}
+.mgt{flex:1;min-height:96px;border:0;border-radius:18px;background:var(--pool);color:#fff;font:700 26px/1 "Barlow Condensed",sans-serif;touch-action:none}
+.mgt:active{transform:scale(.96)}.mgt.air{background:#4aa3e8}
+.mgi p{font-size:16px;line-height:1.35;margin:0 0 10px}
+.mgz{display:flex;flex-direction:column;gap:8px}.gzb{position:relative;height:72px;border-radius:12px;background:var(--line);overflow:hidden}
+.gzb i{position:absolute;top:0;bottom:0;opacity:.8}.gzb b{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:var(--ink);border-radius:3px;transition:left .05s linear}
+.gzl{text-align:center;font-weight:700;font-size:18px;min-height:24px}.gzl.big{font-size:26px}
+.enb{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px;font-size:13px}.enb i{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.enb u{display:block;height:100%;background:var(--ok)}
+.beat{position:relative;width:150px;height:150px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.beat b{width:110px;height:110px;border-radius:50%;background:var(--pool);color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px/1.1 "Barlow Condensed",sans-serif;text-align:center}.beat b.air{background:#4aa3e8}
+.beat i{position:absolute;width:110px;height:110px;border-radius:50%;border:4px solid var(--y);box-sizing:border-box}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sim.s3{grid-template-columns:1fr}
+.sim button{min-height:84px;border:0;border-radius:16px;background:var(--card);border:2px solid var(--line);font:700 22px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.sim.s3 button{min-height:70px}.sim button.on{background:var(--y);border-color:var(--y);color:#2a2200;transform:scale(1.04)}
+.vw{padding:10px 0}.vt{position:relative;height:70px;border-radius:12px;background:var(--pool);overflow:hidden}
+.vt .vz{position:absolute;top:0;bottom:0;background:rgba(60,179,113,.75)}.vt span{position:absolute;top:50%;transform:translate(-50%,-50%) scaleX(-1);font-size:34px}
+.vt .wall{position:absolute;right:0;top:0;bottom:0;width:8%;background:repeating-linear-gradient(0deg,#fff 0 8px,#cfdbe6 8px 16px)}
+.wav{position:relative;flex:1;min-height:180px;border-radius:16px;background:linear-gradient(#0b4a86,#0e5ea8);touch-action:none}
+.wav .ln{position:absolute;left:8px;right:8px;height:0;border-top:3px dashed var(--y)}.wav b{position:absolute;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.3)}
+.gym{position:relative;width:90px;height:220px;margin:0 auto;border-radius:14px;background:var(--line);overflow:hidden}.gym i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#e05a2b,#F2C230)}.gym b{position:absolute;left:0;right:0;top:8%;border-top:3px dashed var(--ink)}
+.stp{position:relative;flex:1;min-height:200px;border-radius:16px;background:var(--card);border:2px solid var(--line);touch-action:none}.stp i{position:absolute;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #4aa3e8;background:rgba(74,163,232,.15)}.stp i.on{background:rgba(60,179,113,.45);border-color:var(--ok)}
+@media (max-height:640px){.mgt{min-height:70px}.sim button{min-height:60px}.sim.s3 button{min-height:52px}.gym{height:160px}.mgi p{font-size:14px}}
 body[data-pg=hub] #hub{display:flex!important;flex:1;min-height:0;flex-direction:column;gap:8px}
 #hub .hh{display:flex;gap:12px;align-items:stretch;background:#111;color:#fff;border-radius:16px;padding:10px 12px;position:relative;overflow:hidden}
 #hub .hh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--y) 0 18px,#111 18px 36px)}
@@ -328,7 +360,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v7.2</div>
+ <div class="ver">Prototip v7.3</div>
 </section>
 
 <style>
@@ -576,6 +608,7 @@ body.racing .wz .lab{margin:0}
 <div class="fxb" id="dBt"><button class="pr" id="bSet">Dia següent →</button><button id="bRst">Partides</button></div>
 </div>
 <div id="hub" class="pgk"></div>
+<div id="mg" class="pgk"></div>
 <div id="slots" class="pgk"><h2>Tria la partida</h2><div id="slotL"></div><p class="nt">Cada partida és un nedador diferent amb la seva història. Tothom comença a <b>Prebenjamí</b> amb les qualitats a 25.</p></div>
 
 <details class="rules">
@@ -583,7 +616,7 @@ body.racing .wz .lab{margin:0}
 <ul>
 <li><b>Sortida amb reflexos:</b> quan diguin «Preparats», posa <b>dos dits</b> sobre els dos cercles grocs i no els moguis. Quan soni el «PIT!», aixeca'ls i prem de seguida els <b>dos botons SALTA</b> de sota. El temps de reacció va del PIT fins que prems el segon botó. Si aixeques un dit abans del PIT, sortida nul·la. Si l'aixeques menys de 0,10 s després del PIT, sortida avançada (has endevinat el senyal). Reacció ràpida = sortida perfect; com més entrenes sortides, més ampla és la zona. Amb teclat: mantén Z i M i, al PIT, prem X i N (o l'espai).</li>
 <li><b>Subaquàtic</b> (lliure, esquena, papallona): mantén premut (o la tecla S) i vas més ràpid que nedant: de 1,35 a 1,6 vegades la teva velocitat base, segons la qualitat de subaquàtic. Gastes aire i una mica d'energia, també a les proves llargues. El cap ha de sortir <b>abans dels 15 m</b>, a la sortida i a cada viratge.</li>
-<li><b>Braça:</b> només <b>una filipina</b> a la sortida i a cada viratge.</li>
+<li><b>Braça:</b> només <b>una filipina</b> a la sortida i a cada viratge: <b>1</b> patada de dofí, <b>2</b> braçada fins a les cames, <b>3</b> cama de braça i a nedar. Si esperes una mica entre pas i pas (deixa lliscar), és més llarga i ràpida. Dues patades de dofí o dues braçades = desqualificat.</li>
 <li><b>Dificultat</b> (v6.8): <b>Fàcil</b> = respires sol, l'ordre de braça/papallona no frena i les zones de viratge i arribada són més amples. <b>Normal</b> = com sempre. <b>Expert</b> = compta el mínim detall: a lliure i esquena el temps entre braç esquerre i dret ha de ser igual (si no, avances menys); a braça i papallona la cama ha d'arribar just després de la braçada (o del recobrament); zones de viratge, arribada i sortida perfect més estretes.</li>
 <li><b>🛟 Ajudes</b> (al costat de la dificultat, totes apagades per defecte): sortida automàtica (0,40 s de reacció), toc de 2 mans automàtic, filipina automàtica, respiració automàtica i tocs d'esquena automàtics. Les marques fetes amb ajudes porten 🛟.</li>
 <li><b>Braça i papallona:</b> a braça, «Braçada» i després «Cama». A papallona, «Braçada», «Cama», «Recobrament» i «Cama» (dues cames per cada braçada). El botó que toca s'il·lumina; si t'equivoques d'ordre, perds velocitat.</li>
@@ -923,7 +956,7 @@ function mkBots(){
 }
 function botD(bt,tm){const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
 
-function reset(){setQR();sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;ajU=nAj()>0;dtS={};tB=tR=-9;syA=0;$('res').innerHTML='';
+function reset(){setQR();sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;fs=0;fD=0;filP=null;dqR='';fin=0;ajU=nAj()>0;dtS={};tB=tR=-9;syA=0;$('res').innerHTML='';
  mkBots();const b=best()[BK()];TPV=OFF&&HD?tPrev():0;document.body.classList.toggle('ofc',!!OFF||!!TRN);if(TRN){if(TRN.rep==null||TRN.fin){TRN.rep=0;TRN.sc=[];TRN.fin=false;TRN.p0=perf}trnDraw();say(`${TDEF[TRN.k][1]}: tria l'estil i prem «Començar l'entreno»`,'good');ck='';hud();ctl();return}{const ro=$('rowOff');ro.hidden=!OFF;if(OFF)ro.innerHTML=`<small class="k">Competició oficial</small><b class="t">${esc(OFF.nm)}</b><p>${dist} m ${nomE(est).toLowerCase()} · ⏱️ Temps previst <b>${fmt(TPV)}</b> · intent ${ntr(offPv())+1} de ${NT}</p>`}if(OFF){say(`${OFF.nm}: ${dist} m ${nomE(est).toLowerCase()} · ⏱️ Temps previst ${fmt(TPV)}. Intent ${ntr(offPv())+1} de ${NT} (compta el millor; cada intent cansa)`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
 
 function start(){if(!PF){drawPF();say('Primer crea el teu perfil amb un àlies','bad');return}
@@ -1030,7 +1063,13 @@ function respirar(){
  brC=0;air=Math.min(100,air+30*aResp());en=Math.min(100,en+2);v*=.9;sfx('inhale');
 }
 
-function filipina(){
+// v7.3 FILIPINA DE BRAÇA (Jaime 7/12/2026): 1 patada de dofí → 2 braçada fins a les cames → 3 cama de braça i a nedar. Bon ordre i esperar el lliscament = llarga i ràpida
+let fs=0,filT=0,filP=null,fD=0;
+function filStep(x){if(state!=='race'||ph!=='sub'||S.sub)return;const n=now(),gp=n-filT,q=gp>=.35&&gp<=1.1?1:.7;
+ if(x==='D'){if(fD){dq('filipina');return}fD=1;kickAt=n;v=Math.max(v,B()*1.2*fE());if(fs===0)fs=1;filT=n;say('Patada de dofí! Ara la braçada fins a les cames');return}
+ if(x==='P'){pulls++;if(pulls>1){dq('filipina');return}v=Math.max(v,B()*(1.25+.25*q)*(fD?1:.85)*fE());filP='fil';fs=2;filT=n;say(fD?(q<1?'Braçada amb pressa: deixa lliscar una mica':'Braçada llarga! Ara cama i a nedar'):'Has oblidat la patada de dofí: filipina més curta','');sfx('stroke');return}
+ if(x==='K'){const ok=fD&&pulls===1;v=Math.max(v,B()*(ok?1.05+.15*q:.95)*fE());filP=null;ph='swim';hold=false;si=0;lastTap=n;subM.push(fromWall());say(`Surts a ${fromWall().toFixed(1).replace('.',',')} m`+(ok&&q===1?' · filipina perfecta!':ok?'':' · filipina incompleta'),ok&&q===1?'good':'');if(ok&&q===1)perf++;ck='';ctl()}}
+function filipina(){if(!S.sub&&state==='race'&&ph==='sub'){filStep(!fD&&!pulls?'D':!pulls?'P':'K');return}
  if(state!=='race'||ph!=='sub')return;
  if(AJo('fil')&&pulls>=1)return;
  pulls++;if(pulls>1){dq('filipina');return}
@@ -1066,7 +1105,7 @@ function wallAct(tp){
    if(S.dos&&tp!=='toc2'){dq('viratge');return}
    const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Viratge perfect!');perf++;en=Math.min(100,en+8)}else{pushV=B()*1.3;frz=.75;if(!tq.pen)en=Math.min(100,en+4);say(tq.m,tq.pen?'bad':'')}
   }
-  splits.push(t);len++;d=len*25;v=0;ph='frz';fv=0;pulls=0;hold=false;si=0;dtS={};sfx(tp==='volt'?'volt':'tap');
+  splits.push(t);len++;d=len*25;v=0;ph='frz';fv=0;pulls=0;fD=0;fs=0;filP=null;hold=false;si=0;dtS={};sfx(tp==='volt'?'volt':'tap');
   if(est==='estils'){const o=ce;ce=segOf(d);S=ST[ce];if(o!==ce){pushV*=ST[ce].base/ST[o].base;say(`Canvi d'estil: ara ${S.n.toLowerCase()}!`,'good')}}
   ck='';ctl();return;
  }
@@ -1106,7 +1145,7 @@ function result(rec){
 function btn(cls,id,txt,sm){return `<button class="b ${cls}" id="${id}">${txt}${sm?`<small>${sm}</small>`:''}</button>`}
 function ctl(){
  const wd=wallAt()-d,near=state==='race'&&(ph==='sub'||ph==='swim')&&wd<5,last=len===NLEN()-1;
- const key=state==='ready'||inBlock()?'start|'+est:[state,ph,near,last,est,ce,len,canSA(),rEndOn].join('|');if(key===ck)return;ck=key;
+ const key=state==='ready'||inBlock()?'start|'+est:[state,ph,near,last,est,ce,len,canSA(),rEndOn,fD,pulls].join('|');if(key===ck)return;ck=key;
  let h='';
  if(state==='end'&&scrJoc&&TRN)h=rEndOn?`<div class="r">${btn('go','bTorna',"Tornar a l'entrenament",'la millora ja està aplicada')}</div>`:'';
  else if(state==='menu'&&TRN)h=`<div class="r">${btn('go','bStart',"Començar l'entreno",TDEF[TRN.k][1].toLowerCase()+' · '+nomE(est).toLowerCase())}</div>`;
@@ -1117,7 +1156,7 @@ function ctl(){
  else if(state==='race'){
   let w='';
   if(ph==='corda')h+=`<div class="lab" id="crdL" style="text-align:center;font-size:15px;color:#ffb27a">Agafat a la corxera: respirant…</div>`;
-  else if(ph==='sub')h+=`<div class="r">${S.sub?btn('sub','bSub','Subaquàtic','mantén premut · ×'+SUBV().toFixed(2).replace('.',',')):btn('sub','bFil','Filipina','només una!')}</div>`;
+  else if(ph==='sub')h+=`<div class="r">${S.sub?btn('sub','bSub','Subaquàtic','mantén premut · ×'+SUBV().toFixed(2).replace('.',',')):btn('sub'+(!fD&&!pulls?' nx':''),'bF1','1 · Dofí','patada')+btn('sub'+(fD&&!pulls?' nx':''),'bF2','2 · Braçada','fins a les cames')+btn('sub'+(pulls?' nx':''),'bF3','3 · Cama','i a nedar')}</div>`;
   else if(S.resp==='boto')h+=`<div class="r">${btn('air','bResp','Respirar','+aire, frena una mica')}${canSA()?btn('sa','bSA','Segon alè','només 1 cop · A'):''}</div>`;
   else if(canSA())h+=`<div class="r">${btn('sa','bSA','Segon alè','només 1 cop · A')}</div>`;
   h+=`<div class="r">${S.alt?btn('st','bE','Braç E')+btn('st','bD','Braç D'):btn('st','bB','Braçada')+btn('st','bK','Cama')+(ce==='papa'?btn('st','bR','Recobrament'):'')}</div>`;
@@ -1130,7 +1169,7 @@ function ctl(){
  }
  hp=null;$('ctl').innerHTML=h;['bB','bK','bR'].forEach(x=>{const e=$(x);if(e)e.dataset.k=x[1]});hint();
  const on=(id,f)=>{const e=$(id);if(e)e.addEventListener('pointerdown',ev=>{ev.preventDefault();f()})};
- on('bStart',start);on('bTorna',sortirCursa);{const bs=$('bStart');if(bs)bs.addEventListener('click',fsOn)}on('bSortir',sortir);on('bFil',filipina);on('bResp',respirar);on('bSA',segonAle);
+ on('bStart',start);on('bTorna',sortirCursa);{const bs=$('bStart');if(bs)bs.addEventListener('click',fsOn)}on('bSortir',sortir);on('bF1',()=>{filStep('D');ck='';ctl()});on('bF2',()=>{filStep('P');ck='';ctl()});on('bF3',()=>filStep('K'));on('bResp',respirar);on('bSA',segonAle);
  on('bE',()=>braz('E'));on('bD',()=>braz('D'));on('bB',()=>braz('B'));on('bK',()=>braz('K'));on('bR',()=>braz('R'));on('hE',()=>hand('E'));on('hD',()=>hand('D'));
  ['E','D'].forEach(x=>{const c=$('fc'+x),j=$('fj'+x);
   if(c)c.addEventListener('pointerdown',ev=>{ev.preventDefault();const s=ev.pointerType==='mouse'?'B':x;FG[ev.pointerId]=s;fgDown(s)});
@@ -1144,7 +1183,7 @@ function ctl(){
 }
 
 function xOf(dd){const L=Math.min(NLEN()-1,Math.floor(dd/25)),f=dd-L*25;const back=L%2===1;return{x:back?25-f:f,back:back}}
-const POSE={stream:[[41,8.6],[41,11.4]],a:[[39,5.5],[15,2.5]],b:[[15,2.5],[39,5.5]],f:[[39,5],[39,5]],o:[[16,2],[16,2]],ob:[[31,1],[31,1]],cr:[[30,-1],[33,8]]};
+const POSE={fil:[[17,8.2],[17,11.8]],stream:[[41,8.6],[41,11.4]],a:[[39,5.5],[15,2.5]],b:[[15,2.5],[39,5.5]],f:[[39,5],[39,5]],o:[[16,2],[16,2]],ob:[[31,1],[31,1]],cr:[[30,-1],[33,8]]};
 function pose(i,m){const P2=POSE[m]||POSE.f,l=$('aL'+i),r=$('aR'+i);if(!l)return;l.setAttribute('x2',P2[0][0]);l.setAttribute('y2',P2[0][1]);r.setAttribute('x2',P2[1][0]);r.setAttribute('y2',20-P2[1][1])}
 // cames: n = normal, x = braça recollint (en X), w = braça obrint (patada), k = papallona (patada de dofí, peus junts)
 const LEG={n:[[2,7.4],[2,12.6]],x:[[4,13.5],[4,6.5]],w:[[4,2],[4,18]],k:[[8,9],[8,11]]};
@@ -1153,8 +1192,8 @@ function place(i,dd,sub,crd){const e=$('s'+i);if(!e)return;const p=xOf(Math.min(
 function hud(){
  $('bPau').classList.toggle('on',state==='race'||state==='ready');racing(scrJoc);{const re=scrJoc&&state==='end';if(!re)endAt=0;else if(!endAt)endAt=now();const on2=re&&now()-endAt>1.4;if(on2!==rEndOn){rEndOn=on2;document.body.classList.toggle('rEnd',on2);ck='';ctl();if(on2){const r=$('res');if(r)r.scrollTop=0}}}$('crono').textContent=fmt(t);$('dist').textContent=Math.floor(d)+' m';$('ofT').textContent='de '+dist;
  const sub=state==='race'&&(ph==='sub'||ph==='frz');
- const crd=state==='race'&&ph==='corda';place(ME-1,d,sub,crd);pose(ME-1,crd?'cr':sub||state!=='race'?'stream':pp);
- {const sw=state==='race'&&ph==='swim',kd=now()-kickAt;legs(ME-1,!sw?'n':ce==='braza'?(kd<.25?'w':si===1?'x':'n'):ce==='papa'&&kd<.22?'k':'n')}
+ const crd=state==='race'&&ph==='corda';place(ME-1,d,sub,crd);pose(ME-1,crd?'cr':sub?(filP||'stream'):state!=='race'?'stream':pp);
+ {const sw=state==='race'&&ph==='swim',kd=now()-kickAt;legs(ME-1,!sw?(state==='race'&&ph==='sub'&&kd<.3?'k':'n'):ce==='braza'?(kd<.25?'w':si===1?'x':'n'):ce==='papa'&&kd<.22?'k':'n')}
  const par=Math.floor(tv*S.r)%2;
  bots.forEach((b,i)=>{if(!b)return;const bd=state==='menu'||state==='ready'?0:botD(b,tv),bs=tv<b.r+1.6||(bd%25<6&&bd>20&&bd<dist),bk=segOf(bd);const st=bd>=dist||state==='menu'||state==='ready'||bs;pose(i,st?'stream':ST[bk].alt?(par?'a':'b'):(par?'f':(bk==='braza'?'ob':'o')));
   const u=((tv+b.ph)*ST[bk].r)%1;legs(i,st?'n':bk==='braza'?(u<.45?'x':u<.6?'w':'n'):bk==='papa'?((u*2)%1<.2?'k':'n'):'n')});
@@ -1189,10 +1228,10 @@ function loop(){
  if(state==='race'){
   t+=dt;
   if(ph==='block'&&AJo('sor')&&t>=.4){t=.4;liftT=.4;sortir()}
-  if(ph==='frz'){frz-=dt;d+=fv*dt;if(frz<=0){ph='sub';v=pushV;ck='';sfx('splash',splits.length===0&&ce!=='esquena'?1:.45);say(S.sub?'Mantén «Subaquàtic»… i surt abans dels 15 m':'Fes la filipina i comença a nedar')}}
+  if(ph==='frz'){frz-=dt;d+=fv*dt;if(frz<=0){ph='sub';v=pushV;filT=now();fs=0;fD=0;filP=null;ck='';sfx('splash',splits.length===0&&ce!=='esquena'?1:.45);say(S.sub?'Mantén «Subaquàtic»… i surt abans dels 15 m':'Fes la filipina i comença a nedar')}}
   else if(ph==='sub'){
    if(S.sub&&hold&&air>0){v+=(B()*SUBV()*fE()-v)*2.2*dt;air=Math.max(0,air-dt*(20-8*QR.sub/100)*aGast());en=Math.max(0,en-dt*2.5)}
-   else{v*=Math.exp(-.55*dt);air=Math.max(0,air-dt*8*aGast());en=Math.min(100,en+dt*regA()*1.3);if(!S.sub&&AJo('fil')&&!pulls&&v<B()*1.2)filipina()}
+   else{v*=Math.exp(-.55*dt);air=Math.max(0,air-dt*8*aGast());en=Math.min(100,en+dt*regA()*1.3);if(!S.sub&&AJo('fil')&&now()-filT>.55&&(fD||v<B()*1.3))filipina()}
    d+=v*dt;
    if(S.sub&&fromWall()>15)dq('quinze');
    else if(air<=0)corda();
@@ -1242,7 +1281,7 @@ $('pMus').onclick=()=>{AJ.mus=!AJ.mus;saveAJ();drawAJ();pauDraw()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pausar()});
 const inTxt=e=>{const g=e.target;return g&&(g.tagName==='INPUT'||g.tagName==='TEXTAREA'||g.tagName==='SELECT'||g.isContentEditable)};
 const subOn=o=>{hold=o;const s=$('bSub');if(s)s.classList.toggle('on',o)};
-document.addEventListener('keydown',e=>{if(document.body.dataset.scr==='inici')return;if(e.repeat||inTxt(e)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
+document.addEventListener('keydown',e=>{if(document.body.dataset.scr==='inici')return;if(document.body.dataset.pg==='mg'){if(MG&&MG.ph==='run'&&MG.g&&MG.g.key){e.preventDefault();MG.g.key(e.key)}return}if(e.repeat||inTxt(e)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
  if(paused){if(k==='Escape'||k==='p'){e.preventDefault();if(!$('pauC').hidden){$('pauM').hidden=false;$('pauC').hidden=true}else seguir()}return}
  if((k==='Escape'||k==='p')&&(state==='race'||state==='ready')){e.preventDefault();pausar();return}
  if(state==='end'&&scrJoc){if(k==='Escape'){e.preventDefault();sortirCursa()}else if(k===' '){e.preventDefault();if(rEndOn&&!TRN)start()}return}
@@ -1273,7 +1312,7 @@ function morning(){HD.E=Math.round(100-0.4*F);HD.fr=0;HD.avui=[]}
 function night(){const free=Math.max(0,HD.fmax-HD.fr);F=Math.max(0,F-(4+0.1*F)-3*free)}
 function train(k){if(!HD||state==='race'||state==='ready')return;const e=ENT.find(x=>x[0]===k);if(!e)return;
  const why=canTr(k);if(why){say(why,'bad');return}
- if(POOL.includes(k)){OFF=null;TRN={k:k};setEst(trEst());dist=k==='vir'?50:25;TRN.est=est;setPg('set');reset();return}
+ if(POOL.includes(k)||k==='gim'||k==='est'){mgOpen(k);return}
  const g=trainApply(k,1),mF=Math.max(0.1,Math.min(1,1-F/110));drawQ();
  say(`${e[1]}: ${g.map(x=>x.n1-x.o>0.005?`${x.n} +${n1(x.n1-x.o)}`:`${x.n} ja és al sostre`).join(' · ')}`+(mF<0.6?' (estàs cansat: millores poc)':''),mF<0.6?'bad':'good')}
 // aplica la millora d'una sessió (mult = 0,5 + nota als entrenos d'aigua). A partir del 90 % del sostre, ×0,25
@@ -1345,6 +1384,141 @@ function drawCal(){if(!HD)return;const map=cMap(),av=avuiD();
  $('temp').querySelectorAll('.cbg button').forEach(x=>x.onclick=()=>{calS=x.dataset.k;drawCal()});
  const mv=n=>{let [y,m]=calM;m+=n;if(m<0){m=11;y--}if(m>11){m=0;y++}calM=[y,m];calS=null;drawCal()};
  if($('cmA')){$('cmA').onclick=()=>mv(-1);$('cmB').onclick=()=>mv(1)}}
+// v7.3 MINIJOCS D'ENTRENAMENT (Jaime 7/12/2026): cada entreno té la seva mecànica; nedes sol al teu carril
+const MGT={aer:['🫁','Resistència',"Prem «Braçada» o «Respira» just quan l'anell toqui el cercle. Segueix el ritme de l'entrenador 27 segons."],
+ vel:['🚀','Velocitat','Prem molt ràpid per mantenir l\'agulla dins la zona verda, sense passar-te ni quedar-te curt. 3 sèries de 8 s; la zona canvia.'],
+ lac:['🔥','Làctic','3 sèries: a l\'esprint, mantén l\'agulla a la zona vermella. A la recuperació no premis «Neda»: respira per recuperar energia.'],
+ tec:['🎯','Tècnica','Simon diu: mira la seqüència i repeteix-la en el mateix ordre. Comença amb 3 i arriba a 8.'],
+ sor:['🏁','Sortides','Quan soni el PIT prem, en ordre: ajup-te, mira endavant i aixeca la cama. Si et mous abans del PIT, sortida nul·la. 3 sortides.'],
+ vir:['🔄','Viratges','El nedador arriba a la paret: prem quan sigui a la zona verda. Braça i papallona: les dues mans alhora. 5 viratges.'],
+ sub:['🐬','Subaquàtic',"Fes ones amb el dit amunt i avall entre les dues línies, com més ràpid millor. Si no hi arribes o te'n passes, frenes. Arriba als 15 m abans que s'acabi l'aire. 3 repeticions."],
+ subb:['🐬','Filipina','Després de l\'impuls: 1 patada de dofí, 2 braçada fins a les cames, 3 cama i a nedar. Deixa lliscar una mica entre pas i pas. 3 repeticions.'],
+ gim:['🏋️','Gimnàs','La barra de força puja i baixa: prem «Aixeca!» quan sigui a dalt de tot. 5 repeticions, cada cop més ràpid.'],
+ est:['🧘','Estiraments','Mantén el dit premut dins del cercle mentre es mou a poc a poc. 3 estiraments de 4 s.']};
+let MG=null;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function mgOpen(k){OFF=null;TRN=null;MG={k:k,est:trEst(),ph:'intro'};setPg('mg');mgIntro()}
+function mgKey(){return MG.k==='sub'&&MG.est==='braza'?'subb':MG.k}
+function mgShell(inner,bot){const d=MGT[mgKey()];
+ $('mg').innerHTML=`<div class="mgh"><b>${d[0]} ${d[1]}</b><span id="mgI"></span></div><div class="mgl"><i style="left:20%"></i><i style="left:60%"></i><span id="mgS">🏊</span></div><div class="mga" id="mgA">${inner}</div><div class="mgb" id="mgB">${bot||''}</div>`}
+function mgIntro(){const d=MGT[mgKey()],ch=['vir','sub'].includes(MG.k);
+ mgShell(`<div class="mgi"><p>${d[2]}</p>${ch?`<div class="chips">${['lliure','esquena','braza','papa'].map(x=>`<button data-e="${x}" aria-pressed="${x===MG.est}">${nomE(x)}</button>`).join('')}</div>`:''}<p class="nt">Sessió ${MG.k==='gim'?(HD.gw||0)+1+' de '+sesL()[1]+' de físic':MG.k==='est'?'d\'estiraments (no compta)':(HD.sw||0)+1+' de '+sesL()[0]+" d'aigua"} · ⚡${ENT.find(e=>e[0]===MG.k)[2]} d'energia</p></div>`,`<button class="mgo" id="mgGo">Començar</button>`);
+ $('mg').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{MG.est=b.dataset.e;mgIntro()});
+ $('mgGo').onclick=()=>{sndUnlock();mgGo()}}
+function mgLane(p){const e=$('mgS');if(e)e.style.left=`calc(${Math.max(0,Math.min(1,p))*88}% )`}
+function mgInfo(t){const e=$('mgI');if(e)e.textContent=t}
+function mgGo(){MG.ph='run';MG.T=0;MG.sc=[];MG.p=0;const k=mgKey();MG.g=MGG[k];MG.g.init();MG.last=performance.now();requestAnimationFrame(mgLoop)}
+function mgLoop(ts){if(!MG||MG.ph!=='run')return;const dt=Math.min(.05,(ts-MG.last)/1000);MG.last=ts;MG.T+=dt;MG.g.tick(dt);mgLane(MG.p);if(MG.ph==='run')requestAnimationFrame(mgLoop)}
+function mgEnd(sc){if(!MG||MG.ph!=='run')return;MG.ph='end';sc=cl01(sc);const k=MG.k,g=trainApply(k,0.5+sc);
+ const st=sc>=.8?'★★★':sc>=.5?'★★☆':sc>=.2?'★☆☆':'☆☆☆',tp=TOPE[HD.cat]||100;sfx(sc>=.5?'fanfare':'tap');
+ $('mgA').innerHTML=`<div class="res trr"><div class="stz">${st}</div><div class="sbar"><i data-w="${Math.round(sc*100)}"></i><span>Nota de la sessió: ${Math.round(sc*100)} %</span></div><p style="text-align:center;margin:4px 0 8px;font-size:13px;color:var(--mut)">Millora d'aquest entreno ×${(0.5+sc).toFixed(2).replace('.',',')} (un entreno perfecte rendeix el triple que un de 0 %)</p>
+  ${g.map(x=>`<div class="tq"><span>${x.n}</span><span class="tb"><i style="width:${x.o/tp*100}%"></i><u style="left:${x.o/tp*100}%;width:0" data-w="${(x.n1-x.o)/tp*100}"></u></span><b>${n1(x.n1)} <small>${x.n1-x.o>0.005?'+'+n1(x.n1-x.o):'sostre'}</small></b></div>`).join('')}
+  <p class="nt" style="margin:4px 0 0">${sc>=.8?'Entreno molt ben fet!':sc>=.5?'Bon entreno. Si el fas millor, millores més.':'Entreno fluix: un altre dia et sortirà millor.'}${g.some(x=>x.cap)?' A prop del sostre de la categoria es millora molt poc.':''}</p></div>`;
+ $('mgB').innerHTML=`<button class="mgo" id="mgBk">Tornar a l'entrenament</button>`;$('mgBk').onclick=()=>{MG=null;setPg('ent')};
+ setTimeout(()=>{document.querySelectorAll('#mg .tb u').forEach(u=>u.style.width=Math.max(2,+u.dataset.w)+'%');document.querySelectorAll('#mg .sbar i').forEach(u=>u.style.width=u.dataset.w+'%')},300);mgLane(1)}
+function mgStop(){if(MG)MG.ph='stop';MG=null}
+const pdn=(el,f)=>{if(el)el.addEventListener('pointerdown',e=>{e.preventDefault();f(e)})};
+// agulla (velocitat i làctic): l'agulla puja amb cada toc i baixa sola; equilibri ≈ 16·tocs/s − 30
+const gaugeHTML=(lab)=>`<div class="mgz"><div class="gzb"><i id="gZ"></i><b id="gN"></b></div><div class="gzl" id="gL">${lab||''}</div></div>`;
+function gaugeDraw(g,z0,z1,col){const n=$('gN'),z=$('gZ');if(n)n.style.left=g+'%';if(z){z.style.left=z0+'%';z.style.width=(z1-z0)+'%';z.style.background=col||'#3cb371'}}
+const MGG={
+ vel:{init(){const s=this;s.s=0;s.t=0;s.g=0;s.in=0;s.tot=0;s.rest=1.5;s.zc=[50,66,78];
+  mgShell(gaugeHTML('Prepara\'t…'),`<div class="mgr"><button class="mgt" id="bT">PREM!</button></div>`);pdn($('bT'),()=>{if(s.rest<=0){s.g=Math.min(100,s.g+8);sfx('stroke')}})},
+  tick(dt){const s=this;s.g=Math.max(0,s.g-(15+.5*s.g)*dt);const zc=s.zc[s.s];gaugeDraw(s.g,zc-9,zc+9);
+   if(s.rest>0){s.rest-=dt;$('gL').textContent=s.rest>0?`Sèrie ${s.s+1} de 3: prepara't…`:'Ara! Mantén l\'agulla a la zona verda';if(s.rest<=0)beep(990,.12);return}
+   s.t+=dt;s.tot+=dt;const ok=Math.abs(s.g-zc)<=9;if(ok)s.in+=dt;$('gL').textContent=ok?'✓ Dins la zona!':s.g<zc?'Més ràpid!':'Massa: afluixa una mica';
+   MG.p=s.in/24;mgInfo(`Sèrie ${s.s+1}/3 · ${Math.max(0,8-s.t).toFixed(1)} s`);
+   if(s.t>=8){s.s++;s.t=0;s.rest=2;if(s.s>=3)mgEnd(s.in/s.tot*1.12)}}},
+ lac:{init(){const s=this;s.s=0;s.t=0;s.g=0;s.in=0;s.tot=0;s.mode='sp';s.rest=1.5;s.en=100;s.rT=0;
+  mgShell(gaugeHTML('')+`<div class="enb"><span>Energia</span><i><u id="lE"></u></i></div>`,`<div class="mgr"><button class="mgt" id="bT">NEDA!</button><button class="mgt air" id="bR">💨 Respira</button></div>`);
+  pdn($('bT'),()=>{if(s.rest>0)return;if(s.mode==='sp'){s.g=Math.min(100,s.g+8*(.35+.65*s.en/100));s.en=Math.max(0,s.en-2.2);sfx('stroke')}else{s.en=Math.max(0,s.en-4);$('gL').textContent='Recupera: no nedis, respira!'}});
+  pdn($('bR'),()=>{if(s.mode==='rc'&&s.rT<=0){s.en=Math.min(100,s.en+9);s.rT=.45;sfx('inhale')}})},
+  tick(dt){const s=this;s.g=Math.max(0,s.g-(15+.5*s.g)*dt);s.rT-=dt;gaugeDraw(s.g,65,100,'#e05a2b');$('lE').style.width=s.en+'%';
+   if(s.rest>0){s.rest-=dt;$('gL').textContent="Prepara't…";if(s.rest<=0)beep(990,.12);return}
+   s.t+=dt;if(s.mode==='sp'){s.tot+=dt;const ok=s.g>=65;if(ok)s.in+=dt;$('gL').textContent=ok?'🔥 Zona làctica!':'Més fort!';MG.p=s.in/21;mgInfo(`Esprint ${s.s+1}/3 · ${Math.max(0,7-s.t).toFixed(1)} s`);
+    if(s.t>=7){s.s++;s.t=0;if(s.s>=3){mgEnd(s.in/s.tot*1.15);return}s.mode='rc';beep(660,.1)}}
+   else{mgInfo(`Recuperació · ${Math.max(0,5-s.t).toFixed(1)} s`);if(s.t<.2)$('gL').textContent='Recupera: respira!';if(s.t>=5){s.mode='sp';s.t=0;beep(990,.12)}}}},
+ aer:{init(){const s=this;s.P=.75;s.N=36;s.t0=1.5;s.j=[];s.fb='';
+  mgShell(`<div class="beat"><i id="bRg"></i><b id="bC">Braçada</b></div><div class="gzl" id="gL">Escolta el ritme…</div>`,`<div class="mgr"><button class="mgt" id="bB">🏊 Braçada</button><button class="mgt air" id="bR">💨 Respira</button></div>`);
+  const hit=tp=>{const tt=MG.T-s.t0,i=Math.round(tt/s.P);if(i<0||i>=s.N||s.j[i]!=null)return;const er=Math.abs(tt-i*s.P),want=i%3===2?'R':'B';
+   const v=tp!==want?.1:er<=.1?1:er<=.22?.6:.2;s.j[i]=v;s.fb=tp!==want?(want==='R'?'Ara tocava respirar!':'Ara tocava braçada'):er<=.1?'Perfecte!':er<=.22?'Bé':'Fora de temps';sfx(tp==='R'?'inhale':'stroke')};
+  pdn($('bB'),()=>hit('B'));pdn($('bR'),()=>hit('R'))},
+  tick(){const s=this,tt=MG.T-s.t0;for(let i=0;i<s.N;i++)if(s.j[i]==null&&tt>i*s.P+.3)s.j[i]=0;
+   const i=Math.max(0,Math.ceil((tt-.05)/s.P)),dl=i*s.P-tt,ph=Math.max(0,Math.min(1,dl/s.P));const r=$('bRg');if(r)r.style.transform=`scale(${1+ph*1.4})`;
+   const c=$('bC');if(c){const nx=i%3===2;c.textContent=nx?'💨 Respira':'🏊 Braçada';c.className=nx?'air':''}
+   if(tt>0&&Math.abs(dl)<.04&&s.lb!==i&&i<s.N){s.lb=i;beep(i%3===2?520:760,.04)}
+   const done=s.j.filter(x=>x!=null).length,sum=s.j.reduce((a,b)=>a+(b||0),0);MG.p=sum/s.N;$('gL').textContent=tt<0?'Escolta el ritme…':s.fb||'Segueix el ritme';mgInfo(`${done}/${s.N}`);
+   if(tt>s.N*s.P+.35)mgEnd(sum/s.N*1.1)}},
+ tec:{init(){const s=this;s.L=[3,4,5,6,7,8];s.r=0;s.seq=[];s.inp=0;s.show=1.2;s.si=-1;s.ok=0;
+  const B=[['E','🫲 Braç E'],['D','🫱 Braç D'],['R','💨 Respira'],['K','🦵 Cama']];
+  mgShell(`<div class="gzl" id="gL">Mira la seqüència…</div><div class="sim">${B.map(b=>`<button data-s="${b[0]}">${b[1]}</button>`).join('')}</div>`,'');
+  s.newR=()=>{s.seq=Array.from({length:s.L[s.r]},()=>'EDRK'[Math.floor(Math.random()*4)]);s.inp=0;s.show=.8;s.si=-1};s.newR();
+  document.querySelectorAll('#mg .sim button').forEach(b=>pdn(b,()=>{if(s.show>-99||MG.ph!=='run')return;const x=b.dataset.s;s.lit(x,.18);
+   if(x!==s.seq[s.inp]){sfx('dq');mgEnd((s.r+s.inp/s.seq.length)/6);return}s.inp++;sfx('tap');
+   if(s.inp>=s.seq.length){s.r++;flash2('Correcte!');if(s.r>=6){mgEnd(1);return}s.newR()}}));
+  s.lit=(x,d)=>{const b=document.querySelector(`#mg .sim [data-s="${x}"]`);if(!b)return;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),d*1000)}},
+  tick(dt){const s=this;MG.p=s.r/6;mgInfo(`Ronda ${s.r+1}/6 · ${s.seq.length} gestos`);
+   if(s.show>-99){s.show-=dt;if(s.show<=0){s.si++;if(s.si>=s.seq.length){s.show=-100;$('gL').textContent='Ara tu! Repeteix-la';return}const x=s.seq[s.si];s.lit(x,.45);beep({E:520,D:620,R:720,K:820}[x],.12);s.show=.62;$('gL').textContent='Mira la seqüència…'}}}},
+ sor:{init(){const s=this;s.r=0;s.newR=()=>{s.ph='prep';s.wait=rnd(1.3,2.8);s.t=0;s.n=0;
+   const o=[['A','🙇 Ajup-te'],['M','👀 Mira endavant'],['C','🦵 Aixeca la cama']].sort(()=>Math.random()-.5);
+   mgShell(`<div class="gzl big" id="gL">Preparats…</div><div class="sim s3">${o.map(b=>`<button data-s="${b[0]}">${b[1]}</button>`).join('')}</div>`,'');
+   document.querySelectorAll('#mg .sim button').forEach(b=>pdn(b,()=>s.hit(b.dataset.s,b)))};
+  s.hit=(x,b)=>{if(s.ph==='prep'){s.end(0,'Sortida nul·la: t\'has mogut abans del PIT');return}if(s.ph!=='go')return;
+   if(x!=='AMC'[s.n]){s.end(.2,'Ordre equivocat: ajup-te, mira endavant i aixeca la cama');return}b.classList.add('on');s.n++;sfx('tap');if(s.n===3){const T=s.t;s.end(cl01(1-(T-.8)/1.4),`Temps: ${T.toFixed(2).replace('.',',')} s`)}};
+  s.end=(v,m)=>{MG.sc.push(v);s.ph='done';s.t=0;$('gL').textContent=m+(v>=.8?' · perfecte!':'');sfx(v>0?'splash':'dq');MG.p=(s.r+1)/3};s.newR()},
+  tick(dt){const s=this;s.t+=dt;mgInfo(`Sortida ${s.r+1}/3`);
+   if(s.ph==='prep'&&s.t>=s.wait){s.ph='go';s.t=0;beep(990,.18);$('gL').textContent='PIT!'}
+   else if(s.ph==='go'&&s.t>2.5)s.end(.1,'Massa lent!');
+   else if(s.ph==='done'&&s.t>1.4){s.r++;if(s.r>=3){mgEnd(MG.sc.reduce((a,b)=>a+b,0)/3);return}s.newR()}}},
+ vir:{init(){const s=this,dos=['braza','papa'].includes(MG.est);s.dos=dos;s.r=0;s.zc=dos?.3:.8;s.w=Math.max(.12,(0.06+0.17*Q.vir/100)*2);
+  mgShell(`<div class="vw"><div class="vt"><i class="vz" id="vZ"></i><span id="vS">🏊</span><b class="wall"></b></div></div><div class="gzl" id="gL"></div>`,dos?`<div class="mgr"><button class="mgt" id="bE">✋ Mà E</button><button class="mgt" id="bD">Mà D ✋</button></div>`:`<div class="mgr"><button class="mgt" id="bV">🔄 Viratge</button></div>`);
+  s.newR=()=>{s.x=6;s.v=rnd(1.6,2.7);s.ph='go';s.t=0;s.h=null;$('gL').textContent=dos?'Toca amb les dues mans alhora a la zona verda':'Fes la voltereta a la zona verda'};
+  s.act=()=>{if(s.ph!=='go')return;const e=Math.abs(s.x-s.zc),v=e<=s.w?1:e<=s.w*3?.5:.15;s.done(v,v===1?'Viratge perfecte!':s.x>s.zc?'Una mica d\'hora':'Una mica tard')};
+  s.done=(v,m)=>{MG.sc.push(v);s.ph='done';s.t=0;$('gL').textContent=m;sfx(v>=.5?'volt':'tap');MG.p=(s.r+1)/5};
+  const hand=sd=>{if(s.ph!=='go')return;if(!s.h){s.h={s:sd,t:MG.T};return}if(s.h.s===sd)return;if(MG.T-s.h.t<=.25)s.act();else s.done(.15,'Les dues mans alhora!');s.h=null};
+  pdn($('bV'),s.act);pdn($('bE'),()=>hand('E'));pdn($('bD'),()=>hand('D'));s.newR()},
+  tick(dt){const s=this;mgInfo(`Viratge ${s.r+1}/5`);const vz=$('vZ'),vs=$('vS');const X=x=>92-x/6*88;
+   if(vz){vz.style.left=X(s.zc+s.w)+'%';vz.style.width=(X(s.zc-s.w)-X(s.zc+s.w))+'%'}
+   if(s.ph==='go'){s.x-=s.v*dt;if(s.h&&MG.T-s.h.t>.25){s.h=null;s.done(.15,'Has tocat amb una sola mà')}if(s.x<=0){s.x=0;s.done(0,"T'has estampat contra la paret!")}}
+   else{s.t+=dt;if(s.t>1.2){s.r++;if(s.r>=5){mgEnd(MG.sc.reduce((a,b)=>a+b,0)/5);return}s.newR()}}
+   if(vs)vs.style.left=X(s.x)+'%'}},
+ sub:{init(){const s=this;s.r=0;s.newR=()=>{s.d=0;s.v=2;s.air=100;s.y=.5;s.dir=0;s.lh=MG.T;s.t=0;s.ph='go';s.q=1};
+  mgShell(`<div class="wav" id="wP"><i class="ln" style="top:20%"></i><i class="ln" style="top:80%"></i><b id="wF"></b></div><div class="enb"><span>Aire</span><i><u id="lA" style="background:#4aa3e8"></u></i></div><div class="gzl" id="gL">Fes ones amb el dit entre les dues línies</div>`,'');
+  const P=$('wP'),mv=e=>{const r=P.getBoundingClientRect();s.setY((e.clientY-r.top)/r.height)};
+  P.addEventListener('pointerdown',e=>{e.preventDefault();try{P.setPointerCapture(e.pointerId)}catch(x){}mv(e)});P.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mv(e)});
+  s.setY=y=>{y=Math.max(0,Math.min(1,y));s.y=y;if(y<.06||y>.94)s.q=.45;
+   if(s.ph!=='go')return;const top=y<.24,bot=y>.76;
+   if((top&&s.dir!==1)||(bot&&s.dir!==-1)){const hd=MG.T-s.lh;s.lh=MG.T;if(s.dir!==0){s.v=Math.min(3.2,s.v+.55*s.q*Math.max(.3,Math.min(1.6,.42/hd)));sfx('stroke')}s.dir=top?1:-1;s.q=1}};
+  s.key=k=>{if(k==='ArrowUp')s.setY(.12);if(k==='ArrowDown')s.setY(.88)};s.newR()},
+  tick(dt){const s=this;const f=$('wF');if(f)f.style.top=(s.y*100)+'%';mgInfo(`Repetició ${s.r+1}/3 · ${s.d.toFixed(1).replace('.',',')} m`);
+   if(s.ph==='go'){s.t+=dt;s.v*=Math.exp(-1.1*dt);s.d+=s.v*dt;s.air=Math.max(0,s.air-dt*(9-4*Q.sub/100));$('lA').style.width=s.air+'%';MG.p=(s.r+Math.min(1,s.d/15))/3;
+    if(s.d>=15){const v=.5+.5*cl01((11-s.t)/5);s.fin(v,`15 m en ${s.t.toFixed(1).replace('.',',')} s`)}else if(s.air<=0)s.fin(.5*s.d/15,`Sense aire als ${s.d.toFixed(1).replace('.',',')} m`)}
+   else{s.t+=dt;if(s.t>1.3){s.r++;if(s.r>=3){mgEnd(MG.sc.reduce((a,b)=>a+b,0)/3);return}s.newR()}}},
+  fin(v,m){MG.sc.push(v);this.ph='done';this.t=0;$('gL').textContent=m+(v>=.8?' · molt bé!':'');sfx('splash',.4)}},
+ subb:{init(){const s=this;s.r=0;
+  mgShell(`<div class="gzl big" id="gL"></div><div class="sim s3"><button data-s="D">1 · 🐬 Dofí</button><button data-s="P">2 · 💪 Braçada fins a les cames</button><button data-s="K">3 · 🐸 Cama i a nedar</button></div>`,'');
+  s.newR=()=>{s.n=0;s.t=0;s.lt=0;s.q=[];s.ph='go';s.v=2;s.d=0;$('gL').textContent='Impuls a la paret… ara la filipina!';document.querySelectorAll('#mg .sim button').forEach(b=>b.classList.remove('on'))};
+  document.querySelectorAll('#mg .sim button').forEach(b=>pdn(b,()=>{if(s.ph!=='go')return;const x=b.dataset.s;
+   if(x!=='DPK'[s.n]){s.fin(.2,'Ordre: dofí, braçada i cama');return}const gp=s.t-s.lt;s.lt=s.t;if(s.n>0)s.q.push(gp>=.35&&gp<=1.1?1:.5);
+   b.classList.add('on');s.n++;s.v+= [0.4,0.9,0.5][s.n-1];sfx('stroke');if(s.n===3){const q=s.q.reduce((a,b)=>a+b,0)/2;s.fin(.4+.6*q,q===1?'Filipina llarga i ràpida!':'Amb pressa: deixa lliscar entre pas i pas')}}));s.newR()},
+  tick(dt){const s=this;mgInfo(`Filipina ${s.r+1}/3`);s.t+=dt;if(s.ph==='go'){s.v*=Math.exp(-.7*dt);s.d+=s.v*dt;MG.p=(s.r+Math.min(1,s.d/10))/3;if(s.t>4)s.fin(.15,'Massa lent!')}
+   else if(s.t-s.ft>1.3){s.r++;if(s.r>=3){mgEnd(MG.sc.reduce((a,b)=>a+b,0)/3);return}s.newR()}},
+  fin(v,m){MG.sc.push(v);this.ph='done';this.ft=this.t;$('gL').textContent=m;sfx(v>=.5?'splash':'dq',.5)}},
+ gim:{init(){const s=this;s.r=0;s.a=0;s.sp=2.6;s.ph='go';s.t=0;
+  mgShell(`<div class="gym"><i id="gB"></i><b></b></div><div class="gzl" id="gL">Prem quan la barra arribi a dalt</div>`,`<div class="mgr"><button class="mgt" id="bG">🏋️ Aixeca!</button></div>`);
+  pdn($('bG'),()=>{if(s.ph!=='go')return;const b=50-50*Math.cos(s.a),v=b>=92?1:b>=78?.6:.2;MG.sc.push(v);s.ph='done';s.t=0;$('gL').textContent=v===1?'Perfecte! 💪':v>.5?'Bé':'Massa avall';sfx(v===1?'ding':'tap');MG.p=(s.r+1)/5})},
+  tick(dt){const s=this;mgInfo(`Repetició ${s.r+1}/5`);if(s.ph==='go'){s.a+=s.sp*dt}else{s.t+=dt;if(s.t>.9){s.r++;s.sp+=.45;s.ph='go';if(s.r>=5)mgEnd(MG.sc.reduce((a,b)=>a+b,0)/5)}}
+   const g=$('gB');if(g)g.style.height=(50-50*Math.cos(s.a))+'%'}},
+ est:{init(){const s=this;s.r=0;s.t=-1;s.in=0;s.cx=.5;s.cy=.5;s.vx=rnd(-.06,.06);s.vy=rnd(-.06,.06);s.px=-1;s.py=-1;s.dn=false;
+  mgShell(`<div class="stp" id="sP"><i id="sC"></i></div><div class="gzl" id="gL">Posa el dit dins del cercle i no l'aixequis</div>`,'');
+  const P=$('sP'),mv=e=>{const r=P.getBoundingClientRect();s.px=(e.clientX-r.left)/r.width;s.py=(e.clientY-r.top)/r.height};
+  P.addEventListener('pointerdown',e=>{e.preventDefault();s.dn=true;try{P.setPointerCapture(e.pointerId)}catch(x){}mv(e)});P.addEventListener('pointermove',mv);['pointerup','pointercancel'].forEach(x=>P.addEventListener(x,()=>s.dn=false))},
+  tick(dt){const s=this;mgInfo(`Estirament ${s.r+1}/3`);s.t+=dt;
+   if(s.t>0){s.cx+=s.vx*dt;s.cy+=s.vy*dt;if(s.cx<.2||s.cx>.8)s.vx*=-1;if(s.cy<.2||s.cy>.8)s.vy*=-1;const ok=s.dn&&Math.hypot(s.px-s.cx,(s.py-s.cy)*.8)<.13;if(ok)s.in+=dt;$('gL').textContent=ok?'Molt bé, aguanta…':'Dins del cercle!';MG.p=s.in/12;
+    if(s.t>=4){s.r++;s.t=-1;s.vx=rnd(-.08,.08);s.vy=rnd(-.08,.08);if(s.r>=3)mgEnd(s.in/12*1.1)}}
+   const c=$('sC');if(c){c.style.left=s.cx*100+'%';c.style.top=s.cy*100+'%';c.classList.toggle('on',s.dn&&Math.hypot(s.px-s.cx,(s.py-s.cy)*.8)<.13)}}}};
+function flash2(t){const e=$('gL');if(e)e.textContent=t}
+
 function drawQ(){$('dHd').textContent=dayHd();
  if(!HD){$('dia').innerHTML='<p>Tria una partida per entrenar.</p>';$('qrows').innerHTML='';$('temp').innerHTML='';return}
  const fc=F<45?'var(--ok)':F<70?'var(--y)':'var(--red)',pc=pend(),nc=nextC(),wke=HD.day>4;
@@ -1549,7 +1723,7 @@ function drawFit(){const el=$('fitBody');
  $('fitEd').onclick=()=>{pfEdit=true;goScr('ind')};fitTabs()}
 $('inici').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goScr(b.dataset.go));
 $('bMenu').onclick=()=>{if(state==='race'||state==='ready'){say('Acaba o abandona la cursa abans de tornar al menú','bad');return}
- const g=document.body.dataset.pg,his=document.body.dataset.mode==='his';if(his&&HD&&(g==='ent'||g==='set')){OFF=null;TRN=null;setPg('hub');reset();return}if(g==='ent'||g==='reg'){setPg('set');reset();return}if(g==='pf'&&pfNew>=0){pfNew=-1;pfEdit=false;setPg('slot');return}if(g==='pf'&&PF){pfEdit=false;drawPF();reset();return}goScr('menu')};
+ const g=document.body.dataset.pg,his=document.body.dataset.mode==='his';if(g==='mg'){mgStop();setPg('ent');return}if(his&&HD&&(g==='ent'||g==='set')){OFF=null;TRN=null;setPg('hub');reset();return}if(g==='ent'||g==='reg'){setPg('set');reset();return}if(g==='pf'&&pfNew>=0){pfNew=-1;pfEdit=false;setPg('slot');return}if(g==='pf'&&PF){pfEdit=false;drawPF();reset();return}goScr('menu')};
 // v6.2 PÀGINES DE LA PANTALLA DE JOC (sense desplaçament)
 // v7.0 PANTALLA DE TEMPORADA
 function medals(all){const m=Object.assign({o:0,p:0,b:0,c:0},all||!HD?{}:{});const base=HD&&HD.palm?HD.palm:{o:0,p:0,b:0,c:0};
@@ -1588,8 +1762,8 @@ function drawHub(){const el=$('hub');if(!HD){el.innerHTML='';return}
  $('hT').onclick=()=>tab('t');$('hQ').onclick=()=>tab('q');$('hL').onclick=()=>{OFF=null;TRN=null;setPg('set');reset();say('Nedar lliure: tria estil i distància. No compta per a la temporada.','good')};
  $('hH').onclick=()=>{};}
 function setPg(g){const b=document.body;b.dataset.pg=g;$('bMenu').textContent=g==='hub'||(g==='set'&&b.dataset.mode!=='his')?'← Menú':'← Tornar';if(g==='hub')drawHub();
- $('tMode').textContent=g==='slot'||g==='hub'?'Mode història':g==='ent'?'Entrenament':g==='reg'?'Com es juga':g==='pf'?'El teu nedador':b.dataset.mode==='his'?'Mode història':'Individual';
- $('bReg').hidden=g!=='set';if(g==='reg')regGo(0);if(g==='slot')drawSlots();if(g==='ent'){drawQ();say('')}}
+ $('tMode').textContent=g==='slot'||g==='hub'?'Mode història':g==='ent'||g==='mg'?'Entrenament':g==='reg'?'Com es juga':g==='pf'?'El teu nedador':b.dataset.mode==='his'?'Mode història':'Individual';
+ $('bReg').hidden=g!=='set';if(g!=='mg'&&MG&&MG.ph==='run')mgStop();if(g==='reg')regGo(0);if(g==='slot')drawSlots();if(g==='ent'){drawQ();say('')}}
 function tabs(host,before,defs,items,cur,onSel){const bar=document.createElement('div');bar.className='tabs';bar.setAttribute('role','tablist');
  bar.innerHTML=defs.map(d=>`<button type="button" role="tab" data-t="${d[0]}">${d[1]}</button>`).join('');host.insertBefore(bar,before);
  const sel=k=>{bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));items.forEach(it=>it[0]&&it[0].classList.toggle('tOff',it[1]!==k));onSel&&onSel(k)};
