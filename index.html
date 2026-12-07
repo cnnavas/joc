@@ -128,6 +128,15 @@ body[data-pg=set] #res{display:none}
 /* v7.3 MINIJOCS */
 .ctl .b.sub.nx{box-shadow:0 0 0 3px var(--y)}
 #mg{display:none!important}
+#wkp{display:none!important}body[data-pg=wkp] #wkp{display:flex!important;flex:1;min-height:0;flex-direction:column;gap:8px}
+.wkl{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;justify-content:center}
+.wkr{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 6px}
+.wkr span{font-weight:700;text-align:center}.wkr div{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.wkr div b{grid-column:1/8;font-size:15px}
+.wkr button{min-height:38px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);font-size:19px;padding:0}.wkr button[aria-pressed=true]{background:var(--y);border-color:var(--y)}
+#dayo{position:fixed;inset:0;z-index:60;background:rgba(4,14,26,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}#dayo[hidden]{display:none}
+#dayo b{font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--y)}#dayo small{font-size:15px;color:#ddd}
+#dayB{display:flex;gap:6px}#dayB i{width:40px;height:40px;border-radius:10px;background:#333;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px;transition:background .3s}#dayB i.p{background:#3cb371}#dayB i.c{background:var(--y);color:#111}
+.hc .lk{display:block;margin:6px auto 0;border:0;background:none;color:var(--mut);text-decoration:underline;font-size:14px}
 body[data-pg=mg] #mg{display:flex!important;flex:1;min-height:0;flex-direction:column;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
 .mgh{display:flex;justify-content:space-between;align-items:baseline}.mgh b{font:700 24px/1 "Barlow Condensed",sans-serif}.mgh span{font-size:14px;color:var(--mut);font-weight:600}
 .mgl{position:relative;height:46px;border-radius:10px;background:var(--pool);overflow:hidden;flex:none;border-top:3px dashed #e8e8e8;border-bottom:3px dashed #d93a2b}
@@ -154,8 +163,9 @@ body[data-pg=mg] #mg{display:flex!important;flex:1;min-height:0;flex-direction:c
 .vt .wall{position:absolute;right:0;top:0;bottom:0;width:8%;background:repeating-linear-gradient(0deg,#fff 0 8px,#cfdbe6 8px 16px)}
 .wav{position:relative;flex:1;min-height:180px;border-radius:16px;background:linear-gradient(#0b4a86,#0e5ea8);touch-action:none}
 .wav .ln{position:absolute;left:8px;right:8px;height:0;border-top:3px dashed var(--y)}.wav b{position:absolute;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.3)}
+.rnd{position:relative;width:min(62vw,240px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#0e5ea8 0 30%,#0b4a86 31%);border:4px dashed #e05a2b;touch-action:none}.rnd b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:48px;pointer-events:none}
 .gym{position:relative;width:90px;height:220px;margin:0 auto;border-radius:14px;background:var(--line);overflow:hidden}.gym i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#e05a2b,#F2C230)}.gym b{position:absolute;left:0;right:0;top:8%;border-top:3px dashed var(--ink)}
-.stp{position:relative;flex:1;min-height:200px;border-radius:16px;background:var(--card);border:2px solid var(--line);touch-action:none}.stp i{position:absolute;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #4aa3e8;background:rgba(74,163,232,.15)}.stp i.on{background:rgba(60,179,113,.45);border-color:var(--ok)}
+.stp{position:relative;flex:1;min-height:200px;border-radius:16px;background:var(--card);border:2px solid var(--line);touch-action:none}.stp i{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #4aa3e8;background:rgba(74,163,232,.15)}.stp i.on{background:rgba(60,179,113,.45);border-color:var(--ok)}
 @media (max-height:640px){.mgt{min-height:70px}.sim button{min-height:60px}.sim.s3 button{min-height:52px}.gym{height:160px}.mgi p{font-size:14px}}
 body[data-pg=hub] #hub{display:flex!important;flex:1;min-height:0;flex-direction:column;gap:8px}
 #hub .hh{display:flex;gap:12px;align-items:stretch;background:#111;color:#fff;border-radius:16px;padding:10px 12px;position:relative;overflow:hidden}
@@ -167,6 +177,9 @@ body[data-pg=hub] #hub{display:flex!important;flex:1;min-height:0;flex-direction
 #hub .hi .ch{display:inline-block;background:var(--y);color:#2a2200;border-radius:20px;padding:2px 9px;font-weight:700;font-size:13px;align-self:flex-start}
 #hub .hst{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:#eee;margin-top:2px}
 #hub .hpz{display:flex;gap:8px;font-size:17px;margin-top:auto;padding-bottom:6px}#hub .hpz span{white-space:nowrap}#hub .hpz small{font-size:13px;color:#ccc;margin-left:1px}
+.h5{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px}.h5 i{width:14px;height:8px;border-radius:2px;display:block}
+.hhm big{font-size:22px;line-height:1;vertical-align:middle}
+.hmr{display:flex;align-items:center;gap:8px;margin:2px 0 4px}.hmr .hf{font-size:34px;line-height:1}.hmr div{flex:1;min-width:0;line-height:1.2}.hmr b{font-size:14px;margin-right:4px}.hmr small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hmr .mn{font-weight:700}
 .hc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;line-height:1.25}
 .hc small.k{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700}
 .hc b.t{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:2px 0}
@@ -360,7 +373,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v7.3</div>
+ <div class="ver">Prototip v7.5</div>
 </section>
 
 <style>
@@ -429,6 +442,11 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .board .t{font-size:42px;line-height:1;font-weight:700;color:var(--y)}
 .board .info{text-align:right;font-size:14px;color:#b9cde0;line-height:1.3}
 .board .info b{color:#fff;font-weight:600}
+.rbar{position:absolute;right:6px;top:8px;bottom:8px;width:22px;border-radius:11px;background:linear-gradient(#d93a2b,#f2c230 35%,#4aa3e8 75%,#2b6cb0);opacity:.92;display:none;z-index:3;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.rbar.on{display:block}.rbar i{position:absolute;left:-3px;right:-3px;border:3px solid #fff;border-radius:6px;background:#3cb371;opacity:.85}
+.rbar b{position:absolute;left:-9px;right:-9px;height:6px;margin-top:-3px;border-radius:3px;background:#fff;box-shadow:0 0 4px #000;transition:top .15s}.rbar b.hi{background:#ff8a7a}.rbar b.lo{background:#9fd3ff}
+.rbar span{position:absolute;left:50%;transform:translateX(-50%);font-size:11px}.rbar .t{top:-15px}.rbar .d{bottom:-15px}
+#sotaTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .bPau{flex:none;align-self:center;width:46px;height:46px;border-radius:50%;border:2px solid #b9cde0;background:transparent;color:#fff;font-size:18px;font-weight:700;visibility:hidden}
 .bPau.on{visibility:visible}
 .pau{position:fixed;inset:0;z-index:50;background:rgba(4,14,26,.82);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -486,7 +504,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
  <h2 id="ajPT">🛟 Ajudes</h2><p style="margin:0;font-size:13px;color:var(--mut);text-align:center">Per defecte no n'hi ha cap. Si en fas servir, la marca surt amb 🛟.</p>
  <div id="ajL"></div><button class="b go" id="ajOk">Fet</button>
 </div></div>
-<div class="ar gj gjx" style="position:relative"><div class="pool" id="pool"></div><div class="flash" id="flash"></div></div>
+<div class="ar gj gjx" style="position:relative"><div class="pool" id="pool"></div><div class="rbar" id="rbar"><i id="rbZ"></i><b id="rbM"></b><span class="t">⚡</span><span class="d">🔋</span></div><div class="flash" id="flash"></div></div>
 <div class="gauge ar gj gjx" id="gauge" aria-hidden="true"><div class="gr" id="gr"></div><div class="gz" id="gz"></div><div class="gp" id="gp"></div><div class="gm" id="gm"></div><span class="gw">paret</span><span class="gl" id="gl"></span></div>
 <div class="msg ar" id="msg" aria-live="polite">Tria l'estil i la distància, i prem «Començar»</div>
 <div class="meters ar gj gjx">
@@ -565,7 +583,7 @@ body.racing .wz .lab{margin:0}
 /* v7.1 calendari fosc amb accent groc */
 .cal{background:#121212;color:#f1f1f1;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .cal .tp{background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;margin:0;max-height:52dvh;overflow:auto}
-.ctb{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#1f1f1f;border-radius:12px;padding:4px}
+.ctb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#1f1f1f;border-radius:12px;padding:4px}
 .ctb button{border:0;border-radius:9px;min-height:38px;background:transparent;color:#ddd;font-weight:700;font-size:15px}
 .ctb button[aria-pressed=true]{background:var(--y);color:#111}
 .clg{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;color:#ccc}.clg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
@@ -583,6 +601,13 @@ body.racing .wz .lab{margin:0}
 .cbg button{position:relative;min-height:36px;border:0;border-radius:9px;background:#1f1f1f;color:#fff;font:700 15px/1 Barlow,sans-serif;padding:0}
 .cbg button.fo{opacity:.35}.cbg button.av{box-shadow:inset 0 0 0 2px var(--y)}.cbg button.sl{background:#3a3a3a}
 .cbg button u{position:absolute;left:50%;bottom:4px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%}
+.cami{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,auto);gap:10px 8px;padding:4px}
+.cami svg{position:absolute;left:4px;right:4px;top:4px;bottom:4px;width:calc(100% - 8px);height:calc(100% - 8px);pointer-events:none}
+.cw{position:relative;z-index:1;aspect-ratio:1;border-radius:14px;border:3px solid #333;background:#1c1c1c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px;font:600 11px/1 Barlow,sans-serif}
+.cw small{color:#aaa;font-size:11px}.cw span{font-size:24px;line-height:1}.cw em{font-style:normal;font-size:11px;color:var(--y);min-height:12px}
+.cw.pas{opacity:.6}.cw.cur{box-shadow:0 0 0 3px rgba(242,194,48,.35);opacity:1}.cw.sel{background:#2e2e2e}.cw.imp span{font-size:28px}
+.cw .cap{display:block;width:30px;height:30px;border-radius:50%;overflow:hidden}.cw .cap svg{width:100%;height:100%}
+.cmt{margin:0;text-align:center;font-size:13px;color:#ddd}
 .cc{background:#1c1c1c;border-radius:12px;padding:8px 10px;font-size:13px;color:#ccc;line-height:1.3}
 .cc.nd{color:#999}.cc .h{display:flex;justify-content:space-between;align-items:center;gap:8px}.cc .h b{color:#fff;font:700 17px/1.1 "Barlow Condensed",sans-serif}
 .cc .tg{border-radius:7px;padding:2px 7px;font-size:11px;font-weight:700;color:#111}
@@ -609,6 +634,8 @@ body.racing .wz .lab{margin:0}
 </div>
 <div id="hub" class="pgk"></div>
 <div id="mg" class="pgk"></div>
+<div id="wkp" class="pgk"></div>
+<div id="dayo" class="pgk" hidden><b id="dayT"></b><div id="dayB"></div><small id="dayS"></small></div>
 <div id="slots" class="pgk"><h2>Tria la partida</h2><div id="slotL"></div><p class="nt">Cada partida és un nedador diferent amb la seva història. Tothom comença a <b>Prebenjamí</b> amb les qualitats a 25.</p></div>
 
 <details class="rules">
@@ -725,7 +752,8 @@ const nAj=()=>AJD.filter(x=>AJo(x[0])).length;
 const DW=()=>({f:1.4,n:1,x:.7})[DIF()];
 let ajU=false,dtS={},tB=-9,tR=-9,syA=0;
 // v6.9 PAS 5: HUMOR, TEMPS PREVIST I MONEDES (Perfil del nedador v2, §7 i §11)
-const HST=h=>h>=80?['😄','Content']:h>=50?['🙂','Bé']:h>=25?['😐','Desganat']:['😠','Malhumorat'];
+const HST=h=>h>=85?['😄','Molt content']:h>=70?['😊','Content']:h>=55?['🙂','Bé']:h>=40?['😐','Desganat']:h>=25?['😕','Trist']:['😠','Malhumorat'];
+const H5=h=>`<span class="h5">${['#d93a2b','#f08a24','#f2c230','#9bd36a','#3cb371'].map((c,i)=>`<i style="background:${h>=i*20?c:'var(--line)'}"></i>`).join('')}</span>`;
 const PFD=()=>({25:1.05,50:1,100:.94,200:.87,400:.81}[dist]||.9);
 const tPrev=()=>dist/(baseOf()*KC()*(0.9+0.2*QR.vel/100)*(1-0.08*fat())*PFD())+1;
 const MONP=[10,7,5,2,2,2,2,2];
@@ -984,7 +1012,9 @@ const atWall=()=>wallAt()-d<0.01;
 // eL = com de ple estàs (1 amb 40 o més d'energia, 0 sense energia)
 const eL=()=>Math.min(1,en/40);
 // sense energia vas perdent velocitat de mica en mica: 100 % amb 40 o més, 55 % amb 0
-const fE=()=>0.55+0.45*eL();
+// v7.5 (Jaime 7/12/2026): sense energia la velocitat baixa com a molt un 20 %, però la zona de bon ritme es fa més estreta i més baixa
+const fE=()=>0.8+0.2*eL();
+const RZ=()=>{const c=1-eL();return[0.85-0.17*c,1.15-0.33*c]};
 // cansat: gastes més aire (fins al doble) i cada respiració en dona menys
 const aGast=()=>2-eL();
 const aResp=()=>0.6+0.4*eL();
@@ -1000,7 +1030,7 @@ function sortir(){
  if(state!=='race'||ph!=='block')return;
  react=t;
  const pf=react<=PERFR();ph='frz';frz=ce==='esquena'?.5:.85;fv=ce==='esquena'?1.2:4.2;pushV=B()*(ce==='esquena'?1.35:1.6+0.2*QR.sor/100)*(pf?1.05:react<.9?1:.9);
- if(pf){flash('Sortida perfect!');perf++}
+ if(pf){flash('Sortida perfect!');perf++;en=Math.min(100,en+6)}
  say(`Temps de reacció: ${fmt(react)}`,react<.9?'good':'');ctl()}
 // SORTIDA AMB REFLEXOS (v5.7, idea de Jaime 6/12/2026): «Preparats» = dos dits als cercles; PIT = aixecar-los i prémer els dos botons SALTA
 let FG={},FGs={E:0,D:0},prepOK=false,armed=false,liftT=0,jmp={E:0,D:0},fLb='';
@@ -1037,6 +1067,7 @@ function braz(side){
  const fr=sq?FRS[ce][si]:1;
  const eff=(q<1?1+(0.12+0.25*QR.tec/100)*(1-q):1-0.15*(q-1))*(0.97+0.06*QR.tec/100);
  let g=B()*S.k/S.r*eff*fE()*fr;
+ if(ph==='swim'&&en<40&&(!sq||side==='B')){const z=RZ();if(q<z[0]-.05||q>z[1]){g*=.8;if(tt>=(alA||0)){alA=tt+2;say(q>z[1]?'Cansat: baixa el ritme a la zona verda':'Massa lent: puja una mica el ritme','bad')}}}
  if(!sq&&side===lastSide){g*=.25;say('Alterna els braços!','bad')}
  // Expert: lliure/esquena, el temps entre braç E i D ha de ser igual; braça/papallona, la cama just després de braçada o recobrament
  if(DIF()==='x'&&ph==='swim'){
@@ -1050,7 +1081,6 @@ function braz(side){
   else if(side==='R')pp='f';else{kickAt=tt;if(ce==='braza')pp='f'}
   si=(si+1)%sq.length;hint()}
  en=Math.max(0,en-(5/S.r)*q*q*CM(q)*fr*(TRN&&TRN.k==='vel'?.5:1));
- if(q>1.2&&en<35)say('Massa ràpid: et cremes! Afluixa el ritme','bad');
  v=Math.min(v+g,B()*1.45*fE());if(ph==='swim')sfx('stroke');
  if(en<=0)say("Sense energia: vas més lent i et costa respirar. Afluixa!",'bad');
 }
@@ -1066,9 +1096,9 @@ function respirar(){
 // v7.3 FILIPINA DE BRAÇA (Jaime 7/12/2026): 1 patada de dofí → 2 braçada fins a les cames → 3 cama de braça i a nedar. Bon ordre i esperar el lliscament = llarga i ràpida
 let fs=0,filT=0,filP=null,fD=0;
 function filStep(x){if(state!=='race'||ph!=='sub'||S.sub)return;const n=now(),gp=n-filT,q=gp>=.35&&gp<=1.1?1:.7;
- if(x==='D'){if(fD){dq('filipina');return}fD=1;kickAt=n;v=Math.max(v,B()*1.2*fE());if(fs===0)fs=1;filT=n;say('Patada de dofí! Ara la braçada fins a les cames');return}
- if(x==='P'){pulls++;if(pulls>1){dq('filipina');return}v=Math.max(v,B()*(1.25+.25*q)*(fD?1:.85)*fE());filP='fil';fs=2;filT=n;say(fD?(q<1?'Braçada amb pressa: deixa lliscar una mica':'Braçada llarga! Ara cama i a nedar'):'Has oblidat la patada de dofí: filipina més curta','');sfx('stroke');return}
- if(x==='K'){const ok=fD&&pulls===1;v=Math.max(v,B()*(ok?1.05+.15*q:.95)*fE());filP=null;ph='swim';hold=false;si=0;lastTap=n;subM.push(fromWall());say(`Surts a ${fromWall().toFixed(1).replace('.',',')} m`+(ok&&q===1?' · filipina perfecta!':ok?'':' · filipina incompleta'),ok&&q===1?'good':'');if(ok&&q===1)perf++;ck='';ctl()}}
+ if(x==='D'){if(fD){dq('filipina');return}fD=1;kickAt=n;v=Math.max(v,B()*1.3*fE());if(fs===0)fs=1;filT=n;say('Patada de dofí! Ara la braçada fins a les cames');return}
+ if(x==='P'){pulls++;if(pulls>1){dq('filipina');return}v=Math.max(v,B()*(1.3+.6*q)*(fD?1:.85)*fE());filP='fil';fs=2;filT=n;say(fD?(q<1?'Braçada amb pressa: deixa lliscar una mica':'Braçada llarga! Ara cama i a nedar'):'Has oblidat la patada de dofí: filipina més curta','');sfx('stroke');return}
+ if(x==='K'){const ok=fD&&pulls===1,fw=fromWall(),pf=ok&&q===1&&fw>=6.8;v=Math.max(v,B()*(ok?1.05+.15*q:.95)*fE());filP=null;ph='swim';hold=false;si=0;lastTap=n;subM.push(fromWall());say(`Surts a ${fromWall().toFixed(1).replace('.',',')} m`+(pf?' · filipina perfecta!':ok?(fw<5.5?' · filipina curta':''):' · filipina incompleta'),pf?'good':'');if(pf){perf++;en=Math.min(100,en+5)}ck='';ctl()}}
 function filipina(){if(!S.sub&&state==='race'&&ph==='sub'){filStep(!fD&&!pulls?'D':!pulls?'P':'K');return}
  if(state!=='race'||ph!=='sub')return;
  if(AJo('fil')&&pulls>=1)return;
@@ -1091,19 +1121,19 @@ function wallAct(tp){
   if(trans()){
    if(wd>.6){v*=.6;say('Encara no toques la paret!','bad');return}
    if(tp!==(ce==='esquena'?'esq':'toc2')){dq('canvi');return}
-   const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Canvi perfect!');perf++;en=Math.min(100,en+5)}else{pushV=B()*1.3;frz=.75;say(tq.m,tq.pen?'bad':'')}
+   const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Canvi perfect!');perf++;en=Math.min(100,en+10)}else{pushV=B()*1.3;frz=.75;say(tq.m,tq.pen?'bad':'')}
   }else if(tp==='volt'){
    if(wd>1.6){v*=.5;say('Massa lluny de la paret! Perds velocitat','bad');return}
    if(wd<0.05){say("Ja ets a la paret: ara només pots fer un viratge de toc");return}
    if(S.dos){dq('viratge');return}
    const w=W(),e=Math.abs(wd-0.8);
-   if(e<=w){pushV=B()*1.6;frz=.3;flash('Viratge perfect!');perf++;en=Math.min(100,en+8);say('Voltereta perfecta: +8 d\'energia','good')}
+   if(e<=w){pushV=B()*1.6;frz=.3;flash('Viratge perfect!');perf++;en=Math.min(100,en+12);say('Voltereta perfecta: +12 d\'energia','good')}
    else if(e<=w*3){pushV=B()*1.42;frz=.35;en=Math.min(100,en+4);say(wd>0.8?'Voltereta una mica d\'hora':'Voltereta una mica tard')}
    else{pushV=B()*1.2;frz=.45;say(wd>0.8?'Voltereta massa d\'hora: perds temps':'Voltereta massa tard: perds temps','bad')}
   }else{
    if(wd>.6){v*=.6;say('Encara no toques la paret!','bad');return}
    if(S.dos&&tp!=='toc2'){dq('viratge');return}
-   const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Viratge perfect!');perf++;en=Math.min(100,en+8)}else{pushV=B()*1.3;frz=.75;if(!tq.pen)en=Math.min(100,en+4);say(tq.m,tq.pen?'bad':'')}
+   const tq=tQ(wd);t+=wd/Math.max(v,.8)+tq.pen;if(tq.p){pushV=B()*1.4;frz=.6;flash('Viratge perfect!');perf++;en=Math.min(100,en+12)}else{pushV=B()*1.3;frz=.75;if(!tq.pen)en=Math.min(100,en+4);say(tq.m,tq.pen?'bad':'')}
   }
   splits.push(t);len++;d=len*25;v=0;ph='frz';fv=0;pulls=0;fD=0;fs=0;filP=null;hold=false;si=0;dtS={};sfx(tp==='volt'?'volt':'tap');
   if(est==='estils'){const o=ce;ce=segOf(d);S=ST[ce];if(o!==ce){pushV*=ST[ce].base/ST[o].base;say(`Canvi d'estil: ara ${S.n.toLowerCase()}!`,'good')}}
@@ -1123,7 +1153,7 @@ function offEnd(pos,rec){if(!OFF)return'';const c=SEA.cal.find(x=>x.w===OFF.w),p
  pv.tr.push({pos:pos,t:pos?t:null,dq:pos?'':dqR,dif:DIF(),aj:ajU?1:0});bestOf(pv,c.mult);if(pv.tr.length>=NT)pv.done=true;F=Math.min(100,F+FRACE);
  // humor segons el resultat respecte al Temps previst (§7.1)
  let dH,mot=false;if(!pos||!TPV)dH=-8;else{const dd=(TPV-t)/TPV;if(dd>=.02){dH=Math.min(15,300*dd);HD.mot=WK;mot=true}else if(dd>-.02)dH=2;else if(dd>-.05)dH=-3;else dH=-Math.min(15,200*-dd)}
- HD.H=clH(HD.H+dH);
+ HD.H=clH(HD.H+dH);HD.hR=`${pos?(dH>=0?'Bona cursa respecte al previst':'Més lent que el previst'):'Desqualificat o abandonat'} ${dH>=0?'+':''}${Math.round(dH)}`;
  // monedes (§11): posició + marca personal, × multiplicador; només compta l'intent que en dona més. Ajudes ×0,5 · Fàcil ×0,75 · Expert ×1,25
  const mv=pos?Math.round((MONP[pos-1]+(rec?5:0))*c.mult*mAj()):0;let gm=0;
  if(mv>(pv.mon||0)){gm=mv-(pv.mon||0);pv.mon=mv}
@@ -1193,7 +1223,7 @@ function hud(){
  $('bPau').classList.toggle('on',state==='race'||state==='ready');racing(scrJoc);{const re=scrJoc&&state==='end';if(!re)endAt=0;else if(!endAt)endAt=now();const on2=re&&now()-endAt>1.4;if(on2!==rEndOn){rEndOn=on2;document.body.classList.toggle('rEnd',on2);ck='';ctl();if(on2){const r=$('res');if(r)r.scrollTop=0}}}$('crono').textContent=fmt(t);$('dist').textContent=Math.floor(d)+' m';$('ofT').textContent='de '+dist;
  const sub=state==='race'&&(ph==='sub'||ph==='frz');
  const crd=state==='race'&&ph==='corda';place(ME-1,d,sub,crd);pose(ME-1,crd?'cr':sub?(filP||'stream'):state!=='race'?'stream':pp);
- {const sw=state==='race'&&ph==='swim',kd=now()-kickAt;legs(ME-1,!sw?(state==='race'&&ph==='sub'&&kd<.3?'k':'n'):ce==='braza'?(kd<.25?'w':si===1?'x':'n'):ce==='papa'&&kd<.22?'k':'n')}
+ {const sw=state==='race'&&ph==='swim',kd=now()-kickAt;legs(ME-1,!sw?(state==='race'&&ph==='sub'&&(kd<.3||(S.sub&&hold&&(tv*3.5)%1<.45))?'k':'n'):ce==='braza'?(kd<.25?'w':si===1?'x':'n'):ce==='papa'&&kd<.22?'k':'n')}
  const par=Math.floor(tv*S.r)%2;
  bots.forEach((b,i)=>{if(!b)return;const bd=state==='menu'||state==='ready'?0:botD(b,tv),bs=tv<b.r+1.6||(bd%25<6&&bd>20&&bd<dist),bk=segOf(bd);const st=bd>=dist||state==='menu'||state==='ready'||bs;pose(i,st?'stream':ST[bk].alt?(par?'a':'b'):(par?'f':(bk==='braza'?'ob':'o')));
   const u=((tv+b.ph)*ST[bk].r)%1;legs(i,st?'n':bk==='braza'?(u<.45?'x':u<.6?'w':'n'):bk==='papa'?((u*2)%1<.2?'k':'n'):'n')});
@@ -1203,8 +1233,9 @@ function hud(){
  if(state==='race'&&ph==='sub')rt=`<span style="color:${fw>13&&S.sub?'#ff8a7a':'#9fd3ff'}">Sota l'aigua: ${fw.toFixed(1).replace('.',',')} m</span>`;
  else if(state==='race'&&ph==='corda')rt=`<span style="color:#ffb27a">${crOK?'Ja pots continuar! Prem una braçada':'A la corxera: agafant aire…'}</span>`;
  else if(state==='race'&&ph==='swim'&&saT>0)rt='<span style="color:#ffe08a">Segon alè…</span>';
- else if(state==='race'&&ph==='swim'){const lliscant=now()-lastTap>1.6/S.r;rt=lliscant?'<span style="color:#9fd3ff">Lliscant…</span>':qs<.85?'<span style="color:#7be0a0">Ritme eficient · recuperes</span>':qs<1.15?'<span style="color:#fff">Ritme bo</span>':'<span style="color:#ff8a7a">Esprint · gastes molt</span>'}
+ else if(state==='race'&&ph==='swim')rt='&nbsp;';
  $('sotaTxt').innerHTML=rt;
+ {const rb=$('rbar'),on=state==='race'&&ph==='swim';rb.classList.toggle('on',on);if(on){const Y=q=>Math.max(0,Math.min(100,(1.6-q)/1.2*100)),z=RZ(),zz=$('rbZ'),m=$('rbM'),ll=now()-lastTap>1.6/S.r,qq=ll?.4:qs;zz.style.top=Y(z[1])+'%';zz.style.height=(Y(z[0])-Y(z[1]))+'%';zz.style.background=en<40?'#e0a32b':'#3cb371';m.style.top=Y(qq)+'%';m.className=qq>z[1]?'hi':qq<z[0]?'lo':'ok'}}
  const wdd=wallAt()-d,G=$('gauge'),nearG=state==='race'&&(ph==='sub'||ph==='swim')&&wdd<4;
  G.classList.toggle('on',nearG);
  if(nearG){const sc=x=>Math.min(100,x/4*100)+'%',w=W(),last=len===NLEN()-1,volt=!last&&!S.dos&&!trans();
@@ -1231,7 +1262,7 @@ function loop(){
   if(ph==='frz'){frz-=dt;d+=fv*dt;if(frz<=0){ph='sub';v=pushV;filT=now();fs=0;fD=0;filP=null;ck='';sfx('splash',splits.length===0&&ce!=='esquena'?1:.45);say(S.sub?'Mantén «Subaquàtic»… i surt abans dels 15 m':'Fes la filipina i comença a nedar')}}
   else if(ph==='sub'){
    if(S.sub&&hold&&air>0){v+=(B()*SUBV()*fE()-v)*2.2*dt;air=Math.max(0,air-dt*(20-8*QR.sub/100)*aGast());en=Math.max(0,en-dt*2.5)}
-   else{v*=Math.exp(-.55*dt);air=Math.max(0,air-dt*8*aGast());en=Math.min(100,en+dt*regA()*1.3);if(!S.sub&&AJo('fil')&&now()-filT>.55&&(fD||v<B()*1.3))filipina()}
+   else{v*=Math.exp(-(!S.sub&&fD?.38:.55)*dt);air=Math.max(0,air-dt*8*aGast());en=Math.min(100,en+dt*regA()*1.3);if(!S.sub&&AJo('fil')&&now()-filT>.55&&(fD||v<B()*1.3))filipina()}
    d+=v*dt;
    if(S.sub&&fromWall()>15)dq('quinze');
    else if(air<=0)corda();
@@ -1333,6 +1364,7 @@ function nextDay(){if(!HD)return;lastUp=[];OFF=null;
  // humor de la setmana (§7.2) i paga setmanal (§11)
  const T=HD.wkT||[],cn={};T.forEach(x=>cn[x]=(cn[x]||0)+1);const V=Object.keys(cn).length,rep=Math.max(0,...Object.values(cn));
  const wH=(V-Math.min(4,sesL()[0]))-4*Math.max(0,rep-3)-0.3*Math.max(0,F-50)+Math.min(HD.dR||0,3)+0.25*(70-HD.H),pay=(HD.sw||0)>=sesL()[0]?10:5;
+ {const pr=[];const a=V-Math.min(4,sesL()[0]);if(a)pr.push(`${a>0?'entrenos variats':'entrenos poc variats'} ${a>0?'+':''}${a}`);if(rep>3)pr.push(`repetir massa −${4*(rep-3)}`);if(F>50)pr.push(`cansament −${Math.round(0.3*(F-50))}`);if(HD.dR)pr.push(`dies de descans +${Math.min(HD.dR,3)}`);HD.hR='Setmana: '+(pr.join(' · ')||'normal')}
  HD.H=clH(HD.H+wH);HD.M=(HD.M||0)+pay;HD.wkT=[];HD.sw=0;HD.gw=0;HD.dR=0;HD.dLd=0;
  const ws=` · humor ${wH>=0?'+':''}${Math.round(wH)} (${HST(HD.H)[0]} ${HST(HD.H)[1]}) · 🪙 paga +${pay}`;
  if(over()){HD.palm=medals(true);SEA=newSea(SEA.n+1,HD.cat);WK=0;say(`Temporada ${SEA.n}! Els rivals són una mica més forts`+ws,'good')}else say(`Setmana ${WK+1}: a entrenar!`+ws,'good');
@@ -1342,7 +1374,7 @@ function wkDo(w){if(!HD||HD.day<5||HD.wk)return;
  else if(w==='desc'){HD.wk='desc';F=Math.max(0,F-15);say('Cap de setmana de descans: −15 de fatiga','good')}
  saveQ();drawQ()}
 // v7.1 CALENDARI (estil App CNN, Jaime 7/12/2026): dates reals; temporada 1 = dilluns 14/9/2026, cada temporada 12 setmanes
-let CALP='',calV='m',calM=null,calS=null;
+let CALP='',calV='c',calM=null,calS=null,calW=null;
 const MESOS=['Gener','Febrer','Març','Abril','Maig','Juny','Juliol','Agost','Setembre','Octubre','Novembre','Desembre'],MCU=['Gen','Feb','Mar','Abr','Mai','Jun','Jul','Ago','Set','Oct','Nov','Des'];
 const DSEM=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'];
 const CCOL={lliga:['#3b7ddd','Lliga'],trofeu:['#b8650f','Trofeu'],control:['#5cb85c','Control'],open:['#d61fd6','Open / Festival'],imp:['#F2C230','⭐ Important'],unk:['#55606b','Es coneix el dilluns']};
@@ -1370,16 +1402,23 @@ function mGrid(y,mo,big,map){const f=new Date(y,mo,1),off=(f.getDay()+6)%7,nd=ne
  return h}
 function drawCal(){if(!HD)return;const map=cMap(),av=avuiD();
  if(!calM)calM=[av.getFullYear(),av.getMonth()];
- const tb=`<div class="ctb">${[['t','Temporada'],['m','Mes'],['p','Punts']].map(x=>`<button data-v="${x[0]}" aria-pressed="${calV===x[0]}">${x[1]}</button>`).join('')}</div>`;
+ const tb=`<div class="ctb">${[['c','Camí'],['m','Mes'],['t','Calendari'],['p','Punts']].map(x=>`<button data-v="${x[0]}" aria-pressed="${calV===x[0]}">${x[1]}</button>`).join('')}</div>`;
  const lg=`<div class="clg">${Object.keys(CCOL).map(k=>`<span><i style="background:${CCOL[k][0]}"></i>${CCOL[k][1]}</span>`).join('')}</div>`;
  let b='';
- if(calV==='t'){const a=sD(),z=dAdd(a,83),ms=[];let y=a.getFullYear(),m=a.getMonth();while(y<z.getFullYear()||(y===z.getFullYear()&&m<=z.getMonth())){ms.push([y,m]);m++;if(m>11){m=0;y++}}
+ if(calV==='c'){const cw=Math.min(NW,HD.day>4?WK:WK+1),P=w=>{const r=Math.floor((w-1)/4),c=r%2?3-(w-1)%4:(w-1)%4;return[c,r]};if(calW==null)calW=cw;
+  const pts=[...Array(NW)].map((_,i)=>{const q=P(i+1);return (50+q[0]*100)+','+(50+q[1]*100)}).join(' ');
+  b=`<div class="cami"><svg viewBox="0 0 400 300" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#F2C230" stroke-width="6" stroke-dasharray="10 8" opacity=".55"/></svg>${[...Array(NW)].map((_,i)=>{const w=i+1,c=SEA.cal.find(x=>x.w===w),q=P(w),kn=c&&cKnown(c),md=c?c.pv.filter(x=>ntr(x)&&x.pos&&x.pos<=3).map(x=>['🥇','🥈','🥉'][x.pos-1]).join(''):'';
+   const ic=!c?'':!kn?'❔':c.imp?'⭐':'🏁',col=c?CCOL[cTy(c)][0]:'#333';
+   return `<button class="cw ${w<cw?'pas':''} ${w===cw?'cur':''} ${w===calW?'sel':''} ${c&&c.imp?'imp':''}" data-w="${w}" style="grid-column:${q[0]+1};grid-row:${q[1]+1};border-color:${w===cw?'var(--y)':col}"><small>S${w}</small><span>${w===cw?`<i class="cap">${capSVG(HD.pf)}</i>`:ic}</span><em>${md||(c&&cPts(c)?String(cPts(c)).replace('.',',')+'p':w<cw?'✓':'')}</em></button>`}).join('')}</div>
+  <p class="cmt">Setmana ${cw} de ${NW} · ${String(Math.round(SEA.cal.reduce((a,c)=>a+cPts(c),0)*10)/10).replace('.',',')} punts · ${(()=>{const m=medals();return `🥇${m.o} 🥈${m.p} 🥉${m.b}`})()}</p>${cCard(SEA.cal.find(x=>x.w===calW))}`}
+ else if(calV==='t'){const a=sD(),z=dAdd(a,83),ms=[];let y=a.getFullYear(),m=a.getMonth();while(y<z.getFullYear()||(y===z.getFullYear()&&m<=z.getMonth())){ms.push([y,m]);m++;if(m>11){m=0;y++}}
   b=lg+`<div class="cmn">${ms.map(q=>`<button class="mm ${q[0]===av.getFullYear()&&q[1]===av.getMonth()?'cur':''}" data-y="${q[0]}" data-m="${q[1]}"><b>${MCU[q[1]]} ${String(q[0]).slice(2)}</b><div class="mg">${mGrid(q[0],q[1],false,map)}</div></button>`).join('')}</div>`}
  else if(calV==='m'){const [y,m]=calM;if(!calS){const nc=SEA.cal.find(c=>!c.done&&cDays(c)[0].getMonth()===m)||SEA.cal.find(c=>cDays(c)[0].getMonth()===m);calS=nc?dK(cDays(nc)[0]):dK(av)}
   b=`<div class="cmh"><button id="cmA">‹</button><b>${MESOS[m]} ${y}</b><button id="cmB">›</button></div><div class="cdw">${['DL','DT','DC','DJ','DV','DS','DG'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cbg">${mGrid(y,m,true,map)}</div>${cCard(map[calS])}`}
  else b=CALP;
  $('temp').innerHTML=`<div class="cal">${tb}${b}</div>`;
  $('temp').querySelectorAll('.ctb button').forEach(x=>x.onclick=()=>{calV=x.dataset.v;drawCal()});
+ $('temp').querySelectorAll('.cami .cw').forEach(x=>x.onclick=()=>{calW=+x.dataset.w;drawCal()});
  $('temp').querySelectorAll('.mm').forEach(x=>x.onclick=()=>{calM=[+x.dataset.y,+x.dataset.m];calS=null;calV='m';drawCal()});
  $('temp').querySelectorAll('.cbg button').forEach(x=>x.onclick=()=>{calS=x.dataset.k;drawCal()});
  const mv=n=>{let [y,m]=calM;m+=n;if(m<0){m=11;y--}if(m>11){m=0;y++}calM=[y,m];calS=null;drawCal()};
@@ -1387,15 +1426,40 @@ function drawCal(){if(!HD)return;const map=cMap(),av=avuiD();
 // v7.3 MINIJOCS D'ENTRENAMENT (Jaime 7/12/2026): cada entreno té la seva mecànica; nedes sol al teu carril
 const MGT={aer:['🫁','Resistència',"Prem «Braçada» o «Respira» just quan l'anell toqui el cercle. Segueix el ritme de l'entrenador 27 segons."],
  vel:['🚀','Velocitat','Prem molt ràpid per mantenir l\'agulla dins la zona verda, sense passar-te ni quedar-te curt. 3 sèries de 8 s; la zona canvia.'],
- lac:['🔥','Làctic','3 sèries: a l\'esprint, mantén l\'agulla a la zona vermella. A la recuperació no premis «Neda»: respira per recuperar energia.'],
- tec:['🎯','Tècnica','Simon diu: mira la seqüència i repeteix-la en el mateix ordre. Comença amb 3 i arriba a 8.'],
+ lac:['🔥','Làctic','3 sèries: a l\'esprint, fes rodones amb el dit dins del cercle, ben ràpid, per mantenir l\'agulla a la zona vermella. A la recuperació no facis rodones: respira per recuperar energia.'],
+ tec:['🎯','Tècnica','Simon diu: mira la seqüència i repeteix-la en el mateix ordre. Comença amb 3 gestos i arriba a 6.'],
  sor:['🏁','Sortides','Quan soni el PIT prem, en ordre: ajup-te, mira endavant i aixeca la cama. Si et mous abans del PIT, sortida nul·la. 3 sortides.'],
  vir:['🔄','Viratges','El nedador arriba a la paret: prem quan sigui a la zona verda. Braça i papallona: les dues mans alhora. 5 viratges.'],
  sub:['🐬','Subaquàtic',"Fes ones amb el dit amunt i avall entre les dues línies, com més ràpid millor. Si no hi arribes o te'n passes, frenes. Arriba als 15 m abans que s'acabi l'aire. 3 repeticions."],
  subb:['🐬','Filipina','Després de l\'impuls: 1 patada de dofí, 2 braçada fins a les cames, 3 cama i a nedar. Deixa lliscar una mica entre pas i pas. 3 repeticions.'],
  gim:['🏋️','Gimnàs','La barra de força puja i baixa: prem «Aixeca!» quan sigui a dalt de tot. 5 repeticions, cada cop més ràpid.'],
  est:['🧘','Estiraments','Mantén el dit premut dins del cercle mentre es mou a poc a poc. 3 estiraments de 4 s.']};
-let MG=null;
+let MG=null,WQ=null;
+const DAB=['DL','DT','DC','DJ','DV'];
+// v7.5 FER LA SETMANA (Jaime 7/12/2026): planifiques els entrenos i els fas seguits; una barra mostra com passen els dies
+function wkSug(n){const pl=POOL.slice().sort((a,b)=>{const ea=ENT.find(e=>e[0]===a),eb=ENT.find(e=>e[0]===b);return Q[ea[4]]-Q[eb[4]]});const o=[];for(let i=0;i<n;i++)o.push(pl[i%pl.length]);return o}
+function wkPlan(){if(!HD||HD.day>4)return;const dn=HD.avui.some(x=>POOL.includes(x)),st=HD.day+(dn||HD.fr>=HD.fmax?1:0),av=Math.max(0,5-st),pd=dayPoolMax();
+ const n=Math.min(sesL()[0]-(HD.sw||0),av*pd),g=Math.min(sesL()[1]-(HD.gw||0),av);
+ if(n<=0&&g<=0){say("Aquesta setmana ja has fet tots els entrenos: ves al cap de setmana",'good');return}
+ const list=wkSug(n),days=list.map((_,i)=>st+Math.floor((i+.5)*av/Math.max(1,n)));
+ const gd=[...Array(g)].map((_,i)=>st+Math.floor((i*2+1)*av/(2*g)));
+ WQ={list:list,days:days,gym:gd,i:-1,plan:true};setPg('wkp');wkDraw()}
+function wkDraw(){const el=$('wkp');
+ el.innerHTML=`<div class="mgh"><b>▶ Fer la setmana</b><span>${catN(HD.cat)}</span></div><p class="nt" style="margin:0">Tria quin entreno fas a cada sessió (l'entrenador et proposa les qualitats més fluixes). Després els faràs seguits i els dies passaran sols.</p>
+ <div class="wkl">${WQ.list.map((k,i)=>`<div class="wkr"><span>${DAB[WQ.days[i]]}</span><div>${POOL.map(x=>`<button data-i="${i}" data-k="${x}" aria-pressed="${x===k}" title="${TDEF[x][1]}">${TDEF[x][0]}</button>`).join('')}</div></div>`).join('')}
+ ${WQ.gym.map(d=>`<div class="wkr"><span>${DAB[d]}</span><div><b>🏋️ Gimnàs</b></div></div>`).join('')}</div>
+ <p class="nt" id="wkN" style="margin:0;text-align:center">${WQ.list.map(k=>TDEF[k][1]).join(' · ')}</p><button class="mgo" id="wkGo">▶ Començar la setmana</button>`;
+ el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{WQ.list[+b.dataset.i]=b.dataset.k;wkDraw()});
+ $('wkGo').onclick=()=>{WQ.plan=false;const q=[];WQ.list.forEach((k,i)=>q.push([WQ.days[i],k]));WQ.gym.forEach(d=>q.push([d+.5,'gim']));q.sort((a,b)=>a[0]-b[0]);WQ.q=q;WQ.i=0;wkNext()}}
+function dayShow(t,sub){const o=$('dayo');o.hidden=false;$('dayT').textContent=t;$('dayS').textContent=sub||'';$('dayB').innerHTML=DIES.map((d,i)=>`<i class="${i<HD.day?'p':i===HD.day?'c':''}">${DAB[i]}</i>`).join('')+`<i class="${HD.day>4?'c':''}">🏁</i>`}
+function wkNext(){if(!WQ)return;const it=WQ.q[WQ.i];
+ if(!it||HD.day>4){wkFin();return}
+ const k=it[1],tg=Math.floor(it[0]);
+ if(HD.day<tg||canTr(k)){if(HD.day>=4&&canTr(k)&&HD.day>=tg){WQ.i++;wkNext();return}
+  const was=HD.avui.length?'entreno':'descans';nextDay();dayShow(HD.day>4?'🏁 Cap de setmana!':'☀️ '+DIES[HD.day],HD.day>4?'':`Ahir: ${was} · energia ${Math.round(HD.E)} · fatiga ${Math.round(F)}`);setTimeout(wkNext,750);return}
+ $('dayo').hidden=true;mgOpen(k)}
+function wkFin(){const step=()=>{if(HD.day<=4){nextDay();dayShow(HD.day>4?'🏁 Cap de setmana!':'☀️ '+DIES[HD.day],HD.day>4?'':'descans');setTimeout(step,650);return}
+  setTimeout(()=>{$('dayo').hidden=true;WQ=null;setPg('hub')},800)};step()}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function mgOpen(k){OFF=null;TRN=null;MG={k:k,est:trEst(),ph:'intro'};setPg('mg');mgIntro()}
 function mgKey(){return MG.k==='sub'&&MG.est==='braza'?'subb':MG.k}
@@ -1414,7 +1478,8 @@ function mgEnd(sc){if(!MG||MG.ph!=='run')return;MG.ph='end';sc=cl01(sc);const k=
  $('mgA').innerHTML=`<div class="res trr"><div class="stz">${st}</div><div class="sbar"><i data-w="${Math.round(sc*100)}"></i><span>Nota de la sessió: ${Math.round(sc*100)} %</span></div><p style="text-align:center;margin:4px 0 8px;font-size:13px;color:var(--mut)">Millora d'aquest entreno ×${(0.5+sc).toFixed(2).replace('.',',')} (un entreno perfecte rendeix el triple que un de 0 %)</p>
   ${g.map(x=>`<div class="tq"><span>${x.n}</span><span class="tb"><i style="width:${x.o/tp*100}%"></i><u style="left:${x.o/tp*100}%;width:0" data-w="${(x.n1-x.o)/tp*100}"></u></span><b>${n1(x.n1)} <small>${x.n1-x.o>0.005?'+'+n1(x.n1-x.o):'sostre'}</small></b></div>`).join('')}
   <p class="nt" style="margin:4px 0 0">${sc>=.8?'Entreno molt ben fet!':sc>=.5?'Bon entreno. Si el fas millor, millores més.':'Entreno fluix: un altre dia et sortirà millor.'}${g.some(x=>x.cap)?' A prop del sostre de la categoria es millora molt poc.':''}</p></div>`;
- $('mgB').innerHTML=`<button class="mgo" id="mgBk">Tornar a l'entrenament</button>`;$('mgBk').onclick=()=>{MG=null;setPg('ent')};
+ if(WQ&&!WQ.plan){const last=WQ.i>=WQ.q.length-1;$('mgB').innerHTML=`<div class="mgr"><button class="mgo" id="mgNx" style="flex:2">${last?'Anar al cap de setmana →':'Següent entreno →'}</button><button class="mgo" id="mgSt" style="flex:1;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font-size:18px">Aturar</button></div>`;$('mgNx').onclick=()=>{MG=null;WQ.i++;wkNext()};$('mgSt').onclick=()=>{MG=null;WQ=null;setPg('hub')}}
+ else{$('mgB').innerHTML=`<button class="mgo" id="mgBk">Tornar a l'entrenament</button>`;$('mgBk').onclick=()=>{MG=null;setPg('ent')}}
  setTimeout(()=>{document.querySelectorAll('#mg .tb u').forEach(u=>u.style.width=Math.max(2,+u.dataset.w)+'%');document.querySelectorAll('#mg .sbar i').forEach(u=>u.style.width=u.dataset.w+'%')},300);mgLane(1)}
 function mgStop(){if(MG)MG.ph='stop';MG=null}
 const pdn=(el,f)=>{if(el)el.addEventListener('pointerdown',e=>{e.preventDefault();f(e)})};
@@ -1429,35 +1494,41 @@ const MGG={
    s.t+=dt;s.tot+=dt;const ok=Math.abs(s.g-zc)<=9;if(ok)s.in+=dt;$('gL').textContent=ok?'✓ Dins la zona!':s.g<zc?'Més ràpid!':'Massa: afluixa una mica';
    MG.p=s.in/24;mgInfo(`Sèrie ${s.s+1}/3 · ${Math.max(0,8-s.t).toFixed(1)} s`);
    if(s.t>=8){s.s++;s.t=0;s.rest=2;if(s.s>=3)mgEnd(s.in/s.tot*1.12)}}},
- lac:{init(){const s=this;s.s=0;s.t=0;s.g=0;s.in=0;s.tot=0;s.mode='sp';s.rest=1.5;s.en=100;s.rT=0;
-  mgShell(gaugeHTML('')+`<div class="enb"><span>Energia</span><i><u id="lE"></u></i></div>`,`<div class="mgr"><button class="mgt" id="bT">NEDA!</button><button class="mgt air" id="bR">💨 Respira</button></div>`);
-  pdn($('bT'),()=>{if(s.rest>0)return;if(s.mode==='sp'){s.g=Math.min(100,s.g+8*(.35+.65*s.en/100));s.en=Math.max(0,s.en-2.2);sfx('stroke')}else{s.en=Math.max(0,s.en-4);$('gL').textContent='Recupera: no nedis, respira!'}});
+ lac:{init(){const s=this;s.s=0;s.t=0;s.g=0;s.in=0;s.tot=0;s.mode='sp';s.rest=1.5;s.en=100;s.rT=0;s.acc=0;s.pa=null;
+  mgShell(gaugeHTML('')+`<div class="rnd" id="rP"><i></i><b>↻</b></div><div class="enb"><span>Energia</span><i><u id="lE"></u></i></div>`,`<div class="mgr"><button class="mgt air" id="bR">💨 Respira</button></div>`);
+  const P=$('rP'),ang=e=>{const r=P.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};
+  P.addEventListener('pointerdown',e=>{e.preventDefault();try{P.setPointerCapture(e.pointerId)}catch(x){}s.pa=ang(e)});
+  P.addEventListener('pointermove',e=>{if(s.pa==null)return;const a=ang(e);let d=a-s.pa;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;s.acc+=Math.abs(d);s.pa=a});
+  ['pointerup','pointercancel'].forEach(x=>P.addEventListener(x,()=>s.pa=null));
+  s.key=k=>{if(k==='ArrowLeft'||k==='ArrowRight')s.acc+=Math.PI/2};
   pdn($('bR'),()=>{if(s.mode==='rc'&&s.rT<=0){s.en=Math.min(100,s.en+9);s.rT=.45;sfx('inhale')}})},
-  tick(dt){const s=this;s.g=Math.max(0,s.g-(15+.5*s.g)*dt);s.rT-=dt;gaugeDraw(s.g,65,100,'#e05a2b');$('lE').style.width=s.en+'%';
-   if(s.rest>0){s.rest-=dt;$('gL').textContent="Prepara't…";if(s.rest<=0)beep(990,.12);return}
-   s.t+=dt;if(s.mode==='sp'){s.tot+=dt;const ok=s.g>=65;if(ok)s.in+=dt;$('gL').textContent=ok?'🔥 Zona làctica!':'Més fort!';MG.p=s.in/21;mgInfo(`Esprint ${s.s+1}/3 · ${Math.max(0,7-s.t).toFixed(1)} s`);
+  tick(dt){const s=this,tu=s.acc/(2*Math.PI);s.acc=0;s.g=Math.max(0,s.g-(15+.5*s.g)*dt);s.rT-=dt;
+   if(s.rest<=0&&tu>0){if(s.mode==='sp'){s.g=Math.min(100,s.g+tu*28*(.35+.65*s.en/100));s.en=Math.max(0,s.en-tu*2.5)}else{s.en=Math.max(0,s.en-tu*8);$('gL').textContent='Recupera: no nedis, respira!'}}
+   gaugeDraw(s.g,65,100,'#e05a2b');$('lE').style.width=s.en+'%';
+   if(s.rest>0){s.rest-=dt;$('gL').textContent="Prepara't: fes rodones amb el dit";if(s.rest<=0)beep(990,.12);return}
+   s.t+=dt;if(s.mode==='sp'){s.tot+=dt;const ok=s.g>=65;if(ok)s.in+=dt;$('gL').textContent=ok?'🔥 Zona làctica!':'Rodones més ràpides!';MG.p=s.in/21;mgInfo(`Esprint ${s.s+1}/3 · ${Math.max(0,7-s.t).toFixed(1)} s`);
     if(s.t>=7){s.s++;s.t=0;if(s.s>=3){mgEnd(s.in/s.tot*1.15);return}s.mode='rc';beep(660,.1)}}
    else{mgInfo(`Recuperació · ${Math.max(0,5-s.t).toFixed(1)} s`);if(s.t<.2)$('gL').textContent='Recupera: respira!';if(s.t>=5){s.mode='sp';s.t=0;beep(990,.12)}}}},
  aer:{init(){const s=this;s.P=.75;s.N=36;s.t0=1.5;s.j=[];s.fb='';
-  mgShell(`<div class="beat"><i id="bRg"></i><b id="bC">Braçada</b></div><div class="gzl" id="gL">Escolta el ritme…</div>`,`<div class="mgr"><button class="mgt" id="bB">🏊 Braçada</button><button class="mgt air" id="bR">💨 Respira</button></div>`);
+  s.sz=[];mgShell(`<div class="beat"><i id="bRg"></i><b id="bC">Braçada</b></div><div class="gzl" id="gL">Escolta el ritme…</div>`,`<div class="mgr"><button class="mgt" id="bB">🏊 Braçada</button><button class="mgt air" id="bR">💨 Respira</button></div>`);
   const hit=tp=>{const tt=MG.T-s.t0,i=Math.round(tt/s.P);if(i<0||i>=s.N||s.j[i]!=null)return;const er=Math.abs(tt-i*s.P),want=i%3===2?'R':'B';
    const v=tp!==want?.1:er<=.1?1:er<=.22?.6:.2;s.j[i]=v;s.fb=tp!==want?(want==='R'?'Ara tocava respirar!':'Ara tocava braçada'):er<=.1?'Perfecte!':er<=.22?'Bé':'Fora de temps';sfx(tp==='R'?'inhale':'stroke')};
   pdn($('bB'),()=>hit('B'));pdn($('bR'),()=>hit('R'))},
   tick(){const s=this,tt=MG.T-s.t0;for(let i=0;i<s.N;i++)if(s.j[i]==null&&tt>i*s.P+.3)s.j[i]=0;
-   const i=Math.max(0,Math.ceil((tt-.05)/s.P)),dl=i*s.P-tt,ph=Math.max(0,Math.min(1,dl/s.P));const r=$('bRg');if(r)r.style.transform=`scale(${1+ph*1.4})`;
+   const i=Math.max(0,Math.ceil((tt-.05)/s.P)),dl=i*s.P-tt,ph=Math.max(0,Math.min(1,dl/s.P));s.sz=s.sz||[];if(s.sz[i]==null)s.sz[i]=rnd(.55,1.15);const z=s.sz[i],r=$('bRg'),bc=$('bC');if(r)r.style.transform=`scale(${z*(1+ph*1.4)})`;if(bc)bc.style.transform=`scale(${z})`;
    const c=$('bC');if(c){const nx=i%3===2;c.textContent=nx?'💨 Respira':'🏊 Braçada';c.className=nx?'air':''}
    if(tt>0&&Math.abs(dl)<.04&&s.lb!==i&&i<s.N){s.lb=i;beep(i%3===2?520:760,.04)}
    const done=s.j.filter(x=>x!=null).length,sum=s.j.reduce((a,b)=>a+(b||0),0);MG.p=sum/s.N;$('gL').textContent=tt<0?'Escolta el ritme…':s.fb||'Segueix el ritme';mgInfo(`${done}/${s.N}`);
    if(tt>s.N*s.P+.35)mgEnd(sum/s.N*1.1)}},
- tec:{init(){const s=this;s.L=[3,4,5,6,7,8];s.r=0;s.seq=[];s.inp=0;s.show=1.2;s.si=-1;s.ok=0;
+ tec:{init(){const s=this;s.L=[3,4,5,6];s.r=0;s.seq=[];s.inp=0;s.show=1.2;s.si=-1;s.ok=0;
   const B=[['E','🫲 Braç E'],['D','🫱 Braç D'],['R','💨 Respira'],['K','🦵 Cama']];
   mgShell(`<div class="gzl" id="gL">Mira la seqüència…</div><div class="sim">${B.map(b=>`<button data-s="${b[0]}">${b[1]}</button>`).join('')}</div>`,'');
   s.newR=()=>{s.seq=Array.from({length:s.L[s.r]},()=>'EDRK'[Math.floor(Math.random()*4)]);s.inp=0;s.show=.8;s.si=-1};s.newR();
   document.querySelectorAll('#mg .sim button').forEach(b=>pdn(b,()=>{if(s.show>-99||MG.ph!=='run')return;const x=b.dataset.s;s.lit(x,.18);
-   if(x!==s.seq[s.inp]){sfx('dq');mgEnd((s.r+s.inp/s.seq.length)/6);return}s.inp++;sfx('tap');
-   if(s.inp>=s.seq.length){s.r++;flash2('Correcte!');if(s.r>=6){mgEnd(1);return}s.newR()}}));
+   if(x!==s.seq[s.inp]){sfx('dq');mgEnd((s.r+s.inp/s.seq.length)/4);return}s.inp++;beep({E:520,D:620,R:720,K:820}[x],.14);
+   if(s.inp>=s.seq.length){s.r++;flash2('Correcte!');if(s.r>=4){mgEnd(1);return}s.newR()}}));
   s.lit=(x,d)=>{const b=document.querySelector(`#mg .sim [data-s="${x}"]`);if(!b)return;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),d*1000)}},
-  tick(dt){const s=this;MG.p=s.r/6;mgInfo(`Ronda ${s.r+1}/6 · ${s.seq.length} gestos`);
+  tick(dt){const s=this;MG.p=s.r/4;mgInfo(`Ronda ${s.r+1}/4 · ${s.seq.length} gestos`);
    if(s.show>-99){s.show-=dt;if(s.show<=0){s.si++;if(s.si>=s.seq.length){s.show=-100;$('gL').textContent='Ara tu! Repeteix-la';return}const x=s.seq[s.si];s.lit(x,.45);beep({E:520,D:620,R:720,K:820}[x],.12);s.show=.62;$('gL').textContent='Mira la seqüència…'}}}},
  sor:{init(){const s=this;s.r=0;s.newR=()=>{s.ph='prep';s.wait=rnd(1.3,2.8);s.t=0;s.n=0;
    const o=[['A','🙇 Ajup-te'],['M','👀 Mira endavant'],['C','🦵 Aixeca la cama']].sort(()=>Math.random()-.5);
@@ -1473,23 +1544,23 @@ const MGG={
  vir:{init(){const s=this,dos=['braza','papa'].includes(MG.est);s.dos=dos;s.r=0;s.zc=dos?.3:.8;s.w=Math.max(.12,(0.06+0.17*Q.vir/100)*2);
   mgShell(`<div class="vw"><div class="vt"><i class="vz" id="vZ"></i><span id="vS">🏊</span><b class="wall"></b></div></div><div class="gzl" id="gL"></div>`,dos?`<div class="mgr"><button class="mgt" id="bE">✋ Mà E</button><button class="mgt" id="bD">Mà D ✋</button></div>`:`<div class="mgr"><button class="mgt" id="bV">🔄 Viratge</button></div>`);
   s.newR=()=>{s.x=6;s.v=rnd(1.6,2.7);s.ph='go';s.t=0;s.h=null;$('gL').textContent=dos?'Toca amb les dues mans alhora a la zona verda':'Fes la voltereta a la zona verda'};
-  s.act=()=>{if(s.ph!=='go')return;const e=Math.abs(s.x-s.zc),v=e<=s.w?1:e<=s.w*3?.5:.15;s.done(v,v===1?'Viratge perfecte!':s.x>s.zc?'Una mica d\'hora':'Una mica tard')};
+  s.act=()=>{if(s.ph!=='go')return;const w=s.w*[1.15,1,.85,.7,.55][s.r],e=Math.abs(s.x-s.zc),v=e<=w?1:e<=w*3?.5:.15;s.done(v,v===1?'Viratge perfecte!':s.x>s.zc?'Una mica d\'hora':'Una mica tard')};
   s.done=(v,m)=>{MG.sc.push(v);s.ph='done';s.t=0;$('gL').textContent=m;sfx(v>=.5?'volt':'tap');MG.p=(s.r+1)/5};
   const hand=sd=>{if(s.ph!=='go')return;if(!s.h){s.h={s:sd,t:MG.T};return}if(s.h.s===sd)return;if(MG.T-s.h.t<=.25)s.act();else s.done(.15,'Les dues mans alhora!');s.h=null};
   pdn($('bV'),s.act);pdn($('bE'),()=>hand('E'));pdn($('bD'),()=>hand('D'));s.newR()},
   tick(dt){const s=this;mgInfo(`Viratge ${s.r+1}/5`);const vz=$('vZ'),vs=$('vS');const X=x=>92-x/6*88;
-   if(vz){vz.style.left=X(s.zc+s.w)+'%';vz.style.width=(X(s.zc-s.w)-X(s.zc+s.w))+'%'}
+   {const w=s.w*[1.15,1,.85,.7,.55][Math.min(4,s.r)];if(vz){vz.style.left=X(s.zc+w)+'%';vz.style.width=(X(s.zc-w)-X(s.zc+w))+'%'}}
    if(s.ph==='go'){s.x-=s.v*dt;if(s.h&&MG.T-s.h.t>.25){s.h=null;s.done(.15,'Has tocat amb una sola mà')}if(s.x<=0){s.x=0;s.done(0,"T'has estampat contra la paret!")}}
    else{s.t+=dt;if(s.t>1.2){s.r++;if(s.r>=5){mgEnd(MG.sc.reduce((a,b)=>a+b,0)/5);return}s.newR()}}
    if(vs)vs.style.left=X(s.x)+'%'}},
- sub:{init(){const s=this;s.r=0;s.newR=()=>{s.d=0;s.v=2;s.air=100;s.y=.5;s.dir=0;s.lh=MG.T;s.t=0;s.ph='go';s.q=1};
+ sub:{init(){const s=this;s.r=0;s.newR=()=>{s.d=0;s.v=2;s.air=100;s.y=.5;s.dir=0;s.lh=MG.T;s.t=0;s.ph='go';s.q=1;s.L=[[.2,.8],[.38,.62],[rnd(.12,.34),rnd(.62,.88)]][s.r];document.querySelectorAll('#wP .ln').forEach((l,i)=>l.style.top=s.L[i]*100+'%');$('gL').textContent=s.r===1?'Ara patada petita i ràpida':s.r===2?'Les línies han canviat!':'Patada àmplia entre les dues línies'};
   mgShell(`<div class="wav" id="wP"><i class="ln" style="top:20%"></i><i class="ln" style="top:80%"></i><b id="wF"></b></div><div class="enb"><span>Aire</span><i><u id="lA" style="background:#4aa3e8"></u></i></div><div class="gzl" id="gL">Fes ones amb el dit entre les dues línies</div>`,'');
   const P=$('wP'),mv=e=>{const r=P.getBoundingClientRect();s.setY((e.clientY-r.top)/r.height)};
   P.addEventListener('pointerdown',e=>{e.preventDefault();try{P.setPointerCapture(e.pointerId)}catch(x){}mv(e)});P.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mv(e)});
-  s.setY=y=>{y=Math.max(0,Math.min(1,y));s.y=y;if(y<.06||y>.94)s.q=.45;
-   if(s.ph!=='go')return;const top=y<.24,bot=y>.76;
-   if((top&&s.dir!==1)||(bot&&s.dir!==-1)){const hd=MG.T-s.lh;s.lh=MG.T;if(s.dir!==0){s.v=Math.min(3.2,s.v+.55*s.q*Math.max(.3,Math.min(1.6,.42/hd)));sfx('stroke')}s.dir=top?1:-1;s.q=1}};
-  s.key=k=>{if(k==='ArrowUp')s.setY(.12);if(k==='ArrowDown')s.setY(.88)};s.newR()},
+  s.setY=y=>{y=Math.max(0,Math.min(1,y));s.y=y;const L=s.L||[.2,.8];if(y<L[0]-.12||y>L[1]+.12)s.q=.45;
+   if(s.ph!=='go')return;const top=y<L[0]+.04,bot=y>L[1]-.04,amp=Math.sqrt((L[1]-L[0])/.6);
+   if((top&&s.dir!==1)||(bot&&s.dir!==-1)){const hd=MG.T-s.lh;s.lh=MG.T;if(s.dir!==0){s.v=Math.min(3.2,s.v+.55*s.q*amp*Math.max(.3,Math.min(1.8,.42*amp*amp/hd)));sfx('stroke')}s.dir=top?1:-1;s.q=1}};
+  s.key=k=>{const L=s.L||[.2,.8];if(k==='ArrowUp')s.setY(L[0]-.03);if(k==='ArrowDown')s.setY(L[1]+.03)};s.newR()},
   tick(dt){const s=this;const f=$('wF');if(f)f.style.top=(s.y*100)+'%';mgInfo(`Repetició ${s.r+1}/3 · ${s.d.toFixed(1).replace('.',',')} m`);
    if(s.ph==='go'){s.t+=dt;s.v*=Math.exp(-1.1*dt);s.d+=s.v*dt;s.air=Math.max(0,s.air-dt*(9-4*Q.sub/100));$('lA').style.width=s.air+'%';MG.p=(s.r+Math.min(1,s.d/15))/3;
     if(s.d>=15){const v=.5+.5*cl01((11-s.t)/5);s.fin(v,`15 m en ${s.t.toFixed(1).replace('.',',')} s`)}else if(s.air<=0)s.fin(.5*s.d/15,`Sense aire als ${s.d.toFixed(1).replace('.',',')} m`)}
@@ -1509,21 +1580,21 @@ const MGG={
   pdn($('bG'),()=>{if(s.ph!=='go')return;const b=50-50*Math.cos(s.a),v=b>=92?1:b>=78?.6:.2;MG.sc.push(v);s.ph='done';s.t=0;$('gL').textContent=v===1?'Perfecte! 💪':v>.5?'Bé':'Massa avall';sfx(v===1?'ding':'tap');MG.p=(s.r+1)/5})},
   tick(dt){const s=this;mgInfo(`Repetició ${s.r+1}/5`);if(s.ph==='go'){s.a+=s.sp*dt}else{s.t+=dt;if(s.t>.9){s.r++;s.sp+=.45;s.ph='go';if(s.r>=5)mgEnd(MG.sc.reduce((a,b)=>a+b,0)/5)}}
    const g=$('gB');if(g)g.style.height=(50-50*Math.cos(s.a))+'%'}},
- est:{init(){const s=this;s.r=0;s.t=-1;s.in=0;s.cx=.5;s.cy=.5;s.vx=rnd(-.06,.06);s.vy=rnd(-.06,.06);s.px=-1;s.py=-1;s.dn=false;
+ est:{init(){const s=this;s.r=0;s.t=-1;s.in=0;s.cx=.5;s.cy=.5;s.vx=.15;s.vy=-.13;s.px=-1;s.py=-1;s.dn=false;
   mgShell(`<div class="stp" id="sP"><i id="sC"></i></div><div class="gzl" id="gL">Posa el dit dins del cercle i no l'aixequis</div>`,'');
   const P=$('sP'),mv=e=>{const r=P.getBoundingClientRect();s.px=(e.clientX-r.left)/r.width;s.py=(e.clientY-r.top)/r.height};
   P.addEventListener('pointerdown',e=>{e.preventDefault();s.dn=true;try{P.setPointerCapture(e.pointerId)}catch(x){}mv(e)});P.addEventListener('pointermove',mv);['pointerup','pointercancel'].forEach(x=>P.addEventListener(x,()=>s.dn=false))},
   tick(dt){const s=this;mgInfo(`Estirament ${s.r+1}/3`);s.t+=dt;
-   if(s.t>0){s.cx+=s.vx*dt;s.cy+=s.vy*dt;if(s.cx<.2||s.cx>.8)s.vx*=-1;if(s.cy<.2||s.cy>.8)s.vy*=-1;const ok=s.dn&&Math.hypot(s.px-s.cx,(s.py-s.cy)*.8)<.13;if(ok)s.in+=dt;$('gL').textContent=ok?'Molt bé, aguanta…':'Dins del cercle!';MG.p=s.in/12;
-    if(s.t>=4){s.r++;s.t=-1;s.vx=rnd(-.08,.08);s.vy=rnd(-.08,.08);if(s.r>=3)mgEnd(s.in/12*1.1)}}
-   const c=$('sC');if(c){c.style.left=s.cx*100+'%';c.style.top=s.cy*100+'%';c.classList.toggle('on',s.dn&&Math.hypot(s.px-s.cx,(s.py-s.cy)*.8)<.13)}}}};
+   if(s.t>0){s.cx+=s.vx*dt;s.cy+=s.vy*dt;if(s.cx<.2||s.cx>.8)s.vx*=-1;if(s.cy<.2||s.cy>.8)s.vy*=-1;if(Math.random()<dt*.6){s.vx=(Math.random()<.5?-1:1)*rnd(.12,.24);s.vy=(Math.random()<.5?-1:1)*rnd(.12,.24)}const ok=s.dn&&Math.hypot(s.px-s.cx,(s.py-s.cy)*.8)<.095;if(ok)s.in+=dt;$('gL').textContent=ok?'Molt bé, aguanta…':'Dins del cercle!';MG.p=s.in/12;
+    if(s.t>=4){s.r++;s.t=-1;if(s.r>=3)mgEnd(s.in/12*1.1)}}
+   const c=$('sC');if(c){c.style.left=s.cx*100+'%';c.style.top=s.cy*100+'%';c.classList.toggle('on',s.dn&&Math.hypot(s.px-s.cx,(s.py-s.cy)*.8)<.095)}}}};
 function flash2(t){const e=$('gL');if(e)e.textContent=t}
 
 function drawQ(){$('dHd').textContent=dayHd();
  if(!HD){$('dia').innerHTML='<p>Tria una partida per entrenar.</p>';$('qrows').innerHTML='';$('temp').innerHTML='';return}
  const fc=F<45?'var(--ok)':F<70?'var(--y)':'var(--red)',pc=pend(),nc=nextC(),wke=HD.day>4;
  const top=TOPE[HD.cat]||100;
- const stt=`<div class="dst"><div>Energia del dia <b>${Math.round(HD.E)}</b><div class="bb"><i style="width:${HD.E}%;background:var(--ok)"></i></div></div><div>Fatiga · ${fName()} <b>${Math.round(F)}</b><div class="bb"><i style="width:${F}%;background:${fc}"></i></div></div></div><div class="frg" style="color:var(--ink)">${HST(HD.H)[0]} Humor: ${HST(HD.H)[1]} (${Math.round(HD.H)})${motv()?' · 🔥 Motivat (+10 %)':''} · 🪙 ${HD.M||0} monedes</div>`;
+ const stt=`<div class="dst"><div>Energia del dia <b>${Math.round(HD.E)}</b><div class="bb"><i style="width:${HD.E}%;background:var(--ok)"></i></div></div><div>Fatiga · ${fName()} <b>${Math.round(F)}</b><div class="bb"><i style="width:${F}%;background:${fc}"></i></div></div></div><div class="hmr"><span class="hf">${HST(HD.H)[0]}</span><div><b>${HST(HD.H)[1]}${motv()?' · 🔥 Motivat':''}</b>${H5(HD.H)}<small>${HD.hR?esc(HD.hR):'L\'humor canvia amb els resultats i amb com entrenes'}</small></div><span class="mn">🪙 ${HD.M||0}</span></div>`;
  let h=stt;
  if(wke&&HD.wk!=='ent'){
   const comp=pc&&pc.pv.some(x=>ntr(x));let cp='';
@@ -1534,10 +1605,10 @@ function drawQ(){$('dHd').textContent=dayHd();
   h+=`<div class="wkd">${cp}${HD.wk?`<button disabled>${HD.wk==='desc'?'Has descansat':'Fet'}</button>`:comp?'':`<button id="wE">Entrenar en lloc de competir<small>un dia extra amb 2 franges</small></button><button id="wD">Descansar<small>−15 de fatiga</small></button>`}</div>`;
  }else{
   {const tc=thisC();if(tc&&HD.day<5)h+=`<div class="frg wkc" style="color:var(--ink)">🏁 Aquest cap de setmana: <b>${tc.imp?'⭐ ':''}${esc(tc.nm)}</b> · ${pvTxt(tc)}</div>`}
-  h+=`<div class="frg" style="color:var(--ink)">Aquesta setmana: 🏊 aigua <b>${HD.sw||0}/${sesL()[0]}</b> · 🏋️ físic <b>${HD.gw||0}/${sesL()[1]}</b></div><div class="frg">Franges d'avui${[0,1,2].slice(0,HD.fmax).map(i=>`<i class="${i<HD.fr?'u':''}"></i>`).join('')}${HD.fr>=HD.fmax?' · ja has acabat el dia':''}</div><div class="eg">`+ENT.map(e=>{const n=HD.avui.filter(x=>x===e[0]).length,pl=POOL.includes(e[0]);return `<button data-e="${e[0]}" class="${n?'fet':''}" ${canTr(e[0])?'disabled':''}>${pl?TDEF[e[0]][0]+' ':''}${pl?TDEF[e[0]][1]:e[1]}${n?' ✓':''}<small>${pl?'🏊 nedar · ':''}⚡${e[2]} · ${qN(e[4])}</small></button>`}).join('')+`<button class="ds" id="bDes" ${HD.fr>=HD.fmax?'disabled':''}>😴 Descansar <small style="display:inline">· +20 d'energia, −5 de fatiga</small></button></div>`}
+  h+=`<div class="frg" style="color:var(--ink)">Aquesta setmana: 🏊 aigua <b>${HD.sw||0}/${sesL()[0]}</b> · 🏋️ físic <b>${HD.gw||0}/${sesL()[1]}</b></div><div class="frg">Franges d'avui${[0,1,2].slice(0,HD.fmax).map(i=>`<i class="${i<HD.fr?'u':''}"></i>`).join('')}${HD.fr>=HD.fmax?' · ja has acabat el dia':''}</div><div class="eg">`+ENT.map(e=>{const n=HD.avui.filter(x=>x===e[0]).length,pl=POOL.includes(e[0]);return `<button data-e="${e[0]}" class="${n?'fet':''}" ${canTr(e[0])?'disabled':''}>${pl?TDEF[e[0]][0]+' ':''}${pl?TDEF[e[0]][1]:e[1]}${n?' ✓':''}<small>${pl?'🏊 nedar · ':''}⚡${e[2]} · ${qN(e[4])}</small></button>`}).join('')+` <button class="ds" id="bWk" style="background:var(--y);color:#2a2200" ${HD.day>4?'hidden':''}>▶ Fer la setmana seguida</button><button class="ds" id="bDes" ${HD.fr>=HD.fmax?'disabled':''}>😴 Descansar <small style="display:inline">· +20 d'energia, −5 de fatiga</small></button></div>`}
  $('dia').innerHTML=h;
  $('dia').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>train(b.dataset.e));
- const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on('bDes',descansar);on('wE',()=>wkDo('ent'));on('wD',()=>wkDo('desc'));on('wC',()=>{});
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on('bDes',descansar);on('bWk',wkPlan);on('wE',()=>wkDo('ent'));on('wD',()=>wkDo('desc'));on('wC',()=>{});
  $('dia').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const x=(PCAT[HD.cat]||PCAT.inf)[+b.dataset.ch];pc.pv=[{est:x[0],dist:x[1],tr:[]}];saveQ();drawQ()});
  $('dia').querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pv,x=pc.pv[i];if(x.done)return;OFF={w:pc.w,i:i,nm:pc.nm,lv:pc.lv};dist=x.dist;setEst(x.est);drawChips();setPg('set');reset();lligaBtn()});
  $('qrows').innerHTML=`<p class="nt" style="margin:0 0 4px">Sostre a ${catN(HD.cat)}: ${top}. Entre parèntesis, el que ha canviat l'última setmana.</p>`+Q9.map(x=>{const k=x[0],v=Q[k],dl=DLT[k]||0;return `<div class="qr2 ${lastUp.includes(k)?'up':''}"><span>${x[1]}</span><span class="bar"><i style="width:${v}%"></i><u style="left:${top}%"></u></span><span class="n">${n1(v)}${dl?`<br><small style="color:${dl>0?'var(--ok)':'var(--red)'}">(${dl>0?'+':''}${n1(dl)})</small>`:''}</span></div>`}).join('');
@@ -1723,7 +1794,7 @@ function drawFit(){const el=$('fitBody');
  $('fitEd').onclick=()=>{pfEdit=true;goScr('ind')};fitTabs()}
 $('inici').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goScr(b.dataset.go));
 $('bMenu').onclick=()=>{if(state==='race'||state==='ready'){say('Acaba o abandona la cursa abans de tornar al menú','bad');return}
- const g=document.body.dataset.pg,his=document.body.dataset.mode==='his';if(g==='mg'){mgStop();setPg('ent');return}if(his&&HD&&(g==='ent'||g==='set')){OFF=null;TRN=null;setPg('hub');reset();return}if(g==='ent'||g==='reg'){setPg('set');reset();return}if(g==='pf'&&pfNew>=0){pfNew=-1;pfEdit=false;setPg('slot');return}if(g==='pf'&&PF){pfEdit=false;drawPF();reset();return}goScr('menu')};
+ const g=document.body.dataset.pg,his=document.body.dataset.mode==='his';if(g==='mg'){mgStop();if(WQ){WQ=null;setPg('hub')}else setPg('ent');return}if(g==='wkp'){WQ=null;setPg('hub');return}if(his&&HD&&(g==='ent'||g==='set')){OFF=null;TRN=null;setPg('hub');reset();return}if(g==='ent'||g==='reg'){setPg('set');reset();return}if(g==='pf'&&pfNew>=0){pfNew=-1;pfEdit=false;setPg('slot');return}if(g==='pf'&&PF){pfEdit=false;drawPF();reset();return}goScr('menu')};
 // v6.2 PÀGINES DE LA PANTALLA DE JOC (sense desplaçament)
 // v7.0 PANTALLA DE TEMPORADA
 function medals(all){const m=Object.assign({o:0,p:0,b:0,c:0},all||!HD?{}:{});const base=HD&&HD.palm?HD.palm:{o:0,p:0,b:0,c:0};
@@ -1740,7 +1811,7 @@ function drawHub(){const el=$('hub');if(!HD){el.innerHTML='';return}
  const m=medals(),pc=pend(),wke=HD.day>4,top=TOPE[HD.cat]||100;let td='',bt='',act=null;
  if(!wke){if(HD.fr>=HD.fmax){td="Avui ja has acabat 👍";bt='Dia següent →';act=()=>{nextDay();drawHub()}}
   else if((HD.sw||0)>=sesL()[0]&&(HD.gw||0)>=sesL()[1]){td="Setmana d'entrenos feta 👍";bt='Dia següent →';act=()=>{nextDay();drawHub()}}
-  else{td=HD.avui.some(x=>POOL.includes(x))||(HD.sw||0)>=sesL()[0]?'Avui: físic, estiraments o descans':`Avui toca entrenar a l'aigua 💪`;bt='🏋️ Anar a entrenar';act=()=>setPg('ent')}}
+  else{td=`Setmana d'entrenos 💪 (${HD.sw||0} de ${sesL()[0]} fets)`;bt='▶ Fer la setmana';act=wkPlan}}
  else if(HD.wk==='desc'||(pc&&pc.pv.length&&pc.pv.every(x=>x.done))||(HD.wk==='ent'&&HD.fr>=HD.fmax)){td='Cap de setmana fet 👍';bt='Començar la setmana →';act=()=>{nextDay();drawHub()}}
  else if(HD.wk==='ent'){td="Cap de setmana d'entrenament";bt='🏋️ Anar a entrenar';act=()=>setPg('ent')}
  else if(pc){td=`Avui competeixes! 🏁`;bt='🏁 Anar a la competició';act=()=>setPg('ent')}
@@ -1751,18 +1822,18 @@ function drawHub(){const el=$('hub');if(!HD){el.innerHTML='';return}
  const nxc=nc?`<div class="hc nxc"><small class="k">Propera competició · setmana ${nc.w}</small><b class="t">${nc.imp?'⭐ ':''}${esc(nc.nm)}</b><p>${dies(nc)} · ${pvTxt(nc)}${ni?` · ⭐ després: ${esc(ni.nm)} (setm. ${ni.w})`:''}</p></div>`:'<div class="hc nxc"><small class="k">Temporada</small><b class="t">Temporada acabada!</b></div>';
  const pts=Math.round(SEA.cal.reduce((a,c)=>a+cPts(c),0)*10)/10;
  el.innerHTML=`<div class="hh"><span class="av">${avSVG(HD.pf)}</span><div class="hi"><b>${esc(HD.pf.alias)}</b><span class="ch">${catN(HD.cat)}</span><span class="ct">Temporada ${SEA.n} · setmana ${Math.min(WK+(wke?0:1),NW)} de ${NW} · ${String(pts).replace('.',',')} punts</span>
-  <div class="hst"><span>${HST(HD.H)[0]} ${HST(HD.H)[1]}${motv()?' · 🔥':''}</span><span>🪙 ${HD.M||0}</span><span>⚡ ${Math.round(HD.E)}</span></div>
+  <div class="hst"><span class="hhm"><big>${HST(HD.H)[0]}</big>${H5(HD.H)}${motv()?' 🔥':''}</span><span>🪙 ${HD.M||0}</span><span>⚡ ${Math.round(HD.E)}</span></div>
   <div class="hpz" title="Medalles i copes"><span>🥇<small>${m.o}</small></span><span>🥈<small>${m.p}</small></span><span>🥉<small>${m.b}</small></span><span>🏆<small>${m.c}</small></span></div></div></div>
- <div class="hc today"><small class="k">Avui</small><b class="t">${td}</b><p>${dsc}</p><div class="tip">${consell()}</div><button class="go2" id="hGo">${bt}</button></div>
+ <div class="hc today"><small class="k">Avui</small><b class="t">${td}</b><p>${dsc}</p><div class="tip">${consell()}</div><button class="go2" id="hGo">${bt}</button>${!wke&&bt==='▶ Fer la setmana'?'<button class="lk" id="hDd">o entrenar dia a dia</button>':''}</div>
  ${nxc}
  <div class="hc hq">${Q9.map(x=>`<div><span>${x[1]}</span><span>${Math.round(Q[x[0]])}</span><i><u style="width:${Q[x[0]]/top*100}%"></u></i></div>`).join('')}</div>
  <div class="hb"><button id="hT"><span>📅</span>Temporada</button><button id="hQ"><span>📊</span>Qualitats</button><button id="hL"><span>🏊</span>Nedar lliure</button><button id="hH" disabled><span>⭐</span>Habilitats<small style="font-size:10px">aviat</small></button></div>`;
- $('hGo').onclick=act;
+ $('hGo').onclick=act;if($('hDd'))$('hDd').onclick=()=>setPg('ent');
  const tab=k=>{setPg('ent');const b=document.querySelector(`#fitxa .tabs button[data-t=${k}]`);if(b)b.click()};
  $('hT').onclick=()=>tab('t');$('hQ').onclick=()=>tab('q');$('hL').onclick=()=>{OFF=null;TRN=null;setPg('set');reset();say('Nedar lliure: tria estil i distància. No compta per a la temporada.','good')};
  $('hH').onclick=()=>{};}
 function setPg(g){const b=document.body;b.dataset.pg=g;$('bMenu').textContent=g==='hub'||(g==='set'&&b.dataset.mode!=='his')?'← Menú':'← Tornar';if(g==='hub')drawHub();
- $('tMode').textContent=g==='slot'||g==='hub'?'Mode història':g==='ent'||g==='mg'?'Entrenament':g==='reg'?'Com es juga':g==='pf'?'El teu nedador':b.dataset.mode==='his'?'Mode història':'Individual';
+ $('tMode').textContent=g==='slot'||g==='hub'?'Mode història':g==='ent'||g==='mg'||g==='wkp'?'Entrenament':g==='reg'?'Com es juga':g==='pf'?'El teu nedador':b.dataset.mode==='his'?'Mode història':'Individual';
  $('bReg').hidden=g!=='set';if(g!=='mg'&&MG&&MG.ph==='run')mgStop();if(g==='reg')regGo(0);if(g==='slot')drawSlots();if(g==='ent'){drawQ();say('')}}
 function tabs(host,before,defs,items,cur,onSel){const bar=document.createElement('div');bar.className='tabs';bar.setAttribute('role','tablist');
  bar.innerHTML=defs.map(d=>`<button type="button" role="tab" data-t="${d[0]}">${d[1]}</button>`).join('');host.insertBefore(bar,before);
