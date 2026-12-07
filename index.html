@@ -328,7 +328,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v7.0</div>
+ <div class="ver">Prototip v7.1</div>
 </section>
 
 <style>
@@ -524,6 +524,34 @@ body.racing .wz .lab{margin:0}
 .fxb .pr{background:var(--pool);border-color:var(--pool);color:#fff}
 .fxb button:disabled{opacity:.45;cursor:not-allowed}
 .tp{font-size:14px;margin:4px 0 12px}
+/* v7.1 calendari fosc amb accent groc */
+.cal{background:#121212;color:#f1f1f1;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.cal .tp{background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;margin:0;max-height:52dvh;overflow:auto}
+.ctb{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#1f1f1f;border-radius:12px;padding:4px}
+.ctb button{border:0;border-radius:9px;min-height:38px;background:transparent;color:#ddd;font-weight:700;font-size:15px}
+.ctb button[aria-pressed=true]{background:var(--y);color:#111}
+.clg{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;color:#ccc}.clg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cmn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mm{background:#1c1c1c;border:2px solid transparent;border-radius:12px;padding:6px;text-align:left;color:inherit}.mm.cur{border-color:var(--y)}
+.mm b{color:var(--y);font:700 17px/1 "Barlow Condensed",sans-serif;display:block;margin-bottom:4px}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.mg i{aspect-ratio:1;border-radius:3px;background:#2a2a2a;font:700 9px/1 Barlow,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;color:#fff}
+.mg i.e{background:transparent}.mg i.fo{opacity:.35}.mg i.av{box-shadow:inset 0 0 0 2px var(--y)}
+.cmh{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
+.cmh button{min-height:40px;border:0;border-radius:10px;background:#1f1f1f;color:var(--y);font-size:22px;font-weight:700}.cmh b{font:700 20px/1 "Barlow Condensed",sans-serif}
+.cdw{display:grid;grid-template-columns:repeat(7,1fr);font-size:11px;color:#aaa;text-align:center;font-weight:700}
+.cbg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cbg i.e{display:block}
+.cbg button{position:relative;min-height:36px;border:0;border-radius:9px;background:#1f1f1f;color:#fff;font:700 15px/1 Barlow,sans-serif;padding:0}
+.cbg button.fo{opacity:.35}.cbg button.av{box-shadow:inset 0 0 0 2px var(--y)}.cbg button.sl{background:#3a3a3a}
+.cbg button u{position:absolute;left:50%;bottom:4px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%}
+.cc{background:#1c1c1c;border-radius:12px;padding:8px 10px;font-size:13px;color:#ccc;line-height:1.3}
+.cc.nd{color:#999}.cc .h{display:flex;justify-content:space-between;align-items:center;gap:8px}.cc .h b{color:#fff;font:700 17px/1.1 "Barlow Condensed",sans-serif}
+.cc .tg{border-radius:7px;padding:2px 7px;font-size:11px;font-weight:700;color:#111}
+.cc .nm{color:#fff;font-weight:700;font-size:15px;margin:3px 0 1px}.cc p{margin:0}.cc .st{color:var(--y);font-weight:600;margin-top:2px}
+@media (max-height:700px){.cbg button{min-height:30px;font-size:13px}.clg{font-size:11px}.mg{gap:1px}}
+@media (max-height:620px){.cbg{gap:3px}.cbg button{min-height:25px;font-size:12px;border-radius:7px}.cbg button u{bottom:2px;width:5px;height:5px;margin-left:-2.5px}.cal{padding:8px;gap:6px}.ctb button{min-height:32px}.cmh button{min-height:32px}.cc{padding:6px 8px}.mm b{font-size:15px}}
+.cal .cc p{color:#c8c8c8}.cal .cc p.st{color:var(--y)}
 .tp .fb{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:3px 0 8px}
 .tp .fb i{display:block;height:100%;border-radius:6px}
 .tp table{width:100%;border-collapse:collapse}
@@ -1216,6 +1244,49 @@ function wkDo(w){if(!HD||HD.day<5||HD.wk)return;
  if(w==='ent'){HD.wk='ent';HD.fmax=2;morning();say('Avui entrenes: tens 2 franges','good')}
  else if(w==='desc'){HD.wk='desc';F=Math.max(0,F-15);say('Cap de setmana de descans: −15 de fatiga','good')}
  saveQ();drawQ()}
+// v7.1 CALENDARI (estil App CNN, Jaime 7/12/2026): dates reals; temporada 1 = dilluns 14/9/2026, cada temporada 12 setmanes
+let CALP='',calV='m',calM=null,calS=null;
+const MESOS=['Gener','Febrer','Març','Abril','Maig','Juny','Juliol','Agost','Setembre','Octubre','Novembre','Desembre'],MCU=['Gen','Feb','Mar','Abr','Mai','Jun','Jul','Ago','Set','Oct','Nov','Des'];
+const DSEM=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'];
+const CCOL={lliga:['#3b7ddd','Lliga'],trofeu:['#b8650f','Trofeu'],control:['#5cb85c','Control'],open:['#d61fd6','Open / Festival'],imp:['#F2C230','⭐ Important'],unk:['#55606b','Es coneix el dilluns']};
+const sD=()=>{const d=new Date(2026,8,14);d.setDate(d.getDate()+(SEA.n-1)*84);return d};
+const dAdd=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dK=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+const avuiD=()=>dAdd(sD(),HD.day>4?(WK-1)*7+5:WK*7+HD.day);
+const cKnown=c=>c.imp||c.w<=WK+1;
+const cTy=c=>!cKnown(c)?'unk':c.imp?'imp':c.t;
+function cDays(c){const sa=dAdd(sD(),(c.w-1)*7+5);return c.imp||c.pv.length>1?[sa,dAdd(sa,1)]:[sa]}
+function cMap(){const m={};SEA.cal.forEach(c=>cDays(c).forEach(d=>m[dK(d)]=c));return m}
+function cCard(c){if(!c)return '<div class="cc nd">Cap competició aquest dia. Entre setmana: entrenaments.</div>';
+ const ds=cDays(c),k=cTy(c),av=avuiD(),n=Math.round((ds[0]-av)/864e5);
+ const dt=ds.map(d=>DSEM[d.getDay()]+' '+d.getDate()).join(' – ');
+ if(k==='unk')return `<div class="cc"><div class="h"><b>${dt}</b><span class="tg" style="background:${CCOL.unk[0]}">?</span></div><p>Competició de la setmana ${c.w}: la sabràs el dilluns.</p></div>`;
+ const md=c.pv.filter(x=>ntr(x)&&x.pos&&x.pos<=3).map(x=>['🥇','🥈','🥉'][x.pos-1]).join('');
+ const st=c.done||c.pv.some(x=>ntr(x))?(cPts(c)?`${String(cPts(c)).replace('.',',')} punts ${md}`:c.done?'No hi vas anar':'0 punts'):n<=0?'aquest cap de setmana!':n===1?'demà':`d'aquí a ${n} dies`;
+ return `<div class="cc"><div class="h"><b>${dt}</b><span class="tg" style="background:${CCOL[k][0]}">${catN(SEA.cat||HD.cat)}</span></div><div class="nm">${c.imp?'⭐ ':''}${esc(c.nm)}</div><p>${CCOL[k][1]} · ${pvTxt(c)}${c.mult!==1?' · punts ×'+String(c.mult).replace('.',','):''}</p><p class="st">${st}</p></div>`}
+function mGrid(y,mo,big,map){const f=new Date(y,mo,1),off=(f.getDay()+6)%7,nd=new Date(y,mo+1,0).getDate(),av=dK(avuiD()),a=sD(),z=dAdd(a,83);let h='';
+ for(let i=0;i<off;i++)h+='<i class="e"></i>';
+ for(let d=1;d<=nd;d++){const x=new Date(y,mo,d),k=dK(x),c=map[k],inS=x>=a&&x<=z,sel=big&&calS===k;
+  const col=c?CCOL[cTy(c)][0]:'';
+  h+=big?`<button class="${k===av?'av':''} ${sel?'sl':''} ${inS?'':'fo'}" data-k="${k}">${d}${c?`<u style="background:${col}"></u>`:''}</button>`
+   :`<i class="${k===av?'av':''} ${inS?'':'fo'}" style="${c?`background:${col};color:#111`:''}">${c||k===av?d:''}</i>`}
+ return h}
+function drawCal(){if(!HD)return;const map=cMap(),av=avuiD();
+ if(!calM)calM=[av.getFullYear(),av.getMonth()];
+ const tb=`<div class="ctb">${[['t','Temporada'],['m','Mes'],['p','Punts']].map(x=>`<button data-v="${x[0]}" aria-pressed="${calV===x[0]}">${x[1]}</button>`).join('')}</div>`;
+ const lg=`<div class="clg">${Object.keys(CCOL).map(k=>`<span><i style="background:${CCOL[k][0]}"></i>${CCOL[k][1]}</span>`).join('')}</div>`;
+ let b='';
+ if(calV==='t'){const a=sD(),z=dAdd(a,83),ms=[];let y=a.getFullYear(),m=a.getMonth();while(y<z.getFullYear()||(y===z.getFullYear()&&m<=z.getMonth())){ms.push([y,m]);m++;if(m>11){m=0;y++}}
+  b=lg+`<div class="cmn">${ms.map(q=>`<button class="mm ${q[0]===av.getFullYear()&&q[1]===av.getMonth()?'cur':''}" data-y="${q[0]}" data-m="${q[1]}"><b>${MCU[q[1]]} ${String(q[0]).slice(2)}</b><div class="mg">${mGrid(q[0],q[1],false,map)}</div></button>`).join('')}</div>`}
+ else if(calV==='m'){const [y,m]=calM;if(!calS){const nc=SEA.cal.find(c=>!c.done&&cDays(c)[0].getMonth()===m)||SEA.cal.find(c=>cDays(c)[0].getMonth()===m);calS=nc?dK(cDays(nc)[0]):dK(av)}
+  b=`<div class="cmh"><button id="cmA">‹</button><b>${MESOS[m]} ${y}</b><button id="cmB">›</button></div><div class="cdw">${['DL','DT','DC','DJ','DV','DS','DG'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cbg">${mGrid(y,m,true,map)}</div>${cCard(map[calS])}`}
+ else b=CALP;
+ $('temp').innerHTML=`<div class="cal">${tb}${b}</div>`;
+ $('temp').querySelectorAll('.ctb button').forEach(x=>x.onclick=()=>{calV=x.dataset.v;drawCal()});
+ $('temp').querySelectorAll('.mm').forEach(x=>x.onclick=()=>{calM=[+x.dataset.y,+x.dataset.m];calS=null;calV='m';drawCal()});
+ $('temp').querySelectorAll('.cbg button').forEach(x=>x.onclick=()=>{calS=x.dataset.k;drawCal()});
+ const mv=n=>{let [y,m]=calM;m+=n;if(m<0){m=11;y--}if(m>11){m=0;y++}calM=[y,m];calS=null;drawCal()};
+ if($('cmA')){$('cmA').onclick=()=>mv(-1);$('cmB').onclick=()=>mv(1)}}
 function drawQ(){$('dHd').textContent=dayHd();
  if(!HD){$('dia').innerHTML='<p>Tria una partida per entrenar.</p>';$('qrows').innerHTML='';$('temp').innerHTML='';return}
  const fc=F<45?'var(--ok)':F<70?'var(--y)':'var(--red)',pc=pend(),nc=nextC(),wke=HD.day>4;
@@ -1238,10 +1309,10 @@ function drawQ(){$('dHd').textContent=dayHd();
  $('dia').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const x=(PCAT[HD.cat]||PCAT.inf)[+b.dataset.ch];pc.pv=[{est:x[0],dist:x[1],tr:[]}];saveQ();drawQ()});
  $('dia').querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pv,x=pc.pv[i];if(x.done)return;OFF={w:pc.w,i:i,nm:pc.nm,lv:pc.lv};dist=x.dist;setEst(x.est);drawChips();setPg('set');reset();lligaBtn()});
  $('qrows').innerHTML=`<p class="nt" style="margin:0 0 4px">Sostre a ${catN(HD.cat)}: ${top}. Entre parèntesis, el que ha canviat l'última setmana.</p>`+Q9.map(x=>{const k=x[0],v=Q[k],dl=DLT[k]||0;return `<div class="qr2 ${lastUp.includes(k)?'up':''}"><span>${x[1]}</span><span class="bar"><i style="width:${v}%"></i><u style="left:${top}%"></u></span><span class="n">${n1(v)}${dl?`<br><small style="color:${dl>0?'var(--ok)':'var(--red)'}">(${dl>0?'+':''}${n1(dl)})</small>`:''}</span></div>`}).join('');
- $('temp').innerHTML=`<div class="tp"><div><b>${catN(HD.cat)} · Temporada ${SEA.n}</b></div>
+ CALP=`<div class="tp"><div><b>${catN(HD.cat)} · Temporada ${SEA.n}</b></div>
  <p class="nt" style="margin:2px 0 6px">⭐ = important (es veuen des de l'inici). Les altres es coneixen el dilluns de cada setmana.</p>
  <table>${SEA.cal.filter(c=>c.imp||c.w<=WK+1).map(c=>`<tr class="${c===nc?'nx':''}"><td>Setm. ${c.w} · ${c.imp?'⭐ ':''}${esc(c.nm)}<br><small style="color:var(--mut)">${pvTxt(c)}</small></td><td class="num">${c.done?(c.pv.some(x=>x.pos)?`${String(cPts(c)).replace('.',',')} p`:c.pv.some(x=>x.dq&&x.dq!=='salt')?'0 p':'No hi vas anar'):c===pc?(c.pv.some(x=>ntr(x))?`${String(cPts(c)).replace('.',',')} p`:'aquest cap de setmana!'):'–'}</td></tr>`).join('')}
- <tr><td><b>Punts de temporada</b></td><td class="num"><b>${String(Math.round(SEA.cal.reduce((a,c)=>a+cPts(c),0)*10)/10).replace('.',',')}</b></td></tr></table></div>`;
+ <tr><td><b>Punts de temporada</b></td><td class="num"><b>${String(Math.round(SEA.cal.reduce((a,c)=>a+cPts(c),0)*10)/10).replace('.',',')}</b></td></tr></table></div>`;drawCal();
  const bs=$('bSet');bs.textContent=HD.day<4?'Dia següent →':HD.day===4?'Acabar la setmana →':pc&&!pc.pv.some(x=>ntr(x))&&!HD.wk?'Saltar-la i començar la setmana →':'Començar la setmana →'}
 $('bSet').onclick=()=>{if(state==='race'||state==='ready')return;nextDay()};
 $('bRst').onclick=()=>{if(state==='race'||state==='ready')return;setPg('slot')};
