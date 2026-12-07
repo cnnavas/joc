@@ -300,7 +300,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v6.8</div>
+ <div class="ver">Prototip v6.9</div>
 </section>
 
 <style>
@@ -585,9 +585,9 @@ function newSea(n,cat){cat=cat||'pbj';const P=PCAT[cat]||PCAT.inf,cn=catN(cat),g
 const TOPE={pbj:50,ben:60,ale:70,inf:80,jun:90,abj:95,sen:100};
 let HS={cur:-1,s:[null,null,null]},HD=null,pfNew=-1;
 function newSlot(pf){const q={};['vel','res','lac','tec','sor','vir','sub','for','flx'].forEach(k=>q[k]=25);
- return{pf:Object.assign({},pf),cat:'pbj',Q:q,F:0,E:100,H:70,day:0,fr:0,fmax:3,avui:[],WK:0,SEA:newSea(1,'pbj'),DLT:{},C:0,wkQ:Object.assign({},q),wk:''}}
+ return{pf:Object.assign({},pf),cat:'pbj',Q:q,F:0,E:100,H:70,day:0,fr:0,fmax:3,avui:[],WK:0,SEA:newSea(1,'pbj'),DLT:{},C:0,wkQ:Object.assign({},q),wk:'',M:0}}
 function saveHist(){try{localStorage.setItem('cnnHist',JSON.stringify(HS))}catch(e){}}
-function useSlot(i){HD=HS.s[i];HS.cur=i;['vel','res','lac','tec','sor','vir','sub','for','flx'].forEach(k=>{if(HD.Q[k]==null)HD.Q[k]=25});
+function useSlot(i){HD=HS.s[i];HS.cur=i;if(HD.H==null)HD.H=70;if(HD.M==null)HD.M=0;['vel','res','lac','tec','sor','vir','sub','for','flx'].forEach(k=>{if(HD.Q[k]==null)HD.Q[k]=25});
  Q=HD.Q;F=HD.F;SEA=HD.SEA;WK=HD.WK;DLT=HD.DLT||{};PF=avDef(Object.assign({},HD.pf));savePF();saveHist()}
 function loadQ(){try{const o=JSON.parse(localStorage.getItem('cnnHist')||'null');if(o&&Array.isArray(o.s))HS=o}catch(e){}
  while(HS.s.length<3)HS.s.push(null);
@@ -627,6 +627,15 @@ const AJo=k=>!!(AJ.aj&&AJ.aj[k]);
 const nAj=()=>AJD.filter(x=>AJo(x[0])).length;
 const DW=()=>({f:1.4,n:1,x:.7})[DIF()];
 let ajU=false,dtS={},tB=-9,tR=-9,syA=0;
+// v6.9 PAS 5: HUMOR, TEMPS PREVIST I MONEDES (Perfil del nedador v2, §7 i §11)
+const HST=h=>h>=80?['😄','Content']:h>=50?['🙂','Bé']:h>=25?['😐','Desganat']:['😠','Malhumorat'];
+const PFD=()=>({25:1.05,50:1,100:.94,200:.87,400:.81}[dist]||.9);
+const tPrev=()=>dist/(baseOf()*KC()*(0.9+0.2*QR.vel/100)*(1-0.08*fat())*PFD())+1;
+const MONP=[10,7,5,2,2,2,2,2];
+const mAj=()=>(ajU?.5:1)*({f:.75,n:1,x:1.25})[DIF()];
+const motv=()=>!!HD&&HD.mot===WK;
+const clH=x=>Math.max(0,Math.min(100,x));
+let TPV=0;
 const W=()=>(0.06+0.17*QR.vir/100)*DW();
 const SUBV=()=>1.35+0.25*QR.sub/100;
 const PERFR=()=>(0.55+0.15*QR.sor/100)*({f:1.2,n:1,x:.8})[DIF()];
@@ -808,7 +817,7 @@ function mkBots(){
 function botD(bt,tm){const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
 
 function reset(){setQR();sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;dqR='';fin=0;ajU=nAj()>0;dtS={};tB=tR=-9;syA=0;$('res').innerHTML='';
- mkBots();const b=best()[BK()];if(OFF){say(`${OFF.nm} (oficial): ${dist} m ${nomE(est).toLowerCase()}. Intent ${ntr(offPv())+1} de ${NT}: compta el millor, però cada intent cansa. Fatiga: ${Math.round(F)}`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
+ mkBots();const b=best()[BK()];TPV=OFF&&HD?tPrev():0;if(OFF){say(`${OFF.nm}: ${dist} m ${nomE(est).toLowerCase()} · ⏱️ Temps previst ${fmt(TPV)}. Intent ${ntr(offPv())+1} de ${NT} (compta el millor; cada intent cansa)`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
 
 function start(){if(!PF){drawPF();say('Primer crea el teu perfil amb un àlies','bad');return}
  if(document.body.dataset.pg&&document.body.dataset.pg!=='set')return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
@@ -960,12 +969,21 @@ function wallAct(tp){
  const wh=(tp==='hE'||tp==='hD')&&tp[1]===lastSide,tq=tQ(wd);
  t+=wd/Math.max(v,.8)+tq.pen+(wh?.3:0);d=dist;fin=t;splits.push(t);state='end';beep(880,.25);if(tq.p&&!wh){flash('Arribada perfect!');perf++}
  const pos=1+bots.filter(b=>b&&b.T<t).length;
- const rec=saveBest(t);sfx('tap');sfx('cheer',pos<=3?1:.6);if(pos===1)sfx('fanfare');if(rec)sfx('rec');const op=offEnd(pos);say((pos===1?'Primer lloc!':`Has quedat ${pos}è`)+(rec?' · rècord personal!':'')+(op?` · ${op}`:'')+(wh?" · has tocat amb la mà de l'última braçada: l'altra arribava abans":tq.pen?' · arribada massa enganxada a la paret':''),pos<=3||rec?'good':'');result(rec);ctl();
+ const rec=saveBest(t);sfx('tap');sfx('cheer',pos<=3?1:.6);if(pos===1)sfx('fanfare');if(rec)sfx('rec');const op=offEnd(pos,rec);say((pos===1?'Primer lloc!':`Has quedat ${pos}è`)+(rec?' · rècord personal!':'')+(op?` · ${op}`:'')+(wh?" · has tocat amb la mà de l'última braçada: l'altra arribava abans":tq.pen?' · arribada massa enganxada a la paret':''),pos<=3||rec?'good':'');result(rec);ctl();
 }
 
-function offEnd(pos){if(!OFF)return'';const c=SEA.cal.find(x=>x.w===OFF.w),pv=offPv();OFF=null;if(!c||c.done||!pv||pv.done)return'';
- pv.tr.push({pos:pos,t:pos?t:null,dq:pos?'':dqR,dif:DIF(),aj:ajU?1:0});bestOf(pv,c.mult);if(pv.tr.length>=NT)pv.done=true;F=Math.min(100,F+FRACE);saveQ();drawQ();lligaBtn();
- return `intent ${pv.tr.length} de ${NT}`+(pv.done?` · ${pv.pts} punts`:` · el millor de moment val ${pv.pts} punts`)}
+function offEnd(pos,rec){if(!OFF)return'';const c=SEA.cal.find(x=>x.w===OFF.w),pv=offPv();OFF=null;if(!c||c.done||!pv||pv.done)return'';
+ pv.tr.push({pos:pos,t:pos?t:null,dq:pos?'':dqR,dif:DIF(),aj:ajU?1:0});bestOf(pv,c.mult);if(pv.tr.length>=NT)pv.done=true;F=Math.min(100,F+FRACE);
+ // humor segons el resultat respecte al Temps previst (§7.1)
+ let dH,mot=false;if(!pos||!TPV)dH=-8;else{const dd=(TPV-t)/TPV;if(dd>=.02){dH=Math.min(15,300*dd);HD.mot=WK;mot=true}else if(dd>-.02)dH=2;else if(dd>-.05)dH=-3;else dH=-Math.min(15,200*-dd)}
+ HD.H=clH(HD.H+dH);
+ // monedes (§11): posició + marca personal, × multiplicador; només compta l'intent que en dona més. Ajudes ×0,5 · Fàcil ×0,75 · Expert ×1,25
+ const mv=pos?Math.round((MONP[pos-1]+(rec?5:0))*c.mult*mAj()):0;let gm=0;
+ if(mv>(pv.mon||0)){gm=mv-(pv.mon||0);pv.mon=mv}
+ if(pos&&c.t==='trofeu'&&!c.prem){c.prem=1;gm+=5}
+ HD.M=(HD.M||0)+gm;saveQ();drawQ();lligaBtn();
+ const hs=`${pos?'⏱️ previst '+fmt(TPV)+' · ':''}humor ${dH>=0?'+':''}${Math.round(dH)}${mot?' · 🔥 Motivat tota la setmana!':''}${gm?' · 🪙 +'+gm:''}`;
+ return `intent ${pv.tr.length} de ${NT}`+(pv.done?` · ${pv.pts} punts`:` · el millor de moment val ${pv.pts} punts`)+' · '+hs}
 function result(rec){
  const b=best()[BK()];
  const rows=[["Prova",`${dist} m ${nomE(est).toLowerCase()}`],["Temps de reacció",react?fmt(react):'–']];
@@ -1144,19 +1162,25 @@ function morning(){HD.E=Math.round(100-0.4*F);HD.fr=0;HD.avui=[]}
 function night(){const free=Math.max(0,HD.fmax-HD.fr);F=Math.max(0,F-(4+0.1*F)-3*free)}
 function train(k){if(!HD||state==='race'||state==='ready')return;const e=ENT.find(x=>x[0]===k);if(!e)return;
  if(HD.day>4&&HD.wk!=='ent')return;if(HD.fr>=HD.fmax){say("Avui ja has fet les franges. Prem «Dia següent»",'bad');return}if(HD.E<e[2]){say("No et queda prou energia per a aquest entreno",'bad');return}
- const mF=Math.max(0.1,Math.min(1,1-F/110)),mH=0.6+0.5*HD.H/100,mR=HD.avui.includes(k)?0.7:1,top=TOPE[HD.cat]||100,g=[];lastUp=[];
+ const mF=Math.max(0.1,Math.min(1,1-F/110)),mH=(0.6+0.5*HD.H/100)*(motv()?1.1:1),mR=HD.avui.includes(k)?0.7:1,top=TOPE[HD.cat]||100,g=[];lastUp=[];
  [[e[4],1],[e[5],e[6]]].forEach(z=>{if(!z[0])return;const o=Q[z[0]],d=2*z[1]*(1-o/100)*mF*mH*mR;Q[z[0]]=Math.min(top,o+d);const r=Q[z[0]]-o;lastUp.push(z[0]);g.push(r>0.005?`${qN(z[0])} +${n1(r)}`:`${qN(z[0])} ja és al sostre (${top})`)});
- HD.E-=e[2];F=Math.min(100,F+e[3]);HD.fr++;HD.avui.push(k);HD.C=(HD.C||0)+e[3];saveQ();drawQ();
+ HD.E-=e[2];F=Math.min(100,F+e[3]);HD.fr++;HD.avui.push(k);HD.wkT=(HD.wkT||[]).concat(k);if(k!=='est')HD.dLd=1;HD.C=(HD.C||0)+e[3];saveQ();drawQ();
  say(`${e[1]}: ${g.join(' · ')}`+(mF<0.6?' (estàs cansat: millores poc)':mR<1?' (repetit avui: rendeix menys)':''),mF<0.6?'bad':'good')}
 function descansar(){if(!HD||HD.fr>=HD.fmax)return;F=Math.max(0,F-5);HD.E=Math.min(100,HD.E+20);HD.fr++;HD.avui.push('desc');lastUp=[];saveQ();drawQ();say('Descans: +20 d\'energia i −5 de fatiga','good')}
 function nextDay(){if(!HD)return;lastUp=[];OFF=null;
+ if(HD.day<=4){if(!HD.dLd)HD.dR=(HD.dR||0)+1;HD.dLd=0}
  if(HD.day<4){night();HD.day++;morning();saveQ();drawQ();say(`Bon dia! ${DIES[HD.day]}: energia ${HD.E}`);return}
  if(HD.day===4){night();HD.fr=HD.fmax;WK++;HD.day=5;HD.wk='';DLT={};Q9.forEach(x=>{const k=x[0];DLT[k]=Math.round((Q[k]-(HD.wkQ[k]||Q[k]))*10)/10});saveQ();drawQ();lligaBtn();
   say(pend()?`Cap de setmana: ${pend().nm}!`:'Cap de setmana: tria què fas','good');return}
  // cap de setmana → dilluns
  const pc=pend();if(pc){pc.done=true;pc.pv.forEach(x=>{if(!ntr(x)){x.pos=0;x.pts=0;x.dq='salt'}x.done=true});if(!pc.pv.length)pc.salt=true}
  if(HD.wk==='ent')night();HD.wk='';HD.day=0;HD.fmax=3;HD.C=0;HD.wkQ=Object.assign({},Q);
- if(over()){SEA=newSea(SEA.n+1,HD.cat);WK=0;say(`Temporada ${SEA.n}! Els rivals són una mica més forts`,'good')}else say(`Setmana ${WK+1}: a entrenar!`,'good');
+ // humor de la setmana (§7.2) i paga setmanal (§11)
+ const T=HD.wkT||[],cn={};T.forEach(x=>cn[x]=(cn[x]||0)+1);const V=Object.keys(cn).length,rep=Math.max(0,...Object.values(cn));
+ const wH=(V-4)-4*Math.max(0,rep-3)-0.3*Math.max(0,F-50)+Math.min(HD.dR||0,3)+0.25*(70-HD.H),pay=T.length>=6?10:5;
+ HD.H=clH(HD.H+wH);HD.M=(HD.M||0)+pay;HD.wkT=[];HD.dR=0;HD.dLd=0;
+ const ws=` · humor ${wH>=0?'+':''}${Math.round(wH)} (${HST(HD.H)[0]} ${HST(HD.H)[1]}) · 🪙 paga +${pay}`;
+ if(over()){SEA=newSea(SEA.n+1,HD.cat);WK=0;say(`Temporada ${SEA.n}! Els rivals són una mica més forts`+ws,'good')}else say(`Setmana ${WK+1}: a entrenar!`+ws,'good');
  morning();saveQ();drawQ();lligaBtn()}
 function wkDo(w){if(!HD||HD.day<5||HD.wk)return;
  if(w==='ent'){HD.wk='ent';HD.fmax=2;morning();say('Avui entrenes: tens 2 franges','good')}
@@ -1166,11 +1190,11 @@ function drawQ(){$('dHd').textContent=dayHd();
  if(!HD){$('dia').innerHTML='<p>Tria una partida per entrenar.</p>';$('qrows').innerHTML='';$('temp').innerHTML='';return}
  const fc=F<45?'var(--ok)':F<70?'var(--y)':'var(--red)',pc=pend(),nc=nextC(),wke=HD.day>4;
  const top=TOPE[HD.cat]||100;
- const stt=`<div class="dst"><div>Energia del dia <b>${Math.round(HD.E)}</b><div class="bb"><i style="width:${HD.E}%;background:var(--ok)"></i></div></div><div>Fatiga · ${fName()} <b>${Math.round(F)}</b><div class="bb"><i style="width:${F}%;background:${fc}"></i></div></div></div>`;
+ const stt=`<div class="dst"><div>Energia del dia <b>${Math.round(HD.E)}</b><div class="bb"><i style="width:${HD.E}%;background:var(--ok)"></i></div></div><div>Fatiga · ${fName()} <b>${Math.round(F)}</b><div class="bb"><i style="width:${F}%;background:${fc}"></i></div></div></div><div class="frg" style="color:var(--ink)">${HST(HD.H)[0]} Humor: ${HST(HD.H)[1]} (${Math.round(HD.H)})${motv()?' · 🔥 Motivat (+10 %)':''} · 🪙 ${HD.M||0} monedes</div>`;
  let h=stt;
  if(wke&&HD.wk!=='ent'){
   const comp=pc&&pc.pv.some(x=>ntr(x));let cp='';
-  if(pc&&!HD.wk){cp=`<div class="wkh"><b>${pc.imp?'⭐ ':''}${esc(pc.nm)}</b><span>${pc.msg?esc(pc.msg)+' · ':''}${pc.imp?'Competició important · punts ×'+pc.mult:pc.mult<1?'Punts ×0,5: ideal per fer marca':''} · cada intent +${FRACE} de fatiga, fins a ${NT} per prova</span></div>`;
+  if(pc&&!HD.wk){cp=`<div class="wkh"><b>${pc.imp?'⭐ ':''}${esc(pc.nm)}</b><span>${[pc.msg?esc(pc.msg):'',pc.imp?'Competició important · punts ×'+pc.mult:pc.mult<1?'Punts ×0,5: ideal per fer marca':'',`cada intent +${FRACE} de fatiga, fins a ${NT} per prova`].filter(x=>x).join(' · ')}</span></div>`;
    if(pc.ch&&!pc.pv.length)cp+=`<div class="chs wch">${(PCAT[HD.cat]||PCAT.inf).map((x,i)=>`<button data-ch="${i}">${x[1]} ${nomE(x[0]).toLowerCase()}</button>`).join('')}</div>`;
    cp+=pc.pv.map((x,i)=>`<button class="y" data-pv="${i}" ${x.done?'disabled':''}>${x.dist} m ${nomE(x.est).toLowerCase()}<small>${ntr(x)?`${x.pos?x.pos+'è · '+fmt(x.t)+' · '+x.pts+' p':'0 p'}${x.done?'':` · intent ${ntr(x)+1}/${NT}`}`:'Nedar (oficial)'}</small></button>`).join('')}
   else if(!pc)cp=`<button disabled>Aquest cap de setmana no hi ha competició</button>`;
@@ -1357,7 +1381,7 @@ function drawFit(){const el=$('fitBody');
  const st=(n,v,w,c,t,off)=>`<div class="${off?'off':''}"><div class="t"><span>${n}</span><b>${v}</b></div><div class="bb"><i style="width:${w}%;background:${c}"></i></div><small>${t}</small></div>`;
  const b=best(),H=[25,50,100,200,400];
  el.innerHTML=`<div class="fh"><span class="av">${avSVG(PF)}</span><div class="nm"><b>${esc(PF.alias)}</b><span>${CLUB} · ${catN(HD?HD.cat:PF.cat)} · Temporada ${SEA.n} · Setmana ${Math.min(WK+1,NW)}</span></div><button id="fitEd">Editar</button></div>
- <div class="fe">${st('Fatiga',Math.round(F),F,fc,fName())}${HD?st('Energia del dia',Math.round(HD.E),HD.E,'var(--ok)',HD.day>4?'Cap de setmana':DIES[HD.day]):st('Energia del dia','–',0,'var(--ok)','Tria una partida',1)}${st('Humor','–',0,'#4aa3e8','Properament',1)}${st('Monedes','–',0,'var(--y)','Properament',1)}</div>
+ <div class="fe">${st('Fatiga',Math.round(F),F,fc,fName())}${HD?st('Energia del dia',Math.round(HD.E),HD.E,'var(--ok)',HD.day>4?'Cap de setmana':DIES[HD.day]):st('Energia del dia','–',0,'var(--ok)','Tria una partida',1)}${HD?st('Humor',HST(HD.H)[0]+' '+Math.round(HD.H),HD.H,'#4aa3e8',HST(HD.H)[1]+(motv()?' · 🔥 Motivat':'')):st('Humor','–',0,'#4aa3e8','Tria una partida',1)}${HD?st('Monedes','🪙 '+(HD.M||0),Math.min(100,(HD.M||0)/2),'var(--y)','Botiga: properament'):st('Monedes','–',0,'var(--y)','Tria una partida',1)}</div>
  <div class="fc"><h3>Qualitats</h3>${Q9.map(x=>{const v=Q[x[0]]==null?40:Q[x[0]],dl=DLT[x[0]]||0;return `<div class="fq"><span>${x[1]}</span><span class="bb"><i style="width:${v}%"></i></span><span class="n">${Math.round(v)}</span><span class="d" style="color:${dl>0?'var(--ok)':dl<0?'var(--red)':'var(--mut)'}">${dl>0?'+'+dl:dl<0?dl:'·'}</span></div>`}).join('')}
  <p class="nt">De 10 a 100. La columna de la dreta és el canvi de l'última setmana d'entrenament. Força s'entrena al gimnàs i Flexibilitat amb estiraments.</p></div>
  <div class="fc"><h3>Millors marques (piscina 25 m)</h3><table class="fm"><tr><th></th>${H.map(d=>`<th>${d}</th>`).join('')}</tr>${EST.map(e=>`<tr><td><b>${nomE(e)}</b></td>${H.map(d=>DOK[e].includes(d)?`<td class="${b[e+'_'+d]?'':'x'}">${b[e+'_'+d]?fmt(b[e+'_'+d])+(b[e+'_'+d+'~a']?'🛟':''):'–'}</td>`:'<td class="x">·</td>').join('')}</tr>`).join('')}</table>
