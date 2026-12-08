@@ -48,7 +48,7 @@ body.racing .wrap{position:fixed;inset:0;margin:0 auto;height:100vh;height:100dv
 body.racing .wrap>:not(.ar):not(.pau):not(.rot):not(style):not(script){display:none!important}
 body.racing .board{margin-top:0}
 body.racing .msg{min-height:42px;margin:6px 0 2px}
-body.racing .ctl{flex:1;min-height:0;align-content:end}
+body.racing .ctl{flex:1;min-height:0;align-content:end;padding-bottom:var(--bp,0px)}
 body.racing .gauge{margin:-38px 8px 8px;z-index:3;opacity:.95}
 @media (max-height:760px){body.racing .ctl .b{min-height:52px}body.racing .b.hc{width:80px;height:80px}body.racing .msg{min-height:36px;font-size:15px}body.racing .ctl .lab{font-size:12px;line-height:1.2}}
 @media (max-height:620px){body.racing .wrap>div.ar:has(#pool){zoom:.8}body.racing .board .t{font-size:34px}}
@@ -59,7 +59,7 @@ body.racing .gauge{margin:-38px 8px 8px;z-index:3;opacity:.95}
 body:not(.racing) .gj{display:none!important}
 body.racing.rEnd .wrap>.gjx{display:none!important}
 body.racing.rEnd #res{display:block!important;order:1;flex:1;min-height:0;overflow:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-bottom:8px}
-body.racing.rEnd .ctl{order:2;flex:none;min-height:0}
+body.racing.rEnd .ctl{order:2;flex:none;min-height:0;padding-bottom:0}
 body.racing.rEnd .board{border-radius:14px}
 body.racing.rEnd .ctl .b.go{min-height:64px;font-size:20px}
 /* v6.2 TOT EL JOC SENSE DESPLAÇAMENT (Jaime 6/12/2026): cada pantalla ocupa la pantalla sencera, com un joc.
@@ -139,7 +139,7 @@ body[data-pg=set] #res{display:none}
 #dayo b{font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--y)}#dayo small{font-size:15px;color:#ddd}
 #dayB{display:flex;gap:6px}#dayB i{width:40px;height:40px;border-radius:10px;background:#333;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px;transition:background .3s}#dayB i.p{background:#3cb371}#dayB i.c{background:var(--y);color:#111}
 .hc .lk{display:block;margin:6px auto 0;border:0;background:none;color:var(--mut);text-decoration:underline;font-size:14px}
-body[data-pg=mg] #mg{display:flex!important;flex:1;min-height:0;flex-direction:column;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+body[data-pg=mg] #mg{display:flex!important;flex:1;min-height:0;flex-direction:column;gap:8px;padding-bottom:var(--bp,0px);touch-action:none;user-select:none;-webkit-user-select:none}
 .mgh{display:flex;justify-content:space-between;align-items:baseline}.mgh b{font:700 24px/1 "Barlow Condensed",sans-serif}.mgh span{font-size:14px;color:var(--mut);font-weight:600}
 .mgl{position:relative;height:46px;border-radius:10px;background:var(--pool);overflow:hidden;flex:none;border-top:3px dashed #e8e8e8;border-bottom:3px dashed #d93a2b}
 .mgl i{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.25)}
@@ -375,12 +375,13 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Efectes<small>Aigua, xiulet, cansament, públic…</small></span><button class="sw2" id="ajEfx" role="switch" aria-label="Efectes"></button></div>
    <div class="r"><span>Veu «Preparats!»<small>Abans del pit de sortida</small></span><button class="sw2" id="ajVeu" role="switch" aria-label="Veu de sortida"></button></div>
    <div class="r" style="display:block"><span>Quina veu de sortida?<small>Toca'n una per escoltar-la</small></span><div class="chips" id="ajVtp" style="margin-top:6px"><button type="button" data-v="grav">🎙️ Gravada (anglès)</button><button type="button" data-v="mob">📱 Del mòbil (català)</button></div></div>
+   <div class="r" style="display:block"><span>Alçada dels botons<small>On surten els botons de braçada i cama (cursa i entrenos). Més amunt = més còmode i no surts del joc sense voler</small></span><div class="chips" id="ajBp" style="margin-top:6px"><button type="button" data-v="baix">⬇️ Baix</button><button type="button" data-v="mig">↕️ Mig</button><button type="button" data-v="alt">⬆️ Alt</button></div></div>
    <div class="r"><span>Vibració<small>Al mòbil, quan et desqualifiquen</small></span><button class="sw2" id="ajVib" role="switch" aria-label="Vibració"></button></div>
    <div class="r" id="ajFsR"><span>Pantalla completa<small>En començar a nedar, el joc ocupa tota la pantalla</small></span><button class="sw2" id="ajFs" role="switch" aria-label="Pantalla completa"></button></div>
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v7.6</div>
+ <div class="ver">Prototip v7.8</div>
 </section>
 
 <style>
@@ -412,6 +413,15 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 .pf .chs button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);background:var(--y);color:#2a2200}
 .fh .av{width:52px;height:114px;flex:none;margin:-6px 0}
 .fh .av svg{width:100%;height:100%}
+.pf .caps.sm{gap:5px}.pf .caps.sm button{width:32px;height:32px;border-width:2px}
+.pf .chs.sm{gap:5px}.pf .chs.sm button{min-height:34px;padding:0 9px;font-size:13px}
+.pf .pats.sm{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.pf .pats.sm button{padding:3px 0;min-height:0}.pf .pats.sm button span{display:none}.pf .pats.sm button svg{width:100%;max-width:34px;height:auto;aspect-ratio:1}
+.pf .cats.sm{grid-template-columns:repeat(4,minmax(0,1fr))}.pf .cats.sm button{min-height:36px;font-size:13px}
+.pf .pv{font-size:12px;margin:0 0 2px}.pf label small{font-size:11px}
+#perfil .avp{width:104px;height:228px}
+@media (min-height:780px){#perfil .avp{width:128px;height:282px}.pf .caps.sm button{width:36px;height:36px}}
+@media (max-height:700px){#perfil .avp{width:84px;height:184px}.pf label{margin:5px 0 2px}.pf .caps.sm button{width:28px;height:28px}}
+@media (max-height:620px){#perfil .avp{width:70px;height:154px}.pf .chs.sm button{min-height:30px;padding:0 7px;font-size:12px}.pf .cats.sm button{min-height:32px;font-size:11.5px;padding:2px}#perfil .caps.sm button{width:26px;height:26px}}
 .pf .pats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .pf .pats button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;min-height:44px;color:inherit}
 .pf .pats button svg{width:34px;height:34px}
@@ -906,58 +916,57 @@ function randAlias(){const a=['Dofí','Tauró','Llampec','Foca','Orca','Coet','O
 function drawPF(){const el=$('perfil');const ed=!(PF&&!pfEdit);el.classList.toggle('ed',ed);if(document.body.dataset.scr==='joc')setPg(ed?'pf':document.body.dataset.pg==='pf'?'set':document.body.dataset.pg||'set');
  if(PF&&!pfEdit){el.innerHTML=`<div class="row"><span class="capd">${capSVG(PF)}</span><div class="who"><b>${esc(PF.alias)}</b><span>${esc(PF.club)} · ${catN(PF.cat)}</span></div><button class="lnk" id="pfE">Editar perfil</button></div>`;
   $('pfE').onclick=()=>{if(state==='race'||state==='ready')return;pfEdit=true;drawPF()};return}
- const cur=avDef(PF?Object.assign({},PF,{mat:(PF.mat||[]).slice()}):{alias:'',cap:COLS[0][0],cap2:COLS[1][0],pat:'ratlla',cat:'pbj'});
- const sw=(id,k)=>`<div class="caps" id="${id}">${COLS.map(c=>`<button type="button" data-k="${c[0]}" style="background:${c[0]}" aria-label="${c[1]}" title="${c[1]}" aria-pressed="${c[0]===cur[k]}"></button>`).join('')}</div>`;
+ const cur=avDef(PF?Object.assign({},PF,{mat:(PF.mat||[]).slice()}):{alias:'',cap:COLS[0][0],cap2:COLS[1][0],pat:'ratlla',cat:'pbj'});if(!cur.est)cur.est='lliure';
+ const sw=(id,k)=>`<div class="caps sm" id="${id}">${COLS.map(c=>`<button type="button" data-k="${c[0]}" style="background:${c[0]}" aria-label="${c[1]}" title="${c[1]}" aria-pressed="${c[0]===cur[k]}"></button>`).join('')}</div>`;
+ // v7.8 (Jaime 8/12/2026): menys pantalles. 1 Qui ets · 2 Gorro (colors + disseny) · 3 Banyador (colors + disseny) · 4 Ulleres, material i categoria
  el.innerHTML=`<div class="pst" data-s="1"><h2>${pfNew>=0?`Nou nedador · partida ${pfNew+1}`:PF?'Edita el teu perfil':'Crea el teu nedador'}</h2>
-<p>Els altres només veuran el teu <b>àlies</b> i el teu <b>club</b>. No hi posis el teu nom real, ni cognoms, ni dades personals.</p>
+<p class="pv">Els altres només veuran el teu <b>àlies</b> i el <b>club</b>. Res de noms reals ni dades personals.</p>
 <label for="pfA">Àlies (3–16 lletres o números)</label>
-<div class="al"><input id="pfA" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(cur.alias)}" placeholder="p. ex. Dofí Groc 27"><button class="lnk" id="pfR" type="button">🎲 Un a l'atzar</button></div>
-</div><div class="pst" data-s="2"><h2>El teu nedador</h2><div class="avrow"><div class="avp"></div><div class="avo">
+<div class="al"><input id="pfA" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(cur.alias)}" placeholder="p. ex. Dofí Groc 27"><button class="lnk" id="pfR" type="button">🎲</button></div>
+<div class="avrow"><div class="avp"></div><div class="avo">
 <label>Figura</label><div class="chs" id="pfF"><button type="button" data-f="noi">Nedador</button><button type="button" data-f="noia">Nedadora</button></div>
-<label>Color de pell</label><div class="caps" id="pfSk">${PELLS.map((c,i)=>`<button type="button" data-k="${c}" style="background:${c}" aria-label="To de pell ${i+1}"></button>`).join('')}</div>
+<label>Color de pell</label><div class="caps sm" id="pfSk">${PELLS.map((c,i)=>`<button type="button" data-k="${c}" style="background:${c}" aria-label="To de pell ${i+1}"></button>`).join('')}</div>
+<label>Estil preferit</label><div class="chs sm" id="pfE">${EST.map(e=>`<button type="button" data-e="${e}">${nomE(e)}</button>`).join('')}</div>
 </div></div>
-</div><div class="pst" data-s="3"><label>El teu gorro</label><div class="avrow"><div class="avp"></div><div class="avo">
-<label>Color del gorro</label>${sw('pfC1','cap')}
-<label>Color dels detalls</label>${sw('pfC2','cap2')}
+</div><div class="pst" data-s="2"><h2>El teu gorro</h2><div class="avrow"><div class="avp"></div><div class="avo">
+<label>Color</label>${sw('pfC1','cap')}
+<label>Detalls</label>${sw('pfC2','cap2')}
+</div></div><label>Disseny</label><div class="pats sm" id="pfP"></div>
+</div><div class="pst" data-s="3"><h2>El teu banyador</h2><div class="avrow"><div class="avp"></div><div class="avo">
+<label>Color</label>${sw('pfS1','sw')}
+<label>Detalls</label>${sw('pfS2','sw2')}
+</div></div><label>Disseny</label><div class="pats sm" id="pfSP"></div>
+</div><div class="pst" data-s="4"><h2>Últims detalls</h2><div class="avrow"><div class="avp"></div><div class="avo">
+<label>Ulleres</label><div class="caps sm" id="pfG">${GOGS.map(g=>`<button type="button" data-k="${g[0]}" style="background:${g[0]}" aria-label="${g[1]}" title="${g[1]}"></button>`).join('')}</div>
+<label>Material a la foto</label><div class="chs sm" id="pfM">${MATS.map(m=>`<button type="button" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>
+<label>Club</label><div class="club"><b>${CLUB}</b></div>
 </div></div>
-</div><div class="pst" data-s="4"><label>Disseny del gorro</label><div class="pats" id="pfP"></div>
-</div><div class="pst" data-s="5"><label>El teu banyador</label><div class="avrow"><div class="avp"></div><div class="avo">
-<label>Color del banyador</label>${sw('pfS1','sw')}
-<label>Color dels detalls</label>${sw('pfS2','sw2')}
-</div></div>
-</div><div class="pst" data-s="6"><label>Disseny del banyador</label><div class="pats" id="pfSP"></div>
-</div><div class="pst" data-s="7"><label>Ulleres i material</label><div class="avrow"><div class="avp"></div><div class="avo">
-<label>Ulleres</label><div class="caps" id="pfG">${GOGS.map(g=>`<button type="button" data-k="${g[0]}" style="background:${g[0]}" aria-label="${g[1]}" title="${g[1]}"></button>`).join('')}</div>
-<label>Material a la foto</label><div class="chs" id="pfM">${MATS.map(m=>`<button type="button" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>
-<p style="margin-top:6px">De moment el pots provar a la foto. Més endavant es comprarà amb monedes.</p>
-</div></div>
-</div><div class="pst" data-s="8"><label>Categoria preferida (per a Individual)</label>
-<div class="cats" id="pfK">${CATS.map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===cur.cat}">${c[1]}<small>${c[2]}</small></button>`).join('')}</div>
-<p style="margin-top:4px">És la categoria que sortirà marcada a Individual. És del joc, no cal que sigui la teva edat real. Al Mode història tothom comença a Prebenjamí i va pujant.</p>
-<label>Club</label>
-<div class="club"><b>${CLUB}</b><span>fix, no es pot canviar</span></div>
+<label>Categoria a Individual <small>(al Mode història tothom comença a Prebenjamí)</small></label>
+<div class="cats sm" id="pfK">${CATS.map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===cur.cat}">${c[1]}</button>`).join('')}</div>
 </div><div class="err" id="pfErr" aria-live="polite"></div><div class="pnav"><button class="lnk" id="pfB" type="button"></button><span id="pfN"></span><button class="ok" id="pfOk" type="button"></button></div>`;
  $('pfR').onclick=()=>{$('pfA').value=randAlias()};
  const upd=()=>{el.querySelectorAll('.avp').forEach(x=>x.innerHTML=avSVG(cur));
   [['pfC1','cap'],['pfC2','cap2'],['pfS1','sw'],['pfS2','sw2'],['pfSk','skin'],['pfG','gog']].forEach(z=>$(z[0]).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur[z[1]])));
   $('pfF').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===cur.fig));
   $('pfM').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',cur.mat.includes(b.dataset.m)));
-  $('pfP').innerHTML=PATS.map(q=>`<button type="button" data-p="${q[0]}" aria-pressed="${q[0]===cur.pat}">${capSVG({cap:cur.cap,cap2:cur.cap2,pat:q[0]})}<span>${q[1]}</span></button>`).join('');
+  $('pfE').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===cur.est));
+  $('pfP').innerHTML=PATS.map(q=>`<button type="button" data-p="${q[0]}" aria-pressed="${q[0]===cur.pat}" title="${q[1]}">${capSVG({cap:cur.cap,cap2:cur.cap2,pat:q[0]})}<span>${q[1]}</span></button>`).join('');
   $('pfP').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.pat=b.dataset.p;upd()});
   $('pfSP').innerHTML=PATS.map(q=>`<button type="button" data-p="${q[0]}" aria-pressed="${q[0]===cur.spat}">${capSVG({cap:cur.sw,cap2:cur.sw2,pat:q[0]})}<span>${q[1]}</span></button>`).join('');
   $('pfSP').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.spat=b.dataset.p;upd()})};
  [['pfC1','cap'],['pfC2','cap2'],['pfS1','sw'],['pfS2','sw2'],['pfSk','skin'],['pfG','gog']].forEach(z=>$(z[0]).querySelectorAll('button').forEach(b=>b.onclick=()=>{cur[z[1]]=b.dataset.k;upd()}));
  $('pfF').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.fig=b.dataset.f;upd()});
+ $('pfE').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.est=b.dataset.e;upd()});
  $('pfM').querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;cur.mat=cur.mat.includes(m)?cur.mat.filter(x=>x!==m):cur.mat.concat(m);upd()});
  $('pfK').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur.cat=b.dataset.c;$('pfK').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  upd();
- let ps=1;const NS=8,go=n=>{ps=n;el.querySelectorAll('.pst').forEach(x=>x.hidden=+x.dataset.s!==ps);$('pfN').textContent=ps+' / '+NS;$('pfB').textContent=ps>1?'← Enrere':PF?'Cancel·lar':'← Menú';$('pfOk').textContent=ps<NS?'Següent →':'Desar perfil';$('pfErr').textContent=''};go(1);
+ let ps=1;const NS=4,go=n=>{ps=n;el.querySelectorAll('.pst').forEach(x=>x.hidden=+x.dataset.s!==ps);$('pfN').textContent=ps+' / '+NS;$('pfB').textContent=ps>1?'← Enrere':PF?'Cancel·lar':'← Menú';$('pfOk').textContent=ps<NS?'Següent →':'Desar perfil';$('pfErr').textContent=''};go(1);
  $('pfB').onclick=()=>{if(ps>1)go(ps-1);else if(pfNew>=0){pfNew=-1;pfEdit=false;setPg('slot')}else if(PF){pfEdit=false;drawPF();reset()}else goScr('menu')};
  $('pfA').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('pfOk').click()}};
  $('pfOk').onclick=()=>{const a=$('pfA').value.trim().replace(/\s+/g,' ');
   if(!ALIAS_RE.test(a)){go(1);$('pfErr').textContent="L'àlies ha de tenir de 3 a 16 caràcters: lletres, números, espais, - o _.";return}
   if(ps<NS){go(ps+1);return}
-  PF={alias:a,cap:cur.cap,cap2:cur.cap2,pat:cur.pat,cat:cur.cat,club:CLUB,fig:cur.fig,skin:cur.skin,sw:cur.sw,sw2:cur.sw2,spat:cur.spat,gog:cur.gog,mat:cur.mat};savePF();pfSaved();pfEdit=false;drawPF();drawPool();reset();say(`Hola, ${a}! Ja pots nedar`,'good')};
+  PF={alias:a,cap:cur.cap,cap2:cur.cap2,pat:cur.pat,cat:cur.cat,club:CLUB,fig:cur.fig,skin:cur.skin,sw:cur.sw,sw2:cur.sw2,spat:cur.spat,gog:cur.gog,mat:cur.mat,est:cur.est||'lliure'};savePF();if(state!=='race'&&state!=='ready'&&EST.includes(PF.est))setEst(PF.est);pfSaved();pfEdit=false;drawPF();drawPool();reset();say(`Hola, ${a}! Ja pots nedar`,'good')};
 }
 let est='lliure',ce='lliure',S=ST[ce],dist=50,niv='Igual';
 // ce = estil que es neda ara (a estils canvia cada quart de prova)
@@ -1688,7 +1697,10 @@ let AJ={so:true,vol:70,vib:true,mus:true,efx:true,veu:true,vtp:'grav',dif:'n',aj
 $('ajOk').onclick=()=>{$('ajP').hidden=true;drawDif();reset()};
 try{Object.assign(AJ,JSON.parse(localStorage.getItem('cnnAjustos')||'{}'))}catch(e){}
 function saveAJ(){try{localStorage.setItem('cnnAjustos',JSON.stringify(AJ))}catch(e){}}
-function drawAJ(){document.querySelectorAll('#ajVtp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===AJ.vtp);b.disabled=!AJ.so||!AJ.veu});$('ajFs').setAttribute('aria-checked',AJ.fs);$('ajFsR').hidden=!FSOK;$('ajSo').setAttribute('aria-checked',AJ.so);['Mus','Efx','Veu'].forEach(k=>{const b=$('aj'+k);b.setAttribute('aria-checked',AJ[k.toLowerCase()]);b.disabled=!AJ.so});sndVol();sndMusic();$('ajVib').setAttribute('aria-checked',AJ.vib);$('ajVol').value=AJ.vol;$('ajVol').disabled=!AJ.so;$('ajVolT').textContent=AJ.so?AJ.vol+' %':'So apagat'}
+// v7.7 (Jaime 8/12/2026): alçada dels botons (per defecte Mig)
+const BPV={baix:'0px',mig:'min(11vh,80px)',alt:'min(22vh,160px)'};
+function bpSet(){document.body.style.setProperty('--bp',BPV[AJ.bp||'mig']||BPV.mig)}
+function drawAJ(){bpSet();document.querySelectorAll('#ajBp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(AJ.bp||'mig')));document.querySelectorAll('#ajVtp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===AJ.vtp);b.disabled=!AJ.so||!AJ.veu});$('ajFs').setAttribute('aria-checked',AJ.fs);$('ajFsR').hidden=!FSOK;$('ajSo').setAttribute('aria-checked',AJ.so);['Mus','Efx','Veu'].forEach(k=>{const b=$('aj'+k);b.setAttribute('aria-checked',AJ[k.toLowerCase()]);b.disabled=!AJ.so});sndVol();sndMusic();$('ajVib').setAttribute('aria-checked',AJ.vib);$('ajVol').value=AJ.vol;$('ajVol').disabled=!AJ.so;$('ajVolT').textContent=AJ.so?AJ.vol+' %':'So apagat'}
 // PANTALLA COMPLETA I APP (v5.6). A l'iPhone no hi ha API: cal «Afegir a la pantalla d'inici».
 const FSOK=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
 const STANDALONE=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
@@ -1708,6 +1720,7 @@ $('ajSo').onclick=()=>{AJ.so=!AJ.so;saveAJ();drawAJ()};
 $('ajVib').onclick=()=>{AJ.vib=!AJ.vib;saveAJ();drawAJ();if(AJ.vib)try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}};
 $('ajVol').oninput=()=>{AJ.vol=+$('ajVol').value;saveAJ();drawAJ()};
 ['Mus','Efx','Veu'].forEach(k=>$('aj'+k).onclick=()=>{const q=k.toLowerCase();AJ[q]=!AJ[q];saveAJ();drawAJ()});
+document.querySelectorAll('#ajBp button').forEach(b=>b.onclick=()=>{AJ.bp=b.dataset.v;saveAJ();drawAJ()});bpSet();
 document.querySelectorAll('#ajVtp button').forEach(b=>b.onclick=()=>{AJ.vtp=b.dataset.v;saveAJ();drawAJ();sndUnlock();sndStop();sndVoice()});
 $('ajProva').onclick=()=>{sndUnlock();if(AJ.efx)SFX.whistle(.5);setTimeout(()=>sndVoice(()=>{setTimeout(()=>{beep(990,.18);setTimeout(()=>sfx('splash'),500)},700)}),AJ.efx?650:0)};
 // SONS (v5.6, Jaime 5/12/2026). Tot es genera aquí amb Web Audio: no hi ha cap fitxer de so ni drets d'autor.
@@ -1915,7 +1928,7 @@ let regI=0;
  $('regA').onclick=()=>regGo(regI-1);$('regS').onclick=()=>{if(regI>=REGS.length-1){setPg('set');reset()}else regGo(regI+1)}}
 function regGo(i){regI=Math.max(0,Math.min(REGS.length-1,i));$('regC').innerHTML=REGS[regI];$('regN').textContent=(regI+1)+' / '+REGS.length;$('regA').disabled=regI===0;$('regA').style.visibility=regI?'visible':'hidden';$('regS').textContent=regI>=REGS.length-1?'Entesos!':'Següent →'}
 $('bReg').onclick=()=>{if(state==='race'||state==='ready')return;setPg('reg')};
-loadPF();drawPF();loadQ();drawQ();drawChips();drawPool();lligaBtn();reset();loop();goScr('menu');
+loadPF();if(PF&&PF.est&&EST.includes(PF.est))setEst(PF.est);drawPF();loadQ();drawQ();drawChips();drawPool();lligaBtn();reset();loop();goScr('menu');
 // PORTADA A PANTALLA COMPLETA (v6.1): es tanca en tocar (i activa pantalla completa i so) o sola als 4 s
 (()=>{const sp=$('splash');if(!sp)return;let done=false;
  const tanca=tap=>{if(done)return;done=true;if(tap){try{fsOn()}catch(e){}try{sndUnlock()}catch(e){}}sp.classList.add('out');setTimeout(()=>sp.remove(),500)};
