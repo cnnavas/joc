@@ -249,8 +249,27 @@ button{font:inherit;color:inherit;touch-action:manipulation;user-select:none;-we
 .pb.soon,.ib.soon{position:relative;opacity:.55;filter:grayscale(.6)}
 .pb.soon::after,.ib.soon::after{content:'Aviat!';position:absolute;top:-8px;right:-6px;background:#e0312b;color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:10px;transform:rotate(8deg)}
 </style>
+<style>
+#qrGate{display:none}
+html.qrbloq body>*{display:none!important}
+html.qrbloq body>#qrGate{display:flex!important;position:fixed;inset:0;z-index:100000;background:#0d0d0d;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;font-family:system-ui,sans-serif}
+#qrGate img{width:min(78vw,340px);border-radius:16px;border:4px solid #ffd200}
+#qrGate h2{color:#ffd200;font-size:26px;font-weight:900;margin:0}
+#qrGate p{font-size:17px;line-height:1.35;margin:0;max-width:340px}
+#qrGate .ico{font-size:54px;line-height:1}
+</style>
+<script>
+(function(){var K='eix',ok=false;
+ try{var u=new URL(location.href);
+  if(u.searchParams.get('qr')===K){sessionStorage.setItem('cnnDemoQR','1');u.searchParams.delete('qr');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+  ok=sessionStorage.getItem('cnnDemoQR')==='1'}catch(e){ok=/[?&]qr=/.test(location.search)&&location.search.indexOf('qr='+K)>=0}
+ if(!ok){document.documentElement.classList.add('qrbloq');
+  ['keydown','keyup','pointerdown','touchstart','mousedown','click'].forEach(function(t){window.addEventListener(t,function(e){e.stopImmediatePropagation()},true)})}
+})();
+</script>
 </head>
 <body>
+<div id="qrGate"><img src="portada.webp" alt="Navàs Swim Pro" onerror="this.remove()"><div class="ico">📱</div><h2>Escaneja el codi QR</h2><p>Per jugar a la demo, escaneja el codi QR del cartell de la recepció de l'Eix amb la càmera del mòbil.</p><p style="color:#bbb;font-size:14px">Cada vegada que tanquis el joc, l'hauràs de tornar a escanejar.</p></div>
 <!-- PORTADA A PANTALLA COMPLETA (v6.1, Jaime 6/12/2026): es veu en carregar; toca o espera i passa al menú -->
 <style>
 #splash{position:fixed;inset:0;z-index:9999;background:#06111c;display:flex;align-items:flex-end;justify-content:center;transition:opacity .45s ease}
@@ -351,14 +370,29 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <button class="pb k" data-go="his"><span>⭐</span>Història</button>
   </div>
  </div>
- <div id="iMul" class="ipan" hidden>
-  <button class="back" data-go="menu">← Tornar</button>
-  <h2>Multijugador</h2>
-  <p>Per jugar amb els companys del club cal connectar el joc amb la base de dades del club. Ho farem en una propera fase.</p>
-  <button class="mb" disabled><span class="pr">Properament</span>1 contra 1<small>Neda contra el fantasma d'un company (la seva millor cursa).</small></button>
-  <button class="mb" disabled><span class="pr">Properament</span>Relleus<small>4×50: tu i tres companys, amb el relleu ben fet.</small></button>
-  <button class="mb" disabled><span class="pr">Properament</span>Rànquing del club<small>Les millors marques de cada prova, només amb àlies.</small></button>
- </div>
+ <div id="iMul" class="ipan" hidden></div>
+<style>
+/* v7.9 ONLINE FASE 1: panell Multi i rànquing del club */
+#iMul .ost{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:15px}
+#iMul .ost .capd,#iMul .ost .ic{width:36px;height:36px;flex:none;font-size:28px;line-height:36px;text-align:center}
+#iMul .ost b{display:block;font-size:17px}#iMul .ost small{color:var(--mut)}
+#iMul .oin{display:flex;gap:8px;margin-bottom:10px}
+#iMul .oin input{flex:1;min-width:0;font:700 24px/1 "Barlow Condensed",sans-serif;letter-spacing:3px;text-transform:uppercase;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+#iMul .oin button,#iMul .obt{border:0;border-radius:12px;background:var(--y);color:#2a2200;font-weight:800;font-size:17px;padding:0 18px;min-height:48px}
+#iMul .otx{font-size:14px;color:var(--mut);margin:0 0 8px}
+#iMul .oer{color:var(--red);font-weight:600;font-size:14px;margin:0 0 8px}
+#iMul .onota{font-size:12px;color:var(--mut);margin:auto 0 16px;text-align:center}
+#iMul .rk{flex:1;min-height:0;display:flex;flex-direction:column}
+#iMul .rk .chips{margin-bottom:5px}#iMul .rk .chips button{min-height:36px;font-size:13px;padding:3px 1px}
+#iMul .rk .rkc{grid-auto-flow:row;grid-template-columns:48px 1fr 48px}#iMul .rk .rkc button{font-size:16px}
+#iMul .rkl{flex:1;min-height:0;overflow:hidden;margin-top:4px}
+#iMul .rkr{display:grid;grid-template-columns:28px 26px 1fr auto;align-items:center;gap:8px;height:36px;margin-bottom:2px;padding:0 10px;border-radius:10px;font-size:17px}
+#iMul .rkr:nth-child(odd){background:var(--card)}#iMul .rkr.me{background:var(--y);color:#2a2200;font-weight:700}
+#iMul .rkr .n{font-weight:800;text-align:right}#iMul .rkr .t{font-variant-numeric:tabular-nums;font-weight:700}
+#iMul .rkr .a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#iMul .rkr .capd{width:26px;height:26px}
+#iMul .rkx{text-align:center;color:var(--mut);font-size:13px;line-height:14px;height:14px;margin-bottom:2px}
+#iMul .rke{color:var(--mut);text-align:center;padding:24px 8px;font-size:15px}
+</style>
  <div id="iFit" class="ipan" hidden>
   <button class="back" data-go="menu">← Tornar</button>
   <h2>La meva fitxa</h2>
@@ -371,7 +405,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
   <div class="aj">
    <div class="r"><span>So<small>Interruptor general de tot el so</small></span><button class="sw2" id="ajSo" role="switch" aria-label="So"></button></div>
    <div class="r"><span>Volum<small id="ajVolT"></small></span><input type="range" id="ajVol" min="0" max="100" step="5" aria-label="Volum"></div>
-   <div class="r"><span>Música<small>Música de fons (més fluixa durant la cursa)</small></span><button class="sw2" id="ajMus" role="switch" aria-label="Música"></button></div>
+   <div class="r"><span>Música<small>Més fluixa durant la cursa</small></span><div class="chips" id="ajMtp" style="flex:1;max-width:190px;margin:0"><button type="button" data-v="can" style="min-height:36px;font-size:13px">🎵 Cançó</button><button type="button" data-v="gen" style="min-height:36px;font-size:13px">🎹 Del joc</button></div><button class="sw2" id="ajMus" role="switch" aria-label="Música"></button></div>
    <div class="r"><span>Efectes<small>Aigua, xiulet, cansament, públic…</small></span><button class="sw2" id="ajEfx" role="switch" aria-label="Efectes"></button></div>
    <div class="r"><span>Veu «Preparats!»<small>Abans del pit de sortida</small></span><button class="sw2" id="ajVeu" role="switch" aria-label="Veu de sortida"></button></div>
    <div class="r" style="display:block"><span>Quina veu de sortida?<small>Toca'n una per escoltar-la</small></span><div class="chips" id="ajVtp" style="margin-top:6px"><button type="button" data-v="grav">🎙️ Gravada (anglès)</button><button type="button" data-v="mob">📱 Del mòbil (català)</button></div></div>
@@ -381,7 +415,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v7.8</div>
+ <div class="ver">Prototip v8.0</div>
 </section>
 
 <style>
@@ -1196,7 +1230,7 @@ function wallAct(tp){
  const wh=(tp==='hE'||tp==='hD')&&tp[1]===lastSide,tq=tQ(wd);
  t+=wd/Math.max(v,.8)+tq.pen+(wh?.3:0);d=dist;fin=t;splits.push(t);state='end';beep(880,.25);if(tq.p&&!wh){flash('Arribada perfect!');perf++}
  const pos=1+bots.filter(b=>b&&b.T<t).length;
- const rec=saveBest(t);sfx('tap');sfx('cheer',pos<=3?1:.6);if(pos===1)sfx('fanfare');if(rec)sfx('rec');const op=offEnd(pos,rec);say((pos===1?'Primer lloc!':`Has quedat ${pos}è`)+(rec?' · rècord personal!':'')+(op?` · ${op}`:'')+(wh?" · has tocat amb la mà de l'última braçada: l'altra arribava abans":tq.pen?' · arribada massa enganxada a la paret':''),pos<=3||rec?'good':'');result(rec);ctl();
+ const rec=saveBest(t);onMark(t);sfx('tap');sfx('cheer',pos<=3?1:.6);if(pos===1)sfx('fanfare');if(rec)sfx('rec');const op=offEnd(pos,rec);say((pos===1?'Primer lloc!':`Has quedat ${pos}è`)+(rec?' · rècord personal!':'')+(op?` · ${op}`:'')+(wh?" · has tocat amb la mà de l'última braçada: l'altra arribava abans":tq.pen?' · arribada massa enganxada a la paret':''),pos<=3||rec?'good':'');result(rec);ctl();
 }
 
 function offEnd(pos,rec){if(!OFF)return'';const c=SEA.cal.find(x=>x.w===OFF.w),pv=offPv();OFF=null;if(!c||c.done||!pv||pv.done)return'';
@@ -1218,6 +1252,7 @@ function result(rec){
  splits.forEach((s,i)=>{if(i<splits.length-1||dqR)rows.push([`Parcial ${(i+1)*25} m`,fmt(s)])});
  subM.forEach((m,i)=>rows.push([i?`Subaquàtic viratge ${i}`:'Subaquàtic sortida',m.toFixed(1).replace('.',',')+' m']));
  rows.push(["Perfects",String(perf)]);rows.push(["Dificultat",DIFS.find(x=>x[0]===DIF())[1]+(ajU?' · 🛟 amb ajudes':'')]);rows.push(["Millor marca",b?fmt(b)+(best()[BK()+'~a']?' 🛟':''):'–']);
+ if(ONLINE&&!dqR&&ON.mk)rows.push(["Rànquing del club",{aj:'🛟 Amb ajudes no hi entra',no:'No millores la teva marca',up:ONL.ok?'📤 Nova marca al rànquing!':'📤 Entra a Multi per pujar-la'}[ON.mk]]);
  const cls=bots.map((bt,i)=>bt?{n:bt.n,l:i+1,T:bt.T}:{n:esc(myName()+' · '+myClub()),l:i+1,T:dqR?Infinity:fin,me:1}).sort((a,b)=>a.T-b.T);
  const fi=`<h3>Classificació final</h3><table>${cls.map((c,i)=>`<tr class="${c.me?'me':''}"><td>${c.T===Infinity?'–':i+1}. ${c.n} <span style="color:var(--mut)">(calle ${c.l})</span></td><td class="num">${c.T===Infinity?(dqR==='aband'?'Aband.':'Desq.'):fmt(c.T)}</td></tr>`).join('')}</table>`;
  $('res').innerHTML=`<div class="res">${dqR?`<h2 class="dq">${dqR==='aband'?'Abandonat':'Desqualificat'}</h2><p style="margin:0 0 10px">${RULE[dqR]()}</p>`:`<h2>${fmt(fin)}${rec?' · rècord!':''}</h2>`}<table>${rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</table>${fi}</div>`;
@@ -1693,14 +1728,14 @@ $('bLliga').onclick=()=>{if(state==='race'||state==='ready'||OFF)return;const c=
  dist=x.dist;setEst(x.est);drawChips();reset();say(`Amistós per preparar ${c.nm}: ${dist} m ${nomE(est).toLowerCase()}. Les proves oficials es neden el cap de setmana, des d'Entrenar.`)};
 // PANTALLA D'INICI I AJUSTOS (v5.2). NOM: nom provisional del joc, fàcil de canviar aquí.
 const NOM='Navàs <b>Swim Pro</b>';
-let AJ={so:true,vol:70,vib:true,mus:true,efx:true,veu:true,vtp:'grav',dif:'n',aj:{},fs:matchMedia('(pointer:coarse)').matches};
+let AJ={so:true,vol:70,vib:true,mus:true,efx:true,veu:true,vtp:'grav',mtp:'can',dif:'n',aj:{},fs:matchMedia('(pointer:coarse)').matches};
 $('ajOk').onclick=()=>{$('ajP').hidden=true;drawDif();reset()};
 try{Object.assign(AJ,JSON.parse(localStorage.getItem('cnnAjustos')||'{}'))}catch(e){}
 function saveAJ(){try{localStorage.setItem('cnnAjustos',JSON.stringify(AJ))}catch(e){}}
 // v7.7 (Jaime 8/12/2026): alçada dels botons (per defecte Mig)
 const BPV={baix:'0px',mig:'min(11vh,80px)',alt:'min(22vh,160px)'};
 function bpSet(){document.body.style.setProperty('--bp',BPV[AJ.bp||'mig']||BPV.mig)}
-function drawAJ(){bpSet();document.querySelectorAll('#ajBp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(AJ.bp||'mig')));document.querySelectorAll('#ajVtp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===AJ.vtp);b.disabled=!AJ.so||!AJ.veu});$('ajFs').setAttribute('aria-checked',AJ.fs);$('ajFsR').hidden=!FSOK;$('ajSo').setAttribute('aria-checked',AJ.so);['Mus','Efx','Veu'].forEach(k=>{const b=$('aj'+k);b.setAttribute('aria-checked',AJ[k.toLowerCase()]);b.disabled=!AJ.so});sndVol();sndMusic();$('ajVib').setAttribute('aria-checked',AJ.vib);$('ajVol').value=AJ.vol;$('ajVol').disabled=!AJ.so;$('ajVolT').textContent=AJ.so?AJ.vol+' %':'So apagat'}
+function drawAJ(){bpSet();document.querySelectorAll('#ajBp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(AJ.bp||'mig')));document.querySelectorAll('#ajVtp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===AJ.vtp);b.disabled=!AJ.so||!AJ.veu});$('ajMtp').style.display=(SND&&SND.mHas)?'':'none';document.querySelectorAll('#ajMtp button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===(AJ.mtp||'can'));b.disabled=!AJ.so||!AJ.mus});$('ajFs').setAttribute('aria-checked',AJ.fs);$('ajFsR').hidden=!FSOK;$('ajSo').setAttribute('aria-checked',AJ.so);['Mus','Efx','Veu'].forEach(k=>{const b=$('aj'+k);b.setAttribute('aria-checked',AJ[k.toLowerCase()]);b.disabled=!AJ.so});sndVol();sndMusic();$('ajVib').setAttribute('aria-checked',AJ.vib);$('ajVol').value=AJ.vol;$('ajVol').disabled=!AJ.so;$('ajVolT').textContent=AJ.so?AJ.vol+' %':'So apagat'}
 // PANTALLA COMPLETA I APP (v5.6). A l'iPhone no hi ha API: cal «Afegir a la pantalla d'inici».
 const FSOK=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
 const STANDALONE=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
@@ -1722,10 +1757,11 @@ $('ajVol').oninput=()=>{AJ.vol=+$('ajVol').value;saveAJ();drawAJ()};
 ['Mus','Efx','Veu'].forEach(k=>$('aj'+k).onclick=()=>{const q=k.toLowerCase();AJ[q]=!AJ[q];saveAJ();drawAJ()});
 document.querySelectorAll('#ajBp button').forEach(b=>b.onclick=()=>{AJ.bp=b.dataset.v;saveAJ();drawAJ()});bpSet();
 document.querySelectorAll('#ajVtp button').forEach(b=>b.onclick=()=>{AJ.vtp=b.dataset.v;saveAJ();drawAJ();sndUnlock();sndStop();sndVoice()});
+document.querySelectorAll('#ajMtp button').forEach(b=>b.onclick=()=>{AJ.mtp=b.dataset.v;saveAJ();sndUnlock();drawAJ()});
 $('ajProva').onclick=()=>{sndUnlock();if(AJ.efx)SFX.whistle(.5);setTimeout(()=>sndVoice(()=>{setTimeout(()=>{beep(990,.18);setTimeout(()=>sfx('splash'),500)},700)}),AJ.efx?650:0)};
 // SONS (v5.6, Jaime 5/12/2026). Tot es genera aquí amb Web Audio: no hi ha cap fitxer de so ni drets d'autor.
-// Opcional: si poses «preparats.mp3» (la veu de sortida), «aigua.mp3» (soroll d'aigua en bucle) o «musica.mp3» al costat de l'index.html, el joc els fa servir.
-var SND={wa:null,waLp:null,waSrc:null,waBuf:null,waRaw:null,waLv:-1,ok:false,m:null,fx:null,mu:null,nz:null,cr:null,mLv:-1,crLv:-1,next:0,step:0,iv:null,pantAt:0,tok:0,veu:null,musF:null,musEl:null,ttsOk:false};
+// Opcional: si poses «preparats.mp3» (la veu de sortida), «aigua.mp3» (soroll d'aigua en bucle) o «musica.mp3» (música de fons, es pot triar a Ajustos) al costat de l'index.html, el joc els fa servir.
+var SND={wa:null,waLp:null,waSrc:null,waBuf:null,waRaw:null,waLv:-1,ok:false,m:null,fx:null,mu:null,nz:null,cr:null,mLv:-1,crLv:-1,next:0,step:0,iv:null,pantAt:0,tok:0,veu:null,musF:null,musEl:null,mHas:false,mRaw:null,mBuf:null,mSrc:null,ttsOk:false};
 function sndAC(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac}
 function sndInit(){if(SND.ok||!sndAC())return;SND.ok=true;
  const cp=ac.createDynamicsCompressor();cp.connect(ac.destination);
@@ -1753,8 +1789,15 @@ sndFile('preparats.mp3',a=>SND.veu=a);
 try{fetch('aigua.mp3').then(r=>r.ok?r.arrayBuffer():null).then(x=>{if(x){SND.waRaw=x;sndWaFile()}}).catch(()=>{})}catch(e){}
 function sndWaFile(){if(!SND.ok||!SND.waRaw||SND.waBuf)return;const x=SND.waRaw;SND.waRaw=null;
  try{ac.decodeAudioData(x,bf=>{SND.waBuf=bf;try{SND.waSrc&&SND.waSrc.stop()}catch(e){}const s=ac.createBufferSource();s.buffer=bf;s.loop=true;s.connect(SND.waLp);s.start();SND.waSrc=s},()=>{})}catch(e){}}
-sndFile('musica.mp3',a=>{a.loop=true;SND.musF=a;sndMusEl();sndMusic()});
-function sndMusEl(){if(!SND.ok||!SND.musF||SND.musEl)return;try{const s=ac.createMediaElementSource(SND.musF);s.connect(SND.mu);SND.musEl=SND.musF}catch(e){SND.musF=null}}
+// MÚSICA: «musica.mp3» (v8.0, Jaime 13/12/2026: tornada de la cançó, 16 compassos a 128 bpm = 30,0 s exactes + cua).
+// Es descodifica amb Web Audio i fa bucle sense cap tall (loopStart→loopEnd). A Ajustos es tria 🎵 Cançó o 🎹 Del joc (la generada).
+const MUS_LOOP=30;
+try{fetch('musica.mp3').then(r=>r.ok?r.arrayBuffer():null).then(x=>{if(x){SND.mHas=true;SND.mRaw=x;sndMusEl();try{drawAJ()}catch(e){}}}).catch(()=>{})}catch(e){}
+function sndMusEl(){if(!SND.ok||!SND.mRaw||SND.mBuf)return;const x=SND.mRaw;SND.mRaw=null;
+ try{ac.decodeAudioData(x,bf=>{SND.mBuf=bf;sndMusic()},()=>{SND.mHas=false})}catch(e){SND.mHas=false}}
+function sndMusFile(on){if(on&&!SND.mSrc){const bf=SND.mBuf,d=bf.getChannelData(0);let i=0;while(i<4096&&Math.abs(d[i])<1e-4)i++;
+  const s=ac.createBufferSource();s.buffer=bf;s.loop=true;s.loopStart=i/bf.sampleRate+.01;s.loopEnd=Math.min(bf.duration,s.loopStart+MUS_LOOP);s.connect(SND.mu);s.start(0,s.loopStart);SND.mSrc=s}
+ else if(!on&&SND.mSrc){try{SND.mSrc.stop()}catch(e){}SND.mSrc=null}}
 
 // peces bàsiques
 function sTone(f,dur,o){if(!SND.ok)return;o=o||{};const t=o.at||ac.currentTime,os=ac.createOscillator(),g=ac.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+dur);
@@ -1818,8 +1861,8 @@ function sndStep(s,t){const bar=(s>>4)%8,b=s%16,c=MPR[bar%4],r=c[0],tr=c[1]?[0,4
  if(bar>=4&&b%2===0){const n=MEL[bar-4][b>>1];if(n)sTone(mf(n),MSPB*3,{at:t,type:'square',vol:.045,lp:2400,dest:D})}}
 function sndSched(){if(!SND.ok||ac.state!=='running')return;const t=ac.currentTime;if(SND.next<t)SND.next=t+.05;
  while(SND.next<t+.25){sndStep(SND.step,SND.next);SND.step=(SND.step+1)%128;SND.next+=MSPB}}
-function sndMusic(){if(!SND.ok)return;const on=AJ.so&&AJ.mus;
- if(SND.musEl){if(on)SND.musEl.play().catch(()=>{});else SND.musEl.pause();return}
+function sndMusic(){if(!SND.ok)return;let on=AJ.so&&AJ.mus;
+ const fi=!!SND.mBuf&&AJ.mtp!=='gen';sndMusFile(on&&fi);if(fi)on=false;
  if(on&&!SND.iv){SND.next=0;SND.step=0;SND.iv=setInterval(sndSched,60)}else if(!on&&SND.iv){clearInterval(SND.iv);SND.iv=null}}
 // cada fotograma: volum de la música, públic i respiració cansada
 function sndTick(){if(!SND.ok)return;const t=ac.currentTime,rc=state==='race'&&!paused;
@@ -1836,7 +1879,7 @@ function goScr(g){const busy=state==='race'||state==='ready';if(busy)return;scrJ
  if(g==='ind'||g==='his'){document.body.dataset.scr='joc';document.body.dataset.mode=g;$('tMode').textContent=g==='ind'?'Individual':'Mode història';
   if(g==='ind'&&OFF){OFF=null}if(g==='his'){slDel=-1;setPg('slot');return}setPg('set');drawPF();reset();return}
  if(OFF)OFF=null;
- document.body.dataset.scr='inici';document.body.dataset.sub=g;$('iMenu').hidden=g!=='menu';$('iFit').hidden=g!=='fit';if(g==='fit')drawFit();$('iMul').hidden=g!=='mul';$('iAju').hidden=g!=='aju';drawIni();drawAJ()}
+ document.body.dataset.scr='inici';document.body.dataset.sub=g;$('iMenu').hidden=g!=='menu';$('iFit').hidden=g!=='fit';if(g==='fit')drawFit();$('iMul').hidden=g!=='mul';if(g==='mul'&&ONLINE){ON.view='menu';drawMul();onCon()}$('iAju').hidden=g!=='aju';drawIni();drawAJ()}
 // LA MEVA FITXA (disseny aprovat per Jaime 5/12/2026). Energia, humor, monedes i material arribaran amb l'entrenament dia a dia.
 const Q9=[['vel','Velocitat'],['res','Resistència'],['lac','Làctic'],['tec','Tècnica'],['sor','Sortida'],['vir','Viratge'],['sub','Subaquàtic'],['for','Força'],['flx','Flexibilitat']];
 function drawFit(){const el=$('fitBody');
@@ -1928,6 +1971,108 @@ let regI=0;
  $('regA').onclick=()=>regGo(regI-1);$('regS').onclick=()=>{if(regI>=REGS.length-1){setPg('set');reset()}else regGo(regI+1)}}
 function regGo(i){regI=Math.max(0,Math.min(REGS.length-1,i));$('regC').innerHTML=REGS[regI];$('regN').textContent=(regI+1)+' / '+REGS.length;$('regA').disabled=regI===0;$('regA').style.visibility=regI?'visible':'hidden';$('regS').textContent=regI>=REGS.length-1?'Entesos!':'Següent →'}
 $('bReg').onclick=()=>{if(state==='race'||state==='ready')return;setPg('reg')};
+// v7.9 ONLINE · FASE 1 (Jaime 11/12/2026). Firebase del club (projecte navas-swim-pro).
+// Entrada anònima + codi del club (una vegada, o ve dins l'enllaç de l'App CNN: ...?c=CODI o #c=CODI).
+// Les marques d'Individual sense ajudes es pugen soles; Rànquing del club per prova + categoria + dificultat.
+// Només surt àlies + gorro + club + un id anònim. Mai noms reals. La demo porta ONLINE=false (demo/fer_demo.py).
+const ONLINE=false;
+const FBC={apiKey:"AIzaSyDLC1UibDZVveRRR5x4_g33yIupInb_0W8",authDomain:"navas-swim-pro.firebaseapp.com",projectId:"navas-swim-pro",storageBucket:"navas-swim-pro.firebasestorage.app",messagingSenderId:"1060603591726",appId:"1:1060603591726:web:2b6305178614cfcefc73bf"};
+const FBV='13.5.0',FBU=m=>`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}.js`;
+let FB=null,ON={st:'off',err:'',uid:null,view:'menu',busy:false,mk:'',ses:false},RK={cache:{}};
+let ONL={};try{ONL=JSON.parse(localStorage.getItem('cnnOnline')||'{}')||{}}catch(e){}
+ONL.b=ONL.b||{};ONL.q=ONL.q||{};
+function saveONL(){try{localStorage.setItem('cnnOnline',JSON.stringify(ONL))}catch(e){}}
+const codiN=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
+if(ONLINE)try{const u=new URL(location.href),h=new URLSearchParams(location.hash.slice(1)),c=u.searchParams.get('c')||h.get('c');
+ if(c){ONL.codi=codiN(c);saveONL();u.searchParams.delete('c');h.delete('c');const hs=h.toString();history.replaceState(null,'',u.pathname+u.search+(hs?'#'+hs:''))}}catch(e){}
+// àlies lletjos: no poden sortir als companys
+const LLETJ=['puta','puto','putes','merda','mierda','polla','cony','coño','joder','fotre','idiota','imbecil','gilipo','cabron','capullo','marica','subnormal','retrasad','nazi','hitler','porno','sexe','sexo','pene','culo','pixa','zorra','guarra','follar','cagar','mamon','fuck','shit','bitch','dick'];
+const nrm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const lleig=a=>{const s=nrm(a).replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/[^a-zñ]/g,'');return LLETJ.some(w=>s.includes(nrm(w)))};
+const cOK=c=>COLS.some(x=>x[0]===c),pOK=q=>PATS.some(x=>x[0]===q);
+const capOf=r=>({cap:cOK(r.cap)?r.cap:COLS[0][0],cap2:cOK(r.cap2)?r.cap2:COLS[1][0],pat:pOK(r.pat)?r.pat:'llis'});
+const profD=()=>({alias:PF.alias,cap:PF.cap,cap2:PF.cap2,pat:PF.pat});
+async function fbLoad(){if(FB)return FB;const[a,u,f]=await Promise.all(['app','auth','firestore'].map(m=>import(FBU(m))));
+ const app=a.initializeApp(FBC);FB={u,f,auth:u.getAuth(app),db:f.getFirestore(app)};return FB}
+function codiMal(){ON.err=`El codi «${ONL.codi||''}» no és correcte o ja no és vàlid. Demana'l als entrenadors.`;delete ONL.codi;ONL.ok=0;saveONL();ON.st='codi';ON.ses=false;ON.view='menu'}
+async function onCon(silent){
+ if(!ONLINE||ON.busy)return;
+ if(!PF){ON.st='nopf';drawMul();return}
+ if(lleig(PF.alias)){ON.st='lleig';drawMul();return}
+ if(!ONL.codi){ON.st='codi';drawMul();return}
+ ON.busy=true;if(ON.st!=='ok'){ON.st='con';if(!silent)drawMul()}
+ try{const F=await fbLoad();await F.auth.authStateReady();
+  const us=F.auth.currentUser||(await F.u.signInAnonymously(F.auth)).user;ON.uid=us.uid;
+  const ps=JSON.stringify(profD());
+  if(!ON.ses||ONL.ps!==ps){ // un cop per sessió (i si canvies l'àlies o el gorro) es renova la fitxa del club
+   try{await F.f.setDoc(F.f.doc(F.db,'nedadors',us.uid),Object.assign(profD(),{club:CLUB,codi:ONL.codi,t:F.f.serverTimestamp()}))}
+   catch(e){if(e&&e.code==='permission-denied'){codiMal();return}throw e}
+   if(ONL.uid===us.uid&&ONL.ps&&ONL.ps!==ps)await myMarksUpd();
+   ONL.uid=us.uid;ONL.ps=ps;ONL.ok=1;ON.ses=true;saveONL()}
+  ON.st='ok';ON.err='';await flushQ()}
+ catch(e){console.warn('online',e);if(ON.st!=='codi'){ON.st='err';ON.err=navigator.onLine===false?"No hi ha connexió a internet.":"No s'ha pogut connectar amb el club. Torna-ho a provar."}}
+ finally{ON.busy=false;drawMul()}}
+// si canvies l'àlies o el gorro, també es canvia a les teves marques
+async function myMarksUpd(){const F=FB,s=await F.f.getDocs(F.f.query(F.f.collection(F.db,'marques'),F.f.where('uid','==',ON.uid)));
+ if(s.empty)return;const b=F.f.writeBatch(F.db);s.forEach(d=>b.update(d.ref,profD()));await b.commit();RK.cache={}}
+// en acabar una cursa d'Individual: si millores la teva marca d'aquesta prova/categoria/dificultat, es puja
+function onMark(tm){ON.mk='';if(!ONLINE||!IND()||TRN||!PF)return;if(ajU){ON.mk='aj';return}
+ const p=[est,dist,RCAT(),DIF()].join('_'),o=Math.min(ONL.b[p]||1e9,ONL.q[p]||1e9),tt=Math.round(tm*100)/100;
+ if(tt>=o){ON.mk='no';return}ONL.q[p]=tt;saveONL();ON.mk='up';if(ONL.ok)onCon(true)}
+async function flushQ(){const F=FB;
+ for(const p of Object.keys(ONL.q)){const tm=ONL.q[p],[e,ds,c,df]=p.split('_');
+  try{await F.f.setDoc(F.f.doc(F.db,'marques',ON.uid+'_'+p),Object.assign({uid:ON.uid,p,est:e,dist:+ds,cat:c,dif:df,t:tm,d:F.f.serverTimestamp()},profD()))}
+  catch(er){if(!(er&&er.code==='permission-denied'))throw er}
+  ONL.b[p]=Math.min(ONL.b[p]||1e9,tm);delete ONL.q[p];delete RK.cache[p];saveONL()}}
+async function rkLoad(){const p=[RK.est,RK.dist,RK.cat,RK.dif].join('_'),c=RK.cache[p];RK.p=p;RK.err='';
+ if(c&&Date.now()-c.at<60000){RK.rows=c.rows;drawMul();return}
+ RK.rows=null;drawMul();
+ try{const F=FB,s=await F.f.getDocs(F.f.query(F.f.collection(F.db,'marques'),F.f.where('p','==',p),F.f.limit(500)));if(RK.p!==p)return;
+  RK.rows=s.docs.map(d=>d.data()).filter(r=>typeof r.t==='number').sort((a,b)=>a.t-b.t);RK.cache[p]={at:Date.now(),rows:RK.rows}}
+ catch(e){console.warn('rànquing',e);if(RK.p!==p)return;if(e&&e.code==='permission-denied')codiMal();else RK.err="No s'ha pogut carregar el rànquing. Torna-ho a provar."}
+ drawMul()}
+function rkOpen(){RK.est=EST.includes(est)?est:'lliure';RK.dist=dist;RK.cat=icat||(PF&&PF.cat)||'pbj';RK.dif=AJ.dif||'n';ON.view='rank';rkLoad()}
+function drawMul(){const el=$('iMul');if(!el||!ONLINE)return;
+ if(ON.view==='rank'&&ON.st==='ok'){
+  const ds=DOK[RK.est];if(!ds.includes(RK.dist))RK.dist=ds.includes(50)?50:ds[0];
+  el.innerHTML=`<button class="back" id="mBk">← Multijugador</button><h2>🏆 Rànquing del club</h2><div class="rk">
+  <div class="chips" id="rkE">${EST.map(e=>`<button data-v="${e}" aria-pressed="${e===RK.est}">${nomE(e)}</button>`).join('')}</div>
+  <div class="chips" id="rkD">${ds.map(d=>`<button data-v="${d}" aria-pressed="${d===RK.dist}">${d} m</button>`).join('')}</div>
+  <div class="chips rkc"><button id="rkC0" aria-label="Categoria anterior">‹</button><button aria-pressed="true" id="rkCn">${catN(RK.cat)}</button><button id="rkC1" aria-label="Categoria següent">›</button></div>
+  <div class="chips" id="rkF">${DIFS.map(x=>`<button data-v="${x[0]}" aria-pressed="${x[0]===RK.dif}">${x[1]}</button>`).join('')}</div>
+  <div class="rkl" id="rkL"></div></div>`;
+  $('mBk').onclick=()=>{ON.view='menu';drawMul()};
+  const ch=(id,k,num)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{RK[k]=num?+b.dataset.v:b.dataset.v;rkLoad()});
+  ch('rkE','est');ch('rkD','dist',1);ch('rkF','dif');
+  const cc=dd=>{const i=CATS.findIndex(x=>x[0]===RK.cat);RK.cat=CATS[(i+dd+CATS.length)%CATS.length][0];rkLoad()};
+  $('rkC0').onclick=()=>cc(-1);$('rkC1').onclick=()=>cc(1);$('rkCn').onclick=()=>cc(1);
+  requestAnimationFrame(rkList);return}
+ let h=`<button class="back" id="mBk">← Tornar</button><h2>Multijugador</h2>`;const st=ON.st;
+ if(st==='nopf')h+=`<div class="ost"><span class="ic">👤</span><div><b>Primer crea el teu nedador</b><small>Els companys només veuran l'àlies i el gorro</small></div></div><button class="mb y" id="mNou">Crear el meu nedador</button>`;
+ else if(st==='lleig')h+=`<div class="oer">L'àlies «${esc(PF.alias)}» no es pot fer servir amb els companys. Canvia'l a 👤 Nedador → Editar.</div>`;
+ else if(st==='codi')h+=`<div class="otx">Escriu el <b>codi del club</b> (te'l donen els entrenadors). Només cal fer-ho una vegada.</div>${ON.err?`<div class="oer">${esc(ON.err)}</div>`:''}<div class="oin"><input id="mCodi" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="CODI" aria-label="Codi del club"><button id="mOk">Entrar</button></div>`;
+ else if(st==='err')h+=`<div class="oer">${esc(ON.err)}</div><button class="obt" id="mRe" style="margin-bottom:10px">Tornar-ho a provar</button>`;
+ else if(st==='ok')h+=`<div class="ost"><span class="capd">${capSVG(PF)}</span><div><b>${esc(PF.alias)}</b><small>Connectat · ${CLUB}</small></div></div>`;
+ else h+=`<div class="ost"><span class="ic">⏳</span><div><b>Connectant amb el club…</b><small>Un moment</small></div></div>`;
+ if(st!=='nopf')h+=`<button class="mb y" id="mRk" ${st==='ok'?'':'disabled'}>🏆 Rànquing del club<small>Les millors marques de cada prova, per categoria i dificultat.</small></button>`;
+ h+=`<button class="mb" disabled><span class="pr">Properament</span>1 contra 1<small>Neda contra el fantasma d'un company (la seva millor cursa).</small></button>
+ <button class="mb" disabled><span class="pr">Properament</span>Relleus<small>4×50: tu i tres companys, amb el relleu ben fet.</small></button>
+ <div class="onota">Les teves marques d'Individual es pugen soles (les fetes amb ajudes 🛟 no). Només es veu l'àlies i el gorro.</div>`;
+ el.innerHTML=h;
+ $('mBk').onclick=()=>goScr('menu');
+ if($('mNou'))$('mNou').onclick=()=>goScr('ind');
+ if($('mRe'))$('mRe').onclick=()=>onCon();
+ if($('mRk'))$('mRk').onclick=()=>{if(ON.st==='ok')rkOpen()};
+ if($('mOk')){const go=()=>{const c=codiN($('mCodi').value);if(c.length<4){ON.err='El codi és massa curt';drawMul();return}ONL.codi=c;saveONL();ON.err='';onCon()};
+  $('mOk').onclick=go;$('mCodi').onkeydown=e=>{if(e.key==='Enter')go()}}}
+function rkList(){const L=$('rkL');if(!L)return;
+ if(RK.err){L.innerHTML=`<div class="rke">${esc(RK.err)}</div>`;return}
+ if(!RK.rows){L.innerHTML='<div class="rke">Carregant…</div>';return}
+ const R=RK.rows;if(!R.length){L.innerHTML=`<div class="rke">Encara ningú del club té marca en aquesta prova.<br>Sigues el primer!</div>`;return}
+ const n=Math.max(3,Math.floor(L.clientHeight/38)),mi=R.findIndex(r=>r.uid===ON.uid);
+ let ix=[...Array(Math.min(n,R.length)).keys()];if(mi>=n)ix=ix.slice(0,n-2).concat([-1,mi]);
+ L.innerHTML=ix.map(i=>{if(i<0)return'<div class="rkx">···</div>';const r=R[i],pos=R.findIndex(x=>x.t===r.t)+1;
+  return `<div class="rkr${r.uid===ON.uid?' me':''}"><span class="n">${pos}</span><span class="capd">${capSVG(capOf(r))}</span><span class="a">${esc(String(r.alias||'').slice(0,16))}</span><span class="t">${fmt(r.t)}</span></div>`}).join('')}
 loadPF();if(PF&&PF.est&&EST.includes(PF.est))setEst(PF.est);drawPF();loadQ();drawQ();drawChips();drawPool();lligaBtn();reset();loop();goScr('menu');
 // PORTADA A PANTALLA COMPLETA (v6.1): es tanca en tocar (i activa pantalla completa i so) o sola als 4 s
 (()=>{const sp=$('splash');if(!sp)return;let done=false;
