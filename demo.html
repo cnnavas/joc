@@ -259,7 +259,8 @@ html.qrbloq body>#qrGate{display:flex!important;position:fixed;inset:0;z-index:1
 #qrGate .ico{font-size:54px;line-height:1}
 </style>
 <script>
-(function(){var K='eix',ok=false;
+(function(){var QR_OBLIGATORI=false;if(!QR_OBLIGATORI)return;
+ var K='eix',ok=false;
  try{var u=new URL(location.href);
   if(u.searchParams.get('qr')===K){sessionStorage.setItem('cnnDemoQR','1');u.searchParams.delete('qr');history.replaceState(null,'',u.pathname+u.search+u.hash)}
   ok=sessionStorage.getItem('cnnDemoQR')==='1'}catch(e){ok=/[?&]qr=/.test(location.search)&&location.search.indexOf('qr='+K)>=0}
