@@ -367,6 +367,9 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 #iMul .rkr .n{font-weight:800;text-align:right}#iMul .rkr .t{font-variant-numeric:tabular-nums;font-weight:700}
 #iMul .rkr .a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#iMul .rkr .capd{width:26px;height:26px}
 #iMul .rkx{text-align:center;color:var(--mut);font-size:13px;line-height:14px;height:14px;margin-bottom:2px}
+#iMul .rkr{cursor:pointer}#iMul .rkr.sel{outline:2.5px solid var(--pool);outline-offset:-2px}
+#iMul #rkB .mb{margin:6px 0 0;min-height:54px;font-size:20px}#iMul .rkh{font-size:13px;color:var(--mut);text-align:center;margin:6px 0 4px}
+.sw.ghost{opacity:.55}
 #iMul .rke{color:var(--mut);text-align:center;padding:24px 8px;font-size:15px}
 </style>
  <div id="iFit" class="ipan" hidden>
@@ -391,7 +394,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v8.0</div>
+ <div class="ver">Prototip v8.1</div>
 </section>
 
 <style>
@@ -1025,13 +1028,15 @@ function mkBots(){
  const kb=baseOf()*KC()*(IND()?0.9+0.2*(QSTD[RCAT()]||50)/100:1);
  const ref=OFF?(dist/(kb*PF)+1)/OFF.lv*(EZ1()?1.06:1):(dist/(kb*PF)+1)*NIV[niv];
  bots=[];let c=0;const nb=pickN(CLUBS,NL);if(TRN){for(let i=0;i<NL;i++)bots.push(null);return}
+ if(ghOn()){for(let i=0;i<NL;i++)bots.push(i+1===ME?null:i===ME?ghBot():false);ghLanes();return}ghLanes();
  for(let i=0;i<NL;i++){if(i+1===ME){bots.push(null);continue}
   const T=ref*(0.95+Math.random()*0.11),r=0.62+Math.random()*0.2;
   bots.push({n:nb[c++],T:T,r:r,ph:Math.random()*6});}
 }
-function botD(bt,tm){const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
+function botD(bt,tm){if(bt.tr){const g=bt.tr,x=tm/GDT,i=Math.floor(x);if(i>=g.length-1)return g[g.length-1]/10;if(i<0)return 0;return (g[i]+(g[i+1]-g[i])*(x-i))/10}
+ const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
 
-function reset(){setQR();sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;fs=0;fD=0;filP=null;dqR='';fin=0;ajU=nAj()>0;dtS={};tB=tR=-9;syA=0;$('res').innerHTML='';
+function reset(){GR=[];setQR();sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;fs=0;fD=0;filP=null;dqR='';fin=0;ajU=nAj()>0;dtS={};tB=tR=-9;syA=0;$('res').innerHTML='';
  mkBots();const b=best()[BK()];TPV=OFF&&HD?tPrev():0;document.body.classList.toggle('ofc',!!OFF||!!TRN);if(TRN){if(TRN.rep==null||TRN.fin){TRN.rep=0;TRN.sc=[];TRN.fin=false;TRN.p0=perf}trnDraw();say(`${TDEF[TRN.k][1]}: tria l'estil i prem «Començar l'entreno»`,'good');ck='';hud();ctl();return}{const ro=$('rowOff');ro.hidden=!OFF;if(OFF)ro.innerHTML=`<small class="k">Competició oficial</small><b class="t">${esc(OFF.nm)}</b><p>${dist} m ${nomE(est).toLowerCase()} · ⏱️ Temps previst <b>${fmt(TPV)}</b> · intent ${ntr(offPv())+1} de ${NT}</p>`}if(OFF){say(`${OFF.nm}: ${dist} m ${nomE(est).toLowerCase()} · ⏱️ Temps previst ${fmt(TPV)}. Intent ${ntr(offPv())+1} de ${NT} (compta el millor; cada intent cansa)`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
 
 function start(){if(!PF){drawPF();say('Primer crea el teu perfil amb un àlies','bad');return}
@@ -1228,8 +1233,9 @@ function result(rec){
  splits.forEach((s,i)=>{if(i<splits.length-1||dqR)rows.push([`Parcial ${(i+1)*25} m`,fmt(s)])});
  subM.forEach((m,i)=>rows.push([i?`Subaquàtic viratge ${i}`:'Subaquàtic sortida',m.toFixed(1).replace('.',',')+' m']));
  rows.push(["Perfects",String(perf)]);rows.push(["Dificultat",DIFS.find(x=>x[0]===DIF())[1]+(ajU?' · 🛟 amb ajudes':'')]);rows.push(["Millor marca",b?fmt(b)+(best()[BK()+'~a']?' 🛟':''):'–']);
+ if(ONLINE&&!dqR&&ghOn())rows.unshift(['👻 Contra '+esc(GH.alias),fin<GH.t?`Has guanyat per ${fmt(GH.t-fin)} s`:fin>GH.t?`T'ha guanyat per ${fmt(fin-GH.t)} s`:'Empat!']);
  if(ONLINE&&!dqR&&ON.mk)rows.push(["Rànquing del club",{aj:'🛟 Amb ajudes no hi entra',no:'No millores la teva marca',up:ONL.ok?'📤 Nova marca al rànquing!':'📤 Entra a Multi per pujar-la'}[ON.mk]]);
- const cls=bots.map((bt,i)=>bt?{n:bt.n,l:i+1,T:bt.T}:{n:esc(myName()+' · '+myClub()),l:i+1,T:dqR?Infinity:fin,me:1}).sort((a,b)=>a.T-b.T);
+ const cls=bots.map((bt,i)=>bt?{n:bt.gh?'👻 '+esc(bt.n):bt.n,l:i+1,T:bt.T}:bt===null?{n:esc(myName()+' · '+myClub()),l:i+1,T:dqR?Infinity:fin,me:1}:null).filter(Boolean).sort((a,b)=>a.T-b.T);
  const fi=`<h3>Classificació final</h3><table>${cls.map((c,i)=>`<tr class="${c.me?'me':''}"><td>${c.T===Infinity?'–':i+1}. ${c.n} <span style="color:var(--mut)">(calle ${c.l})</span></td><td class="num">${c.T===Infinity?(dqR==='aband'?'Aband.':'Desq.'):fmt(c.T)}</td></tr>`).join('')}</table>`;
  $('res').innerHTML=`<div class="res">${dqR?`<h2 class="dq">${dqR==='aband'?'Abandonat':'Desqualificat'}</h2><p style="margin:0 0 10px">${RULE[dqR]()}</p>`:`<h2>${fmt(fin)}${rec?' · rècord!':''}</h2>`}<table>${rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</table>${fi}</div>`;
 }
@@ -1355,7 +1361,7 @@ function loop(){
   if(state==='race'&&d>=wallAt()){d=wallAt();v=0}
   if(state==='race'&&hp&&now()-hp.t0>HW){hp=null;wallAct('toc1')}
   if(state==='race')ctl();
- tv=t;
+ tv=t;if(ONLINE&&!TRN)recG();
  }else if(state==='end'){tv+=dt}
  hud();requestAnimationFrame(loop);
 }
@@ -1854,7 +1860,7 @@ function drawIni(){$('iNom').innerHTML=NOM;drawInst()}
 function goScr(g){const busy=state==='race'||state==='ready';if(busy)return;scrJoc=false;
  if(g==='ind'||g==='his'){document.body.dataset.scr='joc';document.body.dataset.mode=g;$('tMode').textContent=g==='ind'?'Individual':'Mode història';
   if(g==='ind'&&OFF){OFF=null}if(g==='his'){slDel=-1;setPg('slot');return}setPg('set');drawPF();reset();return}
- if(OFF)OFF=null;
+ if(OFF)OFF=null;if(g==='menu')GH=null;
  document.body.dataset.scr='inici';document.body.dataset.sub=g;$('iMenu').hidden=g!=='menu';$('iFit').hidden=g!=='fit';if(g==='fit')drawFit();$('iMul').hidden=g!=='mul';if(g==='mul'&&ONLINE){ON.view='menu';drawMul();onCon()}$('iAju').hidden=g!=='aju';drawIni();drawAJ()}
 // LA MEVA FITXA (disseny aprovat per Jaime 5/12/2026). Energia, humor, monedes i material arribaran amb l'entrenament dia a dia.
 const Q9=[['vel','Velocitat'],['res','Resistència'],['lac','Làctic'],['tec','Tècnica'],['sor','Sortida'],['vir','Viratge'],['sub','Subaquàtic'],['for','Força'],['flx','Flexibilitat']];
@@ -1994,12 +2000,14 @@ async function myMarksUpd(){const F=FB,s=await F.f.getDocs(F.f.query(F.f.collect
 // en acabar una cursa d'Individual: si millores la teva marca d'aquesta prova/categoria/dificultat, es puja
 function onMark(tm){ON.mk='';if(!ONLINE||!IND()||TRN||!PF)return;if(ajU){ON.mk='aj';return}
  const p=[est,dist,RCAT(),DIF()].join('_'),o=Math.min(ONL.b[p]||1e9,ONL.q[p]||1e9),tt=Math.round(tm*100)/100;
- if(tt>=o){ON.mk='no';return}ONL.q[p]=tt;saveONL();ON.mk='up';if(ONL.ok)onCon(true)}
+ if(tt>=o){ON.mk='no';return}ONL.q[p]=tt;ONL.g=ONL.g||{};if(GR.length>4){GR.push(dist*10);ONL.g[p]=GR.slice(0,GMAX)}else delete ONL.g[p];saveONL();ON.mk='up';if(ONL.ok)onCon(true)}
 async function flushQ(){const F=FB;
  for(const p of Object.keys(ONL.q)){const tm=ONL.q[p],[e,ds,c,df]=p.split('_');
-  try{await F.f.setDoc(F.f.doc(F.db,'marques',ON.uid+'_'+p),Object.assign({uid:ON.uid,p,est:e,dist:+ds,cat:c,dif:df,t:tm,d:F.f.serverTimestamp()},profD()))}
+  const g=ONL.g&&ONL.g[p];let gh=false;
+  if(g){try{await F.f.setDoc(F.f.doc(F.db,'fantasmes',ON.uid+'_'+p),{uid:ON.uid,p,t:tm,g,d:F.f.serverTimestamp()});gh=true}catch(er){if(!(er&&er.code==='permission-denied'))throw er}}
+  try{await F.f.setDoc(F.f.doc(F.db,'marques',ON.uid+'_'+p),Object.assign({uid:ON.uid,p,est:e,dist:+ds,cat:c,dif:df,t:tm,gh,d:F.f.serverTimestamp()},profD()))}
   catch(er){if(!(er&&er.code==='permission-denied'))throw er}
-  ONL.b[p]=Math.min(ONL.b[p]||1e9,tm);delete ONL.q[p];delete RK.cache[p];saveONL()}}
+  ONL.b[p]=Math.min(ONL.b[p]||1e9,tm);delete ONL.q[p];if(ONL.g)delete ONL.g[p];delete RK.cache[p];saveONL()}}
 async function rkLoad(){const p=[RK.est,RK.dist,RK.cat,RK.dif].join('_'),c=RK.cache[p];RK.p=p;RK.err='';
  if(c&&Date.now()-c.at<60000){RK.rows=c.rows;drawMul();return}
  RK.rows=null;drawMul();
@@ -2016,11 +2024,11 @@ function drawMul(){const el=$('iMul');if(!el||!ONLINE)return;
   <div class="chips" id="rkD">${ds.map(d=>`<button data-v="${d}" aria-pressed="${d===RK.dist}">${d} m</button>`).join('')}</div>
   <div class="chips rkc"><button id="rkC0" aria-label="Categoria anterior">‹</button><button aria-pressed="true" id="rkCn">${catN(RK.cat)}</button><button id="rkC1" aria-label="Categoria següent">›</button></div>
   <div class="chips" id="rkF">${DIFS.map(x=>`<button data-v="${x[0]}" aria-pressed="${x[0]===RK.dif}">${x[1]}</button>`).join('')}</div>
-  <div class="rkl" id="rkL"></div></div>`;
-  $('mBk').onclick=()=>{ON.view='menu';drawMul()};
-  const ch=(id,k,num)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{RK[k]=num?+b.dataset.v:b.dataset.v;rkLoad()});
+  <div class="rkl" id="rkL"></div><div id="rkB"></div></div>`;
+  $('mBk').onclick=()=>{ON.view='menu';RK.sel=null;drawMul()};
+  const ch=(id,k,num)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{RK[k]=num?+b.dataset.v:b.dataset.v;RK.sel=null;rkLoad()});
   ch('rkE','est');ch('rkD','dist',1);ch('rkF','dif');
-  const cc=dd=>{const i=CATS.findIndex(x=>x[0]===RK.cat);RK.cat=CATS[(i+dd+CATS.length)%CATS.length][0];rkLoad()};
+  const cc=dd=>{RK.sel=null;const i=CATS.findIndex(x=>x[0]===RK.cat);RK.cat=CATS[(i+dd+CATS.length)%CATS.length][0];rkLoad()};
   $('rkC0').onclick=()=>cc(-1);$('rkC1').onclick=()=>cc(1);$('rkCn').onclick=()=>cc(1);
   requestAnimationFrame(rkList);return}
  let h=`<button class="back" id="mBk">← Tornar</button><h2>Multijugador</h2>`;const st=ON.st;
@@ -2031,16 +2039,34 @@ function drawMul(){const el=$('iMul');if(!el||!ONLINE)return;
  else if(st==='ok')h+=`<div class="ost"><span class="capd">${capSVG(PF)}</span><div><b>${esc(PF.alias)}</b><small>Connectat · ${CLUB}</small></div></div>`;
  else h+=`<div class="ost"><span class="ic">⏳</span><div><b>Connectant amb el club…</b><small>Un moment</small></div></div>`;
  if(st!=='nopf')h+=`<button class="mb y" id="mRk" ${st==='ok'?'':'disabled'}>🏆 Rànquing del club<small>Les millors marques de cada prova, per categoria i dificultat.</small></button>`;
- h+=`<button class="mb" disabled><span class="pr">Properament</span>1 contra 1<small>Neda contra el fantasma d'un company (la seva millor cursa).</small></button>
+ if(st!=='nopf')h+=`<button class="mb k" id="mGh" ${st==='ok'?'':'disabled'}>👻 1 contra 1<small>Neda contra el fantasma d'un company (la seva millor cursa).</small></button>`;h+=`
  <button class="mb" disabled><span class="pr">Properament</span>Relleus<small>4×50: tu i tres companys, amb el relleu ben fet.</small></button>
  <div class="onota">Les teves marques d'Individual es pugen soles (les fetes amb ajudes 🛟 no). Només es veu l'àlies i el gorro.</div>`;
  el.innerHTML=h;
  $('mBk').onclick=()=>goScr('menu');
  if($('mNou'))$('mNou').onclick=()=>goScr('ind');
  if($('mRe'))$('mRe').onclick=()=>onCon();
- if($('mRk'))$('mRk').onclick=()=>{if(ON.st==='ok')rkOpen()};
+ if($('mRk'))$('mRk').onclick=()=>{if(ON.st==='ok')rkOpen()};if($('mGh'))$('mGh').onclick=()=>{if(ON.st==='ok')rkOpen()};
  if($('mOk')){const go=()=>{const c=codiN($('mCodi').value);if(c.length<4){ON.err='El codi és massa curt';drawMul();return}ONL.codi=c;saveONL();ON.err='';onCon()};
   $('mOk').onclick=go;$('mCodi').onkeydown=e=>{if(e.key==='Enter')go()}}}
+// v8.1 ONLINE · FASE 2 (Jaime 18/12/2026): 1 contra 1 contra el fantasma d'un company.
+// Es grava on ets (metres×10) cada 0,25 s; si fas millor marca (Individual, sense ajudes) es puja a fantasmes/{uid_prova}.
+const GDT=.25,GMAX=4000;let GR=[],GH=null;
+function recG(){if(state!=='race')return;const k=Math.floor(t/GDT);if(k>=GMAX)return;const v=Math.round(Math.min(d,dist)*10);while(GR.length<=k)GR.push(v)}
+const ghOn=()=>ONLINE&&!!GH&&IND()&&!TRN&&!OFF&&GH.p===[est,dist,RCAT(),DIF()].join('_');
+function ghBot(){const g=GH.g;let r=0;while(r<g.length&&g[r]<=0)r++;return{n:GH.alias,T:GH.t,r:Math.max(.3,r*GDT),ph:0,tr:g,gh:1}}
+function ghLanes(){for(let i=0;i<NL;i++){const e=$('s'+i);if(!e)continue;const b=bots[i];e.style.display=b===false?'none':'';e.classList.toggle('ghost',!!(b&&b.gh));
+ const c=e.querySelector('circle[r="4"]');if(c){if(!c.dataset.f)c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',b&&b.gh?GH.cap:c.dataset.f)}}}
+function rkBtn(){const B=$('rkB');if(!B)return;const r=RK.sel&&RK.rows&&RK.rows.find(x=>x.uid===RK.sel);
+ if(r){B.innerHTML=`<button class="mb y" id="rkG">👻 Nedar contra ${esc(String(r.alias).slice(0,16))} · ${fmt(r.t)}</button>`;$('rkG').onclick=()=>ghStart(r)}
+ else B.innerHTML=`<div class="rkh">${RK.nogh?`${esc(String(RK.nogh).slice(0,16))} encara no té fantasma (el tindrà quan millori la marca)`:'Toca un company amb 👻 per nedar contra el seu fantasma'}</div>`}
+async function ghStart(r){const B=$('rkB');if(B)B.innerHTML='<div class="rkh">Carregant el fantasma…</div>';
+ try{const F=FB,sn=await F.f.getDoc(F.f.doc(F.db,'fantasmes',r.uid+'_'+RK.p));const g=sn.exists()?sn.data():null;
+  if(!g||!Array.isArray(g.g)||g.g.length<3){if(B)B.innerHTML='<div class="rkh">Aquest fantasma no s\'ha pogut carregar</div>';return}
+  GH={p:RK.p,alias:String(r.alias||'').slice(0,16),cap:capOf(r).cap,t:+g.t||r.t,g:g.g.map(x=>+x||0)};
+  setEst(RK.est);dist=RK.dist;icat=RK.cat;AJ.dif=RK.dif;saveAJ();ON.view='menu';RK.sel=null;
+  goScr('ind');drawChips();reset();say(`👻 Contra el fantasma de ${GH.alias} (${fmt(GH.t)}). Prem Començar!`,'good')}
+ catch(e){console.warn('fantasma',e);if(B)B.innerHTML='<div class="rkh">No s\'ha pogut carregar el fantasma. Torna-ho a provar.</div>'}}
 function rkList(){const L=$('rkL');if(!L)return;
  if(RK.err){L.innerHTML=`<div class="rke">${esc(RK.err)}</div>`;return}
  if(!RK.rows){L.innerHTML='<div class="rke">Carregant…</div>';return}
@@ -2048,7 +2074,9 @@ function rkList(){const L=$('rkL');if(!L)return;
  const n=Math.max(3,Math.floor(L.clientHeight/38)),mi=R.findIndex(r=>r.uid===ON.uid);
  let ix=[...Array(Math.min(n,R.length)).keys()];if(mi>=n)ix=ix.slice(0,n-2).concat([-1,mi]);
  L.innerHTML=ix.map(i=>{if(i<0)return'<div class="rkx">···</div>';const r=R[i],pos=R.findIndex(x=>x.t===r.t)+1;
-  return `<div class="rkr${r.uid===ON.uid?' me':''}"><span class="n">${pos}</span><span class="capd">${capSVG(capOf(r))}</span><span class="a">${esc(String(r.alias||'').slice(0,16))}</span><span class="t">${fmt(r.t)}</span></div>`}).join('')}
+  return `<div class="rkr${r.uid===ON.uid?' me':''}${r.uid===RK.sel?' sel':''}" data-u="${esc(String(r.uid||''))}"><span class="n">${pos}</span><span class="capd">${capSVG(capOf(r))}</span><span class="a">${esc(String(r.alias||'').slice(0,16))}${r.gh&&r.uid!==ON.uid?' 👻':''}</span><span class="t">${fmt(r.t)}</span></div>`}).join('');
+ L.querySelectorAll('.rkr').forEach(e=>e.onclick=()=>{const r=R.find(x=>x.uid===e.dataset.u);if(!r||r.uid===ON.uid)return;RK.sel=r.gh?r.uid:null;RK.nogh=r.gh?'':r.alias;rkList()});
+ rkBtn()}
 loadPF();if(PF&&PF.est&&EST.includes(PF.est))setEst(PF.est);drawPF();loadQ();drawQ();drawChips();drawPool();lligaBtn();reset();loop();goScr('menu');
 // PORTADA A PANTALLA COMPLETA (v6.1): es tanca en tocar (i activa pantalla completa i so) o sola als 4 s
 (()=>{const sp=$('splash');if(!sp)return;let done=false;
