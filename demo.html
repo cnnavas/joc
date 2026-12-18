@@ -419,7 +419,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v8.1</div>
+ <div class="ver">Prototip v8.2</div>
 </section>
 
 <style>
@@ -2083,14 +2083,14 @@ function ghBot(){const g=GH.g;let r=0;while(r<g.length&&g[r]<=0)r++;return{n:GH.
 function ghLanes(){for(let i=0;i<NL;i++){const e=$('s'+i);if(!e)continue;const b=bots[i];e.style.display=b===false?'none':'';e.classList.toggle('ghost',!!(b&&b.gh));
  const c=e.querySelector('circle[r="4"]');if(c){if(!c.dataset.f)c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',b&&b.gh?GH.cap:c.dataset.f)}}}
 function rkBtn(){const B=$('rkB');if(!B)return;const r=RK.sel&&RK.rows&&RK.rows.find(x=>x.uid===RK.sel);
- if(r){B.innerHTML=`<button class="mb y" id="rkG">👻 Nedar contra ${esc(String(r.alias).slice(0,16))} · ${fmt(r.t)}</button>`;$('rkG').onclick=()=>ghStart(r)}
- else B.innerHTML=`<div class="rkh">${RK.nogh?`${esc(String(RK.nogh).slice(0,16))} encara no té fantasma (el tindrà quan millori la marca)`:'Toca un company amb 👻 per nedar contra el seu fantasma'}</div>`}
+ if(r){B.innerHTML=`<button class="mb y" id="rkG">👻 Nedar contra ${r.uid===ON.uid?'el teu fantasma':esc(String(r.alias).slice(0,16))} · ${fmt(r.t)}</button>`;$('rkG').onclick=()=>ghStart(r)}
+ else B.innerHTML=`<div class="rkh">${RK.nogh==='tu'?'Encara no tens fantasma aquí: el tindràs quan milloris la marca':RK.nogh?`${esc(String(RK.nogh).slice(0,16))} encara no té fantasma (el tindrà quan millori la marca)`:'Toca qualsevol fila amb 👻 (també la teva) per nedar contra aquell fantasma'}</div>`}
 async function ghStart(r){const B=$('rkB');if(B)B.innerHTML='<div class="rkh">Carregant el fantasma…</div>';
  try{const F=FB,sn=await F.f.getDoc(F.f.doc(F.db,'fantasmes',r.uid+'_'+RK.p));const g=sn.exists()?sn.data():null;
   if(!g||!Array.isArray(g.g)||g.g.length<3){if(B)B.innerHTML='<div class="rkh">Aquest fantasma no s\'ha pogut carregar</div>';return}
-  GH={p:RK.p,alias:String(r.alias||'').slice(0,16),cap:capOf(r).cap,t:+g.t||r.t,g:g.g.map(x=>+x||0)};
+  GH={p:RK.p,alias:r.uid===ON.uid?'el teu fantasma':String(r.alias||'').slice(0,16),cap:capOf(r).cap,t:+g.t||r.t,g:g.g.map(x=>+x||0)};
   setEst(RK.est);dist=RK.dist;icat=RK.cat;AJ.dif=RK.dif;saveAJ();ON.view='menu';RK.sel=null;
-  goScr('ind');drawChips();reset();say(`👻 Contra el fantasma de ${GH.alias} (${fmt(GH.t)}). Prem Començar!`,'good')}
+  goScr('ind');drawChips();reset();say(r.uid===ON.uid?`👻 Contra el teu fantasma (${fmt(GH.t)}). Supera't! Prem Començar.`:`👻 Contra el fantasma de ${GH.alias} (${fmt(GH.t)}). Prem Començar!`,'good')}
  catch(e){console.warn('fantasma',e);if(B)B.innerHTML='<div class="rkh">No s\'ha pogut carregar el fantasma. Torna-ho a provar.</div>'}}
 function rkList(){const L=$('rkL');if(!L)return;
  if(RK.err){L.innerHTML=`<div class="rke">${esc(RK.err)}</div>`;return}
@@ -2099,8 +2099,8 @@ function rkList(){const L=$('rkL');if(!L)return;
  const n=Math.max(3,Math.floor(L.clientHeight/38)),mi=R.findIndex(r=>r.uid===ON.uid);
  let ix=[...Array(Math.min(n,R.length)).keys()];if(mi>=n)ix=ix.slice(0,n-2).concat([-1,mi]);
  L.innerHTML=ix.map(i=>{if(i<0)return'<div class="rkx">···</div>';const r=R[i],pos=R.findIndex(x=>x.t===r.t)+1;
-  return `<div class="rkr${r.uid===ON.uid?' me':''}${r.uid===RK.sel?' sel':''}" data-u="${esc(String(r.uid||''))}"><span class="n">${pos}</span><span class="capd">${capSVG(capOf(r))}</span><span class="a">${esc(String(r.alias||'').slice(0,16))}${r.gh&&r.uid!==ON.uid?' 👻':''}</span><span class="t">${fmt(r.t)}</span></div>`}).join('');
- L.querySelectorAll('.rkr').forEach(e=>e.onclick=()=>{const r=R.find(x=>x.uid===e.dataset.u);if(!r||r.uid===ON.uid)return;RK.sel=r.gh?r.uid:null;RK.nogh=r.gh?'':r.alias;rkList()});
+  return `<div class="rkr${r.uid===ON.uid?' me':''}${r.uid===RK.sel?' sel':''}" data-u="${esc(String(r.uid||''))}"><span class="n">${pos}</span><span class="capd">${capSVG(capOf(r))}</span><span class="a">${esc(String(r.alias||'').slice(0,16))}${r.gh?' 👻':''}</span><span class="t">${fmt(r.t)}</span></div>`}).join('');
+ L.querySelectorAll('.rkr').forEach(e=>e.onclick=()=>{const r=R.find(x=>x.uid===e.dataset.u);if(!r)return;RK.sel=r.gh?r.uid:null;RK.nogh=r.gh?'':(r.uid===ON.uid?'tu':r.alias);rkList()});
  rkBtn()}
 loadPF();if(PF&&PF.est&&EST.includes(PF.est))setEst(PF.est);drawPF();loadQ();drawQ();drawChips();drawPool();lligaBtn();reset();loop();goScr('menu');
 // PORTADA A PANTALLA COMPLETA (v6.1): es tanca en tocar (i activa pantalla completa i so) o sola als 4 s
