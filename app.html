@@ -380,9 +380,18 @@ body.xat #xatB{display:block}
 #xatP[hidden]{display:none}
 #xatP button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:40px;font-size:13px;font-weight:600;padding:2px}
 #xatP .x{grid-column:1/-1;background:var(--pool);border-color:var(--pool);color:#fff;font-size:15px}
-#xatT{position:fixed;right:10px;bottom:calc(158px + env(safe-area-inset-bottom));z-index:9000;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none;max-width:64vw}
+#xatT{position:fixed;right:10px;bottom:calc(158px + env(safe-area-inset-bottom));z-index:9000;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none;max-width:47vw}
 #xatT div{background:rgba(11,74,134,.94);color:#fff;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:opacity .4s,transform .4s}
 #xatT div.out{opacity:0;transform:translateX(20px)}#xatT b{color:#F2C230}
+#iMul .chips.ro button:disabled{opacity:1;color:var(--mut)}#iMul .chips.ro button[aria-pressed=true]:disabled{color:#fff}
+#prpB{display:none;position:fixed;left:10px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:8999;width:54px;height:54px;border-radius:50%;border:0;background:var(--pool);font-size:26px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+body.xat #prpB{display:block}
+#prpP{position:fixed;left:0;right:0;bottom:0;z-index:9001;background:var(--card);border-radius:18px 18px 0 0;padding:12px 10px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.35)}
+#prpP[hidden]{display:none}#prpP .pt{font-weight:800;font-size:17px;margin:0 0 8px}#prpP .chips button{min-height:40px;font-size:13px}
+#prpP .pb2{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:6px}#prpP .pb2 button{min-height:48px;border-radius:12px;border:0;font-weight:800;font-size:17px}#prpP .x{background:var(--line);color:var(--ink)}#prpP .ok{background:var(--y);color:#2a2200}
+#xatL{position:fixed;left:10px;bottom:calc(158px + env(safe-area-inset-bottom));z-index:9000;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none;max-width:47vw}
+#xatL div{background:#F2C230;color:#2a2200;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:opacity .4s,transform .4s}
+#xatL div.tap{pointer-events:auto;cursor:pointer;outline:2px solid #0b4a86}#xatL small{display:block;font-size:12px;opacity:.8}#xatL div.out{opacity:0;transform:translateX(-20px)}
 #iMul .rke{color:var(--mut);text-align:center;padding:24px 8px;font-size:15px}
 </style>
  <div id="iFit" class="ipan" hidden>
@@ -407,7 +416,7 @@ body.xat #xatB{display:block}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v8.7</div>
+ <div class="ver">Prototip v8.8</div>
 </section>
 
 <style>
@@ -2169,11 +2178,11 @@ function drawLv(el){
  // sala d'espera
  const r=LV.room,js=lvJ(),hn=(js.find(([u])=>u===r.host)||[0,{alias:'el creador'}])[1].alias;
  el.innerHTML=`<button class="back" id="mBk">← Sortir de la sala</button><h2>⚡ Sala ${esc(LV.code)}</h2><div class="rk">
-  <div class="otx">Digues el codi <b>${esc(LV.code)}</b> als companys perquè entrin.${LV.host?' Tria la prova:':`<br>Prova: <b>${esc(lvTxt(r))}</b>`}</div>
-  ${LV.host?`<div class="chips" id="lsE">${EST.map(e=>`<button data-v="${e}" aria-pressed="${e===r.est}">${nomE(e)}</button>`).join('')}</div>
-  <div class="chips" id="lsD">${DOK[r.est].map(x=>`<button data-v="${x}" aria-pressed="${x===+r.dist}">${x} m</button>`).join('')}</div>
-  <div class="chips rkc"><button id="lsC0" aria-label="Categoria anterior">‹</button><button aria-pressed="true" id="lsCn">${catN(r.cat)}</button><button id="lsC1" aria-label="Categoria següent">›</button></div>
-  <div class="chips" id="lsF">${DIFS.map(x=>`<button data-v="${x[0]}" aria-pressed="${x[0]===r.dif}">${x[1]}</button>`).join('')}</div>`:''}
+  <div class="otx">Digues el codi <b>${esc(LV.code)}</b> als companys perquè entrin.${LV.host?' Tria la prova:':` Prova que ha triat ${esc(String(hn).slice(0,16))} (amb 🏊 en pots proposar una altra):`}</div>
+  ${(()=>{const dz=LV.host?'':' disabled';return `<div class="chips lsx${LV.host?'':' ro'}" id="lsE">${EST.map(e=>`<button data-v="${e}" aria-pressed="${e===r.est}"${dz}>${nomE(e)}</button>`).join('')}</div>
+  <div class="chips lsx${LV.host?'':' ro'}" id="lsD">${DOK[r.est].map(x=>`<button data-v="${x}" aria-pressed="${x===+r.dist}"${dz}>${x} m</button>`).join('')}</div>
+  <div class="chips rkc lsx${LV.host?'':' ro'}"><button id="lsC0" aria-label="Categoria anterior"${dz}>‹</button><button aria-pressed="true" id="lsCn"${dz}>${catN(r.cat)}</button><button id="lsC1" aria-label="Categoria següent"${dz}>›</button></div>
+  <div class="chips lsx${LV.host?'':' ro'}" id="lsF">${DIFS.map(x=>`<button data-v="${x[0]}" aria-pressed="${x[0]===r.dif}"${dz}>${x[1]}</button>`).join('')}</div>`})()}
   <div class="rkl">${js.map(([u,p],k)=>`<div class="rkr${u===ON.uid?' me':''}"><span class="n">${k+1}</span><span class="capd">${capSVG(capOf(p))}</span><span class="a">${esc(String(p.alias).slice(0,16))}${u===r.host?' ⭐':''}</span><span class="t">${p.on===false?'📴':typeof p.t==='number'&&r.n?fmt(p.t):p.dq&&r.n?'DQ':'✓'}</span></div>`).join('')}</div>
   ${LV.host?`<button class="mb y" id="lsGo" style="margin:6px 0 0;min-height:54px" ${js.length<2?'disabled':''}>${js.length<2?'Esperant companys…':`🏁 Començar (${js.length} nedadors)`}</button>`:`<div class="rkh">Esperant que ${esc(String(hn).slice(0,16))} comenci la cursa…</div>`}</div>`;
  $('mBk').onclick=()=>{lvLeave();ON.view='lv0';drawMul()};
@@ -2182,20 +2191,46 @@ function drawLv(el){
   const cc=dd=>{const i=CATS.findIndex(x=>x[0]===r.cat);lvSet('cat',CATS[(i+dd+CATS.length)%CATS.length][0])};$('lsC0').onclick=()=>cc(-1);$('lsC1').onclick=()=>cc(1);$('lsCn').onclick=()=>cc(1)}}
 function lvOpen(){LS={est:EST.includes(est)?est:'lliure',dist,cat:icat||(PF&&PF.cat)||'pbj',dif:AJ.dif||'n'};ON.err='';ON.view='lv0';drawMul()}
 // v8.6 XAT DE LA SALA (Jaime 20/12/2026): només missatges predefinits (res d'escriure lliure), surten com a bombolles al lateral uns segons.
-const XMS=['👋 Hola!','🍀 Bona sort!','😎 Que guai!','👍 Nada mal!','🐟 Peix veloç!',"🛟 No t'ofeguis!",'🤝 Ben jugat!','🔁 Una altra?','⏳ Espereu-me!','🏊 Fem crol','🔙 Fem esquena','🐸 Fem braça','🦋 Fem papallona','🔀 Fem estils','📏 25 m','📏 50 m','📏 100 m','📏 200 m','🟢 Fàcil','🟡 Normal','🔴 Expert',"🚪 Me n'he d'anar",'🐠 Adéu, peix!','💧 A ti ni agua!'];
+const XMS=['👋 Hola!','🍀 Bona sort!','😎 Que guai!','👍 Nada mal!','🐟 Peix veloç!',"🛟 No t'ofeguis!",'🤝 Ben jugat!','🔁 Una altra?','⏳ Espereu-me!',null,null,null,null,null,null,null,null,null,null,null,null,"🚪 Me n'he d'anar",'🐠 Adéu, peix!','💧 A ti ni agua!','✅ Sí','❌ No',"😖 Ahhh, m'ha agafat una rampa!",'😏 Que morra!','☝️ Em fa mal el dit!','🏁 Ja has arribat?','🦋 1000 papa!'];
 let XT=0;
-function xatVis(){const on=ONLINE&&!!LV&&!!LV.room&&((document.body.dataset.scr==='inici'&&ON.view==='sala')||(scrJoc&&state==='end'&&LV.done));document.body.classList.toggle('xat',on);if(!on&&$('xatP'))$('xatP').hidden=true}
+function xatVis(){const on=ONLINE&&!!LV&&!!LV.room&&((document.body.dataset.scr==='inici'&&ON.view==='sala')||(scrJoc&&state==='end'&&LV.done));document.body.classList.toggle('xat',on);if(!on){if($('xatP'))$('xatP').hidden=true;if($('prpP'))$('prpP').hidden=true}}
 function xatInit(){if($('xatB'))return;const b=document.createElement('button');b.id='xatB';b.setAttribute('aria-label','Missatges');b.textContent='💬';document.body.appendChild(b);
- const p=document.createElement('div');p.id='xatP';p.hidden=true;p.innerHTML=XMS.map((m,i)=>`<button data-k="${i}">${m}</button>`).join('')+'<button class="x">Tancar</button>';document.body.appendChild(p);
+ const p=document.createElement('div');p.id='xatP';p.hidden=true;p.innerHTML=XMS.map((m,i)=>m?`<button data-k="${i}">${m}</button>`:'').join('')+'<button class="x">Tancar</button>';document.body.appendChild(p);
  const t=document.createElement('div');t.id='xatT';t.setAttribute('aria-live','polite');document.body.appendChild(t);
- b.onclick=()=>{p.hidden=!p.hidden};p.querySelectorAll('button').forEach(x=>x.onclick=()=>{p.hidden=true;if(x.dataset.k!=null)xatSend(+x.dataset.k)});
+ b.onclick=()=>{p.hidden=!p.hidden;if($('prpP'))$('prpP').hidden=true};prpInit();p.querySelectorAll('button').forEach(x=>x.onclick=()=>{p.hidden=true;if(x.dataset.k!=null)xatSend(+x.dataset.k)});
  setInterval(xatVis,300)}
-function xatSend(k){if(!LV||!RT||now()-XT<1.5)return;XT=now();
+function xatSend(k){if(!LV||!RT||now()-XT<.8)return;XT=now();
  RT.m.push(RT.m.ref(RT.db,`sales/${LV.code}/m`),{u:ON.uid,a:String(PF.alias).slice(0,16),k,t:RT.m.serverTimestamp()}).catch(()=>{})}
 function xatRx(r){if(!LV)return;LV.seen=LV.seen||{};const ms=Object.entries(r.m||{}).filter(([id,m])=>m&&!LV.seen[id]).sort((a,b)=>(a[1].t||0)-(b[1].t||0));
- ms.forEach(([id,m])=>{LV.seen[id]=1;if((m.t||0)<LV.since-3000||XMS[m.k]==null)return;xatToast(m)})}
+ ms.forEach(([id,m])=>{LV.seen[id]=1;if((m.t||0)<LV.since-3000)return;if(m.p){if(prpOk(m.p))prpToast(m);return}if(XMS[m.k]==null)return;xatToast(m)})}
 function xatToast(m){const T=$('xatT');if(!T)return;const e=document.createElement('div');e.innerHTML=`<b>${esc(String(m.a||'').slice(0,16))}</b> ${XMS[m.k]}`;T.appendChild(e);
  while(T.children.length>4)T.firstChild.remove();setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},10000);try{sfx('tap')}catch(er){}}
+// v8.8 PROPOSTES DE PROVA (Jaime 20/12/2026): botó 🏊 a l'esquerra per proposar estil, distància, categoria i dificultat.
+// Surten com a bombolles a l'esquerra (les frases, a la dreta). El creador pot tocar-ne una per triar-la.
+let PP={};
+function prpInit(){if($('prpB'))return;const b=document.createElement('button');b.id='prpB';b.setAttribute('aria-label','Proposar una prova');b.textContent='🏊';document.body.appendChild(b);
+ const p=document.createElement('div');p.id='prpP';p.hidden=true;document.body.appendChild(p);
+ const t=document.createElement('div');t.id='xatL';t.setAttribute('aria-live','polite');document.body.appendChild(t);
+ b.onclick=()=>{if(!p.hidden){p.hidden=true;return}const r=(LV&&LV.room)||{};PP={est:r.est||'lliure',dist:+r.dist||50,cat:r.cat||'pbj',dif:r.dif||'n'};$('xatP').hidden=true;p.hidden=false;prpDraw()}}
+function prpDraw(){const p=$('prpP');if(!p)return;if(!DOK[PP.est].includes(PP.dist))PP.dist=DOK[PP.est].includes(50)?50:DOK[PP.est][0];
+ p.innerHTML=`<div class="pt">🏊 Proposa una prova</div>
+ <div class="chips" id="ppE">${EST.map(e=>`<button data-v="${e}" aria-pressed="${e===PP.est}">${nomE(e)}</button>`).join('')}</div>
+ <div class="chips" id="ppD">${DOK[PP.est].map(x=>`<button data-v="${x}" aria-pressed="${x===PP.dist}">${x} m</button>`).join('')}</div>
+ <div class="chips rkc"><button id="ppC0" aria-label="Categoria anterior">‹</button><button aria-pressed="true" id="ppCn">${catN(PP.cat)}</button><button id="ppC1" aria-label="Categoria següent">›</button></div>
+ <div class="chips" id="ppF">${DIFS.map(x=>`<button data-v="${x[0]}" aria-pressed="${x[0]===PP.dif}">${x[1]}</button>`).join('')}</div>
+ <div class="pb2"><button class="x" id="ppX">Tancar</button><button class="ok" id="ppOk">Proposar</button></div>`;
+ const ch=(id,k,num)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{PP[k]=num?+b.dataset.v:b.dataset.v;prpDraw()});ch('ppE','est');ch('ppD','dist',1);ch('ppF','dif');
+ const cc=dd=>{const i=CATS.findIndex(x=>x[0]===PP.cat);PP.cat=CATS[(i+dd+CATS.length)%CATS.length][0];prpDraw()};$('ppC0').onclick=()=>cc(-1);$('ppC1').onclick=()=>cc(1);$('ppCn').onclick=()=>cc(1);
+ $('ppX').onclick=()=>{p.hidden=true};$('ppOk').onclick=()=>{p.hidden=true;prpSend()}}
+function prpSend(){if(!LV||!RT||now()-XT<.8)return;XT=now();
+ RT.m.push(RT.m.ref(RT.db,`sales/${LV.code}/m`),{u:ON.uid,a:String(PF.alias).slice(0,16),p:{est:PP.est,dist:PP.dist,cat:PP.cat,dif:PP.dif},t:RT.m.serverTimestamp()}).catch(()=>{})}
+const prpOk=p=>!!p&&EST.includes(p.est)&&DOK[p.est]&&DOK[p.est].includes(+p.dist)&&CATS.some(c=>c[0]===p.cat)&&DIFS.some(x=>x[0]===p.dif);
+function prpToast(m){const T=$('xatL');if(!T)return;const p=m.p,e=document.createElement('div'),h=LV&&LV.host;
+ e.innerHTML=`<b>${esc(String(m.a||'').slice(0,16))}</b> proposa:<br>${esc(lvTxt(p))}${h?'<small>Toca per triar-la</small>':''}`;
+ if(h){e.classList.add('tap');e.onclick=()=>{lvApply(p);e.remove()}}
+ T.appendChild(e);while(T.children.length>3)T.firstChild.remove();setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},12000);try{sfx('tap')}catch(er){}}
+async function lvApply(p){if(!LV||!LV.host||!RT||!prpOk(p))return;const n={est:p.est,dist:+p.dist,cat:p.cat,dif:p.dif};LV.room=Object.assign({},LV.room,n);drawMul();
+ try{await RT.m.update(RT.m.ref(RT.db,'sales/'+LV.code),Object.assign(n,{st:'espera'}))}catch(e){}}
 function rkList(){const L=$('rkL');if(!L)return;
  if(RK.err){L.innerHTML=`<div class="rke">${esc(RK.err)}</div>`;return}
  if(!RK.rows){L.innerHTML='<div class="rke">Carregant…</div>';return}
