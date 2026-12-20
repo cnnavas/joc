@@ -370,6 +370,15 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 #iMul .rkr{cursor:pointer}#iMul .rkr.sel{outline:2.5px solid var(--pool);outline-offset:-2px}
 #iMul #rkB .mb{margin:6px 0 0;min-height:54px;font-size:20px}#iMul .rkh{font-size:13px;color:var(--mut);text-align:center;margin:6px 0 4px}
 .sw.ghost{opacity:.55}
+#xatB{display:none;position:fixed;right:10px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:8999;width:54px;height:54px;border-radius:50%;border:0;background:var(--y);font-size:26px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+body.xat #xatB{display:block}
+#xatP{position:fixed;left:0;right:0;bottom:0;z-index:9001;background:var(--card);border-radius:18px 18px 0 0;padding:12px 10px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#xatP[hidden]{display:none}
+#xatP button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:40px;font-size:13px;font-weight:600;padding:2px}
+#xatP .x{grid-column:1/-1;background:var(--pool);border-color:var(--pool);color:#fff;font-size:15px}
+#xatT{position:fixed;right:8px;top:20%;z-index:9000;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none;max-width:64vw}
+#xatT div{background:rgba(11,74,134,.94);color:#fff;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:opacity .4s,transform .4s}
+#xatT div.out{opacity:0;transform:translateX(20px)}#xatT b{color:#F2C230}
 #iMul .rke{color:var(--mut);text-align:center;padding:24px 8px;font-size:15px}
 </style>
  <div id="iFit" class="ipan" hidden>
@@ -394,7 +403,7 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v8.5</div>
+ <div class="ver">Prototip v8.6</div>
 </section>
 
 <style>
@@ -2107,20 +2116,20 @@ async function lvJoin(code,host){code=String(code||'').replace(/\D/g,'').slice(0
   await m.set(me,Object.assign(profD(),{o:m.serverTimestamp(),on:true}));m.onDisconnect(me).update({on:false});
   if(LV&&LV.unsub)LV.unsub();
   LV={code,host:!!host||r.host===ON.uid,room:r,go:false,done:false,lw:0,rec:false,n:r.st==='cursa'?(r.n||1):(r.n||0)};ON.err='';ON.view='sala';
-  LV.unsub=m.onValue(m.ref(R.db,'sales/'+code),sn=>lvUpd(sn.val()));drawMul()}
+  LV.shown=now();LV.since=sNow();LV.seen={};Object.keys(r.m||{}).forEach(k=>LV.seen[k]=1);xatInit();LV.unsub=m.onValue(m.ref(R.db,'sales/'+code),sn=>lvUpd(sn.val()));drawMul()}
  catch(e){console.warn('sala',e);lvErr(e&&/permission/i.test(String(e.code||e.message))?"El codi del club no està activat per a les sales. Avisa l'entrenador.":"No s'ha pogut entrar a la sala.")}}
 function lvUpd(r){if(!LV)return;
  if(!r){const inLobby=ON.view==='sala';lvClose();if(inLobby){ON.err="La sala s'ha tancat";ON.view='lv0';drawMul()}return}
- LV.room=r;const busy=state==='race'||state==='ready';
+ LV.room=r;xatRx(r);const busy=state==='race'||state==='ready';
  if(r.st==='cursa'&&(r.n||1)!==LV.n&&r.j&&r.j[ON.uid]&&!busy){lvGo();return}
  if(ON.view==='sala'&&document.body.dataset.scr==='inici')drawMul();
  if(LV.go){lvBots();if(state==='end'&&LV.done&&scrJoc)result(LV.rec)}}
 function lvClose(){if(LV&&LV.unsub)try{LV.unsub()}catch(e){}LV=null}
 async function lvLeave(){const L=LV;lvClose();if(!L||!RT)return;const m=RT.m;
  try{if(L.host)await m.remove(m.ref(RT.db,'sales/'+L.code));else await m.remove(m.ref(RT.db,`sales/${L.code}/j/${ON.uid}`))}catch(e){}}
-function lvBack(){if(state==='race'||state==='ready')return;scrJoc=false;reset();hud();goScr('mul');if(LV&&LV.host&&RT)RT.m.update(RT.m.ref(RT.db,'sales/'+LV.code),{st:'espera'}).catch(()=>{})}
+function lvBack(){if(state==='race'||state==='ready')return;if(LV)LV.shown=now();scrJoc=false;reset();hud();goScr('mul');if(LV&&LV.host&&RT)RT.m.update(RT.m.ref(RT.db,'sales/'+LV.code),{st:'espera'}).catch(()=>{})}
 async function lvStart(){if(!LV||!LV.host)return;const m=RT.m;
- const u={st:'cursa',t0:sNow()+9000,n:(LV.room.n||0)+1};lvJ().forEach(([k])=>{u[`j/${k}/t`]=null;u[`j/${k}/dq`]=null;u[`j/${k}/d`]=0;u[`j/${k}/tt`]=0;u[`j/${k}/v`]=0});
+ const u={st:'cursa',t0:sNow()+9000,n:(LV.room.n||0)+1,m:null};lvJ().forEach(([k])=>{u[`j/${k}/t`]=null;u[`j/${k}/dq`]=null;u[`j/${k}/d`]=0;u[`j/${k}/tt`]=0;u[`j/${k}/v`]=0});
  try{await m.update(m.ref(RT.db,'sales/'+LV.code),u)}catch(e){lvErr("No s'ha pogut començar")}}
 async function lvSet(k,v){if(!LV||!LV.host||!RT)return;const r=LV.room,n={est:r.est,dist:+r.dist,cat:r.cat,dif:r.dif};n[k]=v;if(!DOK[n.est].includes(n.dist))n.dist=DOK[n.est].includes(50)?50:DOK[n.est][0];
  LV.room=Object.assign({},r,n);drawMul();try{await RT.m.update(RT.m.ref(RT.db,'sales/'+LV.code),Object.assign(n,{st:'espera'}))}catch(e){}}
@@ -2164,10 +2173,25 @@ function drawLv(el){
   <div class="rkl">${js.map(([u,p],k)=>`<div class="rkr${u===ON.uid?' me':''}"><span class="n">${k+1}</span><span class="capd">${capSVG(capOf(p))}</span><span class="a">${esc(String(p.alias).slice(0,16))}${u===r.host?' ⭐':''}</span><span class="t">${p.on===false?'📴':typeof p.t==='number'&&r.n?fmt(p.t):p.dq&&r.n?'DQ':'✓'}</span></div>`).join('')}</div>
   ${LV.host?`<button class="mb y" id="lsGo" style="margin:6px 0 0;min-height:54px" ${js.length<2?'disabled':''}>${js.length<2?'Esperant companys…':`🏁 Començar (${js.length} nedadors)`}</button>`:`<div class="rkh">Esperant que ${esc(String(hn).slice(0,16))} comenci la cursa…</div>`}</div>`;
  $('mBk').onclick=()=>{lvLeave();ON.view='lv0';drawMul()};
- if($('lsGo'))$('lsGo').onclick=()=>{$('lsGo').disabled=true;lvStart()};
+ if($('lsGo'))$('lsGo').onclick=()=>{if(now()-(LV.shown||0)<.9)return;$('lsGo').disabled=true;lvStart()};
  if(LV.host){const ch=(id,k,num)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>lvSet(k,num?+b.dataset.v:b.dataset.v));ch('lsE','est');ch('lsD','dist',1);ch('lsF','dif');
   const cc=dd=>{const i=CATS.findIndex(x=>x[0]===r.cat);lvSet('cat',CATS[(i+dd+CATS.length)%CATS.length][0])};$('lsC0').onclick=()=>cc(-1);$('lsC1').onclick=()=>cc(1);$('lsCn').onclick=()=>cc(1)}}
 function lvOpen(){LS={est:EST.includes(est)?est:'lliure',dist,cat:icat||(PF&&PF.cat)||'pbj',dif:AJ.dif||'n'};ON.err='';ON.view='lv0';drawMul()}
+// v8.6 XAT DE LA SALA (Jaime 20/12/2026): només missatges predefinits (res d'escriure lliure), surten com a bombolles al lateral uns segons.
+const XMS=['👋 Hola!','🍀 Bona sort!','😎 Que guai!','👍 Gens malament!','🐟 Peix veloç!',"🛟 No t'ofeguis!",'🤝 Ben jugat!','🔁 Una altra?','⏳ Espereu-me!','🏊 Fem crol','🔙 Fem esquena','🐸 Fem braça','🦋 Fem papallona','🔀 Fem estils','📏 25 m','📏 50 m','📏 100 m','📏 200 m','🟢 Fàcil','🟡 Normal','🔴 Expert',"🚪 Me n'he d'anar",'🐠 Adéu, peix!'];
+let XT=0;
+function xatVis(){const on=ONLINE&&!!LV&&!!LV.room&&((document.body.dataset.scr==='inici'&&ON.view==='sala')||(scrJoc&&state==='end'&&LV.done));document.body.classList.toggle('xat',on);if(!on&&$('xatP'))$('xatP').hidden=true}
+function xatInit(){if($('xatB'))return;const b=document.createElement('button');b.id='xatB';b.setAttribute('aria-label','Missatges');b.textContent='💬';document.body.appendChild(b);
+ const p=document.createElement('div');p.id='xatP';p.hidden=true;p.innerHTML=XMS.map((m,i)=>`<button data-k="${i}">${m}</button>`).join('')+'<button class="x">Tancar</button>';document.body.appendChild(p);
+ const t=document.createElement('div');t.id='xatT';t.setAttribute('aria-live','polite');document.body.appendChild(t);
+ b.onclick=()=>{p.hidden=!p.hidden};p.querySelectorAll('button').forEach(x=>x.onclick=()=>{p.hidden=true;if(x.dataset.k!=null)xatSend(+x.dataset.k)});
+ setInterval(xatVis,300)}
+function xatSend(k){if(!LV||!RT||now()-XT<1.5)return;XT=now();
+ RT.m.push(RT.m.ref(RT.db,`sales/${LV.code}/m`),{u:ON.uid,a:String(PF.alias).slice(0,16),k,t:RT.m.serverTimestamp()}).catch(()=>{})}
+function xatRx(r){if(!LV)return;LV.seen=LV.seen||{};const ms=Object.entries(r.m||{}).filter(([id,m])=>m&&!LV.seen[id]).sort((a,b)=>(a[1].t||0)-(b[1].t||0));
+ ms.forEach(([id,m])=>{LV.seen[id]=1;if((m.t||0)<LV.since-3000||XMS[m.k]==null)return;xatToast(m)})}
+function xatToast(m){const T=$('xatT');if(!T)return;const e=document.createElement('div');e.innerHTML=`<b>${esc(String(m.a||'').slice(0,16))}</b> ${XMS[m.k]}`;T.appendChild(e);
+ while(T.children.length>4)T.firstChild.remove();setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},4500);try{sfx('tap')}catch(er){}}
 function rkList(){const L=$('rkL');if(!L)return;
  if(RK.err){L.innerHTML=`<div class="rke">${esc(RK.err)}</div>`;return}
  if(!RK.rows){L.innerHTML='<div class="rke">Carregant…</div>';return}
