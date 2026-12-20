@@ -401,7 +401,7 @@ body.xat #xatB{display:block}
 #xatP[hidden]{display:none}
 #xatP button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:40px;font-size:13px;font-weight:600;padding:2px}
 #xatP .x{grid-column:1/-1;background:var(--pool);border-color:var(--pool);color:#fff;font-size:15px}
-#xatT{position:fixed;right:8px;top:20%;z-index:9000;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none;max-width:64vw}
+#xatT{position:fixed;right:10px;bottom:calc(158px + env(safe-area-inset-bottom));z-index:9000;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none;max-width:64vw}
 #xatT div{background:rgba(11,74,134,.94);color:#fff;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:opacity .4s,transform .4s}
 #xatT div.out{opacity:0;transform:translateX(20px)}#xatT b{color:#F2C230}
 #iMul .rke{color:var(--mut);text-align:center;padding:24px 8px;font-size:15px}
@@ -428,7 +428,7 @@ body.xat #xatB{display:block}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v8.6</div>
+ <div class="ver">Prototip v8.7</div>
 </section>
 
 <style>
@@ -2203,7 +2203,7 @@ function drawLv(el){
   const cc=dd=>{const i=CATS.findIndex(x=>x[0]===r.cat);lvSet('cat',CATS[(i+dd+CATS.length)%CATS.length][0])};$('lsC0').onclick=()=>cc(-1);$('lsC1').onclick=()=>cc(1);$('lsCn').onclick=()=>cc(1)}}
 function lvOpen(){LS={est:EST.includes(est)?est:'lliure',dist,cat:icat||(PF&&PF.cat)||'pbj',dif:AJ.dif||'n'};ON.err='';ON.view='lv0';drawMul()}
 // v8.6 XAT DE LA SALA (Jaime 20/12/2026): només missatges predefinits (res d'escriure lliure), surten com a bombolles al lateral uns segons.
-const XMS=['👋 Hola!','🍀 Bona sort!','😎 Que guai!','👍 Gens malament!','🐟 Peix veloç!',"🛟 No t'ofeguis!",'🤝 Ben jugat!','🔁 Una altra?','⏳ Espereu-me!','🏊 Fem crol','🔙 Fem esquena','🐸 Fem braça','🦋 Fem papallona','🔀 Fem estils','📏 25 m','📏 50 m','📏 100 m','📏 200 m','🟢 Fàcil','🟡 Normal','🔴 Expert',"🚪 Me n'he d'anar",'🐠 Adéu, peix!'];
+const XMS=['👋 Hola!','🍀 Bona sort!','😎 Que guai!','👍 Nada mal!','🐟 Peix veloç!',"🛟 No t'ofeguis!",'🤝 Ben jugat!','🔁 Una altra?','⏳ Espereu-me!','🏊 Fem crol','🔙 Fem esquena','🐸 Fem braça','🦋 Fem papallona','🔀 Fem estils','📏 25 m','📏 50 m','📏 100 m','📏 200 m','🟢 Fàcil','🟡 Normal','🔴 Expert',"🚪 Me n'he d'anar",'🐠 Adéu, peix!','💧 A ti ni agua!'];
 let XT=0;
 function xatVis(){const on=ONLINE&&!!LV&&!!LV.room&&((document.body.dataset.scr==='inici'&&ON.view==='sala')||(scrJoc&&state==='end'&&LV.done));document.body.classList.toggle('xat',on);if(!on&&$('xatP'))$('xatP').hidden=true}
 function xatInit(){if($('xatB'))return;const b=document.createElement('button');b.id='xatB';b.setAttribute('aria-label','Missatges');b.textContent='💬';document.body.appendChild(b);
@@ -2216,7 +2216,7 @@ function xatSend(k){if(!LV||!RT||now()-XT<1.5)return;XT=now();
 function xatRx(r){if(!LV)return;LV.seen=LV.seen||{};const ms=Object.entries(r.m||{}).filter(([id,m])=>m&&!LV.seen[id]).sort((a,b)=>(a[1].t||0)-(b[1].t||0));
  ms.forEach(([id,m])=>{LV.seen[id]=1;if((m.t||0)<LV.since-3000||XMS[m.k]==null)return;xatToast(m)})}
 function xatToast(m){const T=$('xatT');if(!T)return;const e=document.createElement('div');e.innerHTML=`<b>${esc(String(m.a||'').slice(0,16))}</b> ${XMS[m.k]}`;T.appendChild(e);
- while(T.children.length>4)T.firstChild.remove();setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},4500);try{sfx('tap')}catch(er){}}
+ while(T.children.length>4)T.firstChild.remove();setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},10000);try{sfx('tap')}catch(er){}}
 function rkList(){const L=$('rkL');if(!L)return;
  if(RK.err){L.innerHTML=`<div class="rke">${esc(RK.err)}</div>`;return}
  if(!RK.rows){L.innerHTML='<div class="rke">Carregant…</div>';return}
