@@ -401,7 +401,7 @@ body.xat #xatB{display:block}
 #xatP[hidden]{display:none}
 #xatP button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:40px;font-size:13px;font-weight:600;padding:2px}
 #xatP .x{grid-column:1/-1;background:var(--pool);border-color:var(--pool);color:#fff;font-size:15px}
-#xatT{position:fixed;right:10px;bottom:calc(158px + env(safe-area-inset-bottom));z-index:9000;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none;max-width:47vw}
+#xatT{position:fixed;right:10px;bottom:calc(220px + env(safe-area-inset-bottom));z-index:9000;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none;max-width:47vw}
 #xatT div{background:rgba(11,74,134,.94);color:#fff;border-radius:14px 14px 4px 14px;padding:7px 11px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:opacity .4s,transform .4s}
 #xatT div.out{opacity:0;transform:translateX(20px)}#xatT b{color:#F2C230}
 #iMul .chips.ro button:disabled{opacity:1;color:var(--mut)}#iMul .chips.ro button[aria-pressed=true]:disabled{color:#fff}
@@ -413,6 +413,39 @@ body.xat #prpB{display:block}
 #xatL{position:fixed;left:10px;bottom:calc(158px + env(safe-area-inset-bottom));z-index:9000;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none;max-width:47vw}
 #xatL div{background:#F2C230;color:#2a2200;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:opacity .4s,transform .4s}
 #xatL div.tap{pointer-events:auto;cursor:pointer;outline:2px solid #0b4a86}#xatL small{display:block;font-size:12px;opacity:.8}#xatL div.out{opacity:0;transform:translateX(-20px)}
+#emoB{display:none;position:fixed;right:10px;bottom:calc(158px + env(safe-area-inset-bottom));z-index:8999;width:54px;height:54px;border-radius:50%;border:0;background:#ff8a00;font-size:26px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+body.xat #emoB{display:block}
+#emoP{position:fixed;left:0;right:0;bottom:0;z-index:9001;background:var(--card);border-radius:18px 18px 0 0;padding:12px 10px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#emoP[hidden]{display:none}#emoP button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;min-height:70px;font-size:13px;font-weight:700;padding:4px 2px}
+#emoP button span{display:block;font-size:30px;line-height:1.1}#emoP .x{grid-column:1/-1;min-height:46px;background:var(--pool);border-color:var(--pool);color:#fff;font-size:15px}
+#emoV{position:fixed;left:50%;top:14%;z-index:9002;width:240px;margin-left:-120px;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
+#emoV.on{opacity:1;transform:scale(1)}#emoV[hidden]{display:none}
+#emoV .sc{position:relative;height:150px;border-radius:20px;overflow:hidden;background:linear-gradient(#bfe6ff,#e9f6ff 55%);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#emoV .ag{position:absolute;left:-20px;right:-20px;bottom:0;height:52px;z-index:3;opacity:.88;background:linear-gradient(#2a9fe0,#0b4a86);border-radius:40% 40% 0 0/14px 14px 0 0;animation:emW 1.2s ease-in-out infinite alternate}
+#emoV .hd{position:absolute;left:50%;bottom:30px;width:64px;height:64px;margin-left:-32px;z-index:2}
+#emoV .fz{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:52px;line-height:58px}
+#emoV .cp{position:absolute;left:4px;top:0;width:56px;height:56px;clip-path:inset(0 0 58% 0);z-index:3}
+#emoV .pa{position:absolute;bottom:56px;font-style:normal;font-size:22px;opacity:0;z-index:4;font-weight:900;color:#0b4a86;animation:3s var(--dl) ease-out infinite}
+#emoV .lb{margin-top:6px;text-align:center;background:rgba(11,74,134,.94);color:#fff;border-radius:12px;padding:6px 10px;font-size:15px;font-weight:600}#emoV .lb b{color:#F2C230}
+#emoV .up{animation-name:emUp}#emoV .fly{animation-name:emFly}#emoV .fall{bottom:96px;animation-name:emFall;animation-duration:1.4s}
+#emoV .orb{bottom:10px;font-size:34px;z-index:5;opacity:1;left:42%!important;animation:emOrb 3s linear infinite}#emoV .s6,#emoV .s7{bottom:70px;font-size:34px;opacity:1;animation:emS 0.5s ease-in-out infinite alternate}#emoV .s6{left:16%!important}#emoV .s7{left:70%!important;animation-delay:.5s}
+.e-ofe .hd{animation:emSink 3.2s ease-in forwards}.e-esq .hd{animation:emBob .35s ease-in-out infinite alternate}
+.e-cam .hd{animation:emJump .6s ease-out infinite alternate}.e-dor .hd{animation:emFloat 1.6s ease-in-out infinite alternate}
+.e-tau .hd{animation:emShake .12s linear infinite}.e-s67 .hd{animation:emSide .5s ease-in-out infinite alternate}
+.e-riu .hd{animation:emBob .18s ease-in-out infinite alternate}.e-enf .hd{animation:emShake .09s linear infinite}.e-enf .fz{filter:drop-shadow(0 0 6px #ff3b2b)}
+.e-plo .ag{animation:emRise 3.2s ease-in forwards}.e-plo .hd{animation:emBob .8s ease-in-out infinite alternate}
+@keyframes emW{to{transform:translateX(14px)}}
+@keyframes emUp{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x)*.4),-110px) scale(1.2)}}
+@keyframes emFly{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}}
+@keyframes emFall{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:.2;transform:translateY(60px)}}
+@keyframes emOrb{0%{transform:translateX(-95px) scaleX(-1)}49%{transform:translateX(85px) scaleX(-1)}50%{transform:translateX(85px) scaleX(1)}100%{transform:translateX(-95px) scaleX(1)}}
+@keyframes emS{from{transform:translateY(16px)}to{transform:translateY(-16px)}}
+@keyframes emSink{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-8px) rotate(-10deg)}60%{transform:translateY(20px) rotate(12deg)}100%{transform:translateY(80px) rotate(-8deg)}}
+@keyframes emBob{to{transform:translateY(-8px)}}@keyframes emJump{to{transform:translateY(-46px) rotate(-6deg)}}
+@keyframes emFloat{from{transform:rotate(-70deg) translateY(8px)}to{transform:rotate(-80deg) translateY(2px)}}
+@keyframes emShake{0%{transform:translateX(-4px)}50%{transform:translateX(4px)}100%{transform:translateX(-4px)}}
+@keyframes emSide{from{transform:translateX(-14px) rotate(-8deg)}to{transform:translateX(14px) rotate(8deg)}}
+@keyframes emRise{to{height:96px}}
 #iMul .rke{color:var(--mut);text-align:center;padding:24px 8px;font-size:15px}
 </style>
  <div id="iFit" class="ipan" hidden>
@@ -437,7 +470,7 @@ body.xat #prpB{display:block}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v8.8</div>
+ <div class="ver">Prototip v8.9</div>
 </section>
 
 <style>
@@ -2212,18 +2245,18 @@ function drawLv(el){
   const cc=dd=>{const i=CATS.findIndex(x=>x[0]===r.cat);lvSet('cat',CATS[(i+dd+CATS.length)%CATS.length][0])};$('lsC0').onclick=()=>cc(-1);$('lsC1').onclick=()=>cc(1);$('lsCn').onclick=()=>cc(1)}}
 function lvOpen(){LS={est:EST.includes(est)?est:'lliure',dist,cat:icat||(PF&&PF.cat)||'pbj',dif:AJ.dif||'n'};ON.err='';ON.view='lv0';drawMul()}
 // v8.6 XAT DE LA SALA (Jaime 20/12/2026): només missatges predefinits (res d'escriure lliure), surten com a bombolles al lateral uns segons.
-const XMS=['👋 Hola!','🍀 Bona sort!','😎 Que guai!','👍 Nada mal!','🐟 Peix veloç!',"🛟 No t'ofeguis!",'🤝 Ben jugat!','🔁 Una altra?','⏳ Espereu-me!',null,null,null,null,null,null,null,null,null,null,null,null,"🚪 Me n'he d'anar",'🐠 Adéu, peix!','💧 A ti ni agua!','✅ Sí','❌ No',"😖 Ahhh, m'ha agafat una rampa!",'😏 Que morra!','☝️ Em fa mal el dit!','🏁 Ja has arribat?','🦋 1000 papa!'];
+const XMS=['👋 Hola!','🍀 Bona sort!','😎 Que guai!','👍 Nada mal!','🐟 Peix veloç!',"🛟 No t'ofeguis!",'🤝 Ben jugat!','🔁 Una altra?','⏳ Espereu-me!',null,null,null,null,null,null,null,null,null,null,null,null,"🚪 Me n'he d'anar",'🐠 Adéu, peix!','💧 A ti ni agua!','✅ Yes','❌ No',"😖 Ahhh, m'ha agafat una rampa!",'😏 Que morra!','☝️ Em fa mal el dit!','🏁 Ja has arribat?','🦋 1000 papa!','😣 Ay, me meo','🤙 Bro','🐾 Garras y gofos','🕰️ Que son estas horas?'];
 let XT=0;
-function xatVis(){const on=ONLINE&&!!LV&&!!LV.room&&((document.body.dataset.scr==='inici'&&ON.view==='sala')||(scrJoc&&state==='end'&&LV.done));document.body.classList.toggle('xat',on);if(!on){if($('xatP'))$('xatP').hidden=true;if($('prpP'))$('prpP').hidden=true}}
+function xatVis(){const on=ONLINE&&!!LV&&!!LV.room&&((document.body.dataset.scr==='inici'&&ON.view==='sala')||(scrJoc&&state==='end'&&LV.done));document.body.classList.toggle('xat',on);if(!on){['xatP','prpP','emoP'].forEach(k=>{if($(k))$(k).hidden=true})}}
 function xatInit(){if($('xatB'))return;const b=document.createElement('button');b.id='xatB';b.setAttribute('aria-label','Missatges');b.textContent='💬';document.body.appendChild(b);
  const p=document.createElement('div');p.id='xatP';p.hidden=true;p.innerHTML=XMS.map((m,i)=>m?`<button data-k="${i}">${m}</button>`:'').join('')+'<button class="x">Tancar</button>';document.body.appendChild(p);
  const t=document.createElement('div');t.id='xatT';t.setAttribute('aria-live','polite');document.body.appendChild(t);
- b.onclick=()=>{p.hidden=!p.hidden;if($('prpP'))$('prpP').hidden=true};prpInit();p.querySelectorAll('button').forEach(x=>x.onclick=()=>{p.hidden=true;if(x.dataset.k!=null)xatSend(+x.dataset.k)});
+ b.onclick=()=>{p.hidden=!p.hidden;['prpP','emoP'].forEach(k=>{if($(k))$(k).hidden=true})};prpInit();emoInit();p.querySelectorAll('button').forEach(x=>x.onclick=()=>{p.hidden=true;if(x.dataset.k!=null)xatSend(+x.dataset.k)});
  setInterval(xatVis,300)}
 function xatSend(k){if(!LV||!RT||now()-XT<.8)return;XT=now();
  RT.m.push(RT.m.ref(RT.db,`sales/${LV.code}/m`),{u:ON.uid,a:String(PF.alias).slice(0,16),k,t:RT.m.serverTimestamp()}).catch(()=>{})}
 function xatRx(r){if(!LV)return;LV.seen=LV.seen||{};const ms=Object.entries(r.m||{}).filter(([id,m])=>m&&!LV.seen[id]).sort((a,b)=>(a[1].t||0)-(b[1].t||0));
- ms.forEach(([id,m])=>{LV.seen[id]=1;if((m.t||0)<LV.since-3000)return;if(m.p){if(prpOk(m.p))prpToast(m);return}if(XMS[m.k]==null)return;xatToast(m)})}
+ ms.forEach(([id,m])=>{LV.seen[id]=1;if((m.t||0)<LV.since-3000)return;if(m.p){if(prpOk(m.p))prpToast(m);return}if(m.e!=null){emoShow(m);return}if(XMS[m.k]==null)return;xatToast(m)})}
 function xatToast(m){const T=$('xatT');if(!T)return;const e=document.createElement('div');e.innerHTML=`<b>${esc(String(m.a||'').slice(0,16))}</b> ${XMS[m.k]}`;T.appendChild(e);
  while(T.children.length>4)T.firstChild.remove();setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},10000);try{sfx('tap')}catch(er){}}
 // v8.8 PROPOSTES DE PROVA (Jaime 20/12/2026): botó 🏊 a l'esquerra per proposar estil, distància, categoria i dificultat.
@@ -2232,7 +2265,7 @@ let PP={};
 function prpInit(){if($('prpB'))return;const b=document.createElement('button');b.id='prpB';b.setAttribute('aria-label','Proposar una prova');b.textContent='🏊';document.body.appendChild(b);
  const p=document.createElement('div');p.id='prpP';p.hidden=true;document.body.appendChild(p);
  const t=document.createElement('div');t.id='xatL';t.setAttribute('aria-live','polite');document.body.appendChild(t);
- b.onclick=()=>{if(!p.hidden){p.hidden=true;return}const r=(LV&&LV.room)||{};PP={est:r.est||'lliure',dist:+r.dist||50,cat:r.cat||'pbj',dif:r.dif||'n'};$('xatP').hidden=true;p.hidden=false;prpDraw()}}
+ b.onclick=()=>{if(!p.hidden){p.hidden=true;return}const r=(LV&&LV.room)||{};PP={est:r.est||'lliure',dist:+r.dist||50,cat:r.cat||'pbj',dif:r.dif||'n'};$('xatP').hidden=true;if($('emoP'))$('emoP').hidden=true;p.hidden=false;prpDraw()}}
 function prpDraw(){const p=$('prpP');if(!p)return;if(!DOK[PP.est].includes(PP.dist))PP.dist=DOK[PP.est].includes(50)?50:DOK[PP.est][0];
  p.innerHTML=`<div class="pt">🏊 Proposa una prova</div>
  <div class="chips" id="ppE">${EST.map(e=>`<button data-v="${e}" aria-pressed="${e===PP.est}">${nomE(e)}</button>`).join('')}</div>
@@ -2252,6 +2285,36 @@ function prpToast(m){const T=$('xatL');if(!T)return;const p=m.p,e=document.creat
  T.appendChild(e);while(T.children.length>3)T.firstChild.remove();setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},12000);try{sfx('tap')}catch(er){}}
 async function lvApply(p){if(!LV||!LV.host||!RT||!prpOk(p))return;const n={est:p.est,dist:+p.dist,cat:p.cat,dif:p.dif};LV.room=Object.assign({},LV.room,n);drawMul();
  try{await RT.m.update(RT.m.ref(RT.db,'sales/'+LV.code),Object.assign(n,{st:'espera'}))}catch(e){}}
+// v8.9 EMOTES DE LA SALA (Jaime 20-22/12/2026): el nadador de qui l'envia fa una animació amb so (a la sala i als resultats, mai durant la cursa).
+// [clau, emoji, nom, cara, partícules [car, quantes, animació]]
+const EMO=[['ofe','🫧','Ofegat','😵',[['🫧',7,'up']]],['esq','💦','Esquitxada','😆',[['💧',9,'fly']]],['cam','🏆','Campió','😎',[['⭐',6,'fly'],['🎉',3,'fly']]],
+ ['dor','😴','Dormint','😴',[['💤',4,'up']]],['tau','🦈','Tauró','😱',[['🦈',1,'orb']]],['s67','🤲','Six-seven','🤪',[['6️⃣',1,'s6'],['7️⃣',1,'s7']]],
+ ['riu','😂','Em pixo de riure','😂',[['JA',5,'up'],['💦',4,'fly']]],['enf','😡','Enfadat','😡',[['💢',3,'fly'],['💨',3,'up']]],['plo','😭','Plorant','😭',[['💧',10,'fall']]]];
+let EMT=0;
+function emoInit(){if($('emoB'))return;const b=document.createElement('button');b.id='emoB';b.setAttribute('aria-label','Emotes');b.textContent='😜';document.body.appendChild(b);
+ const p=document.createElement('div');p.id='emoP';p.hidden=true;p.innerHTML=EMO.map((e,i)=>`<button data-e="${i}"><span>${e[1]}</span>${e[2]}</button>`).join('')+'<button class="x">Tancar</button>';document.body.appendChild(p);
+ const v=document.createElement('div');v.id='emoV';v.hidden=true;document.body.appendChild(v);
+ b.onclick=()=>{p.hidden=!p.hidden;['xatP','prpP'].forEach(k=>{if($(k))$(k).hidden=true})};
+ p.querySelectorAll('button').forEach(x=>x.onclick=()=>{p.hidden=true;if(x.dataset.e!=null)emoSend(+x.dataset.e)})}
+function emoSend(e){if(!LV||!RT||now()-XT<.8)return;XT=now();
+ RT.m.push(RT.m.ref(RT.db,`sales/${LV.code}/m`),{u:ON.uid,a:String(PF.alias).slice(0,16),e,t:RT.m.serverTimestamp()}).catch(()=>{})}
+function emoShow(m){const E=EMO[m.e],V=$('emoV');if(!E||!V||state==='race'||state==='ready')return;
+ const pl=(LV&&LV.room&&LV.room.j&&LV.room.j[m.u])||{},cp=capOf(pl);let pt='';
+ E[4].forEach(([c,n,a])=>{for(let i=0;i<n;i++){const x=Math.round((Math.random()*2-1)*90),y=Math.round(-30-Math.random()*70),dl=(i*0.28+Math.random()*.2).toFixed(2);
+  pt+=`<i class="pa ${a}" style="--x:${x}px;--y:${y}px;--dl:${dl}s;left:${a==='fall'?(i%2?62:38):45+Math.round((Math.random()*2-1)*12)}%">${c}</i>`}});
+ V.className='emo e-'+E[0];V.innerHTML=`<div class="sc"><div class="ag"></div><div class="hd"><span class="cp">${capSVG(cp)}</span><span class="fz">${E[3]}</span></div>${pt}</div><div class="lb"><b>${esc(String(m.a||'').slice(0,16))}</b> ${E[1]} ${E[2]}</div>`;
+ V.hidden=false;void V.offsetWidth;V.classList.add('on');clearTimeout(EMT);EMT=setTimeout(()=>{V.classList.remove('on');setTimeout(()=>{V.hidden=true},400)},3400);emoSo(E[0])}
+function emoSo(k){if(!SND.ok||!AJ.so||!AJ.efx)return;try{const t=ac.currentTime;
+ if(k==='ofe'){sTone(420,1.6,{type:'sine',to:110,vol:.08});for(let i=0;i<9;i++)sTone(300+Math.random()*500,.07,{at:t+.15+i*.17,type:'sine',to:900,vol:.09})}
+ else if(k==='esq'){SFX.splash(.8);setTimeout(()=>SFX.splash(.5),450)}
+ else if(k==='cam'){SFX.fanfare();SFX.cheer(.6)}
+ else if(k==='dor'){[0,1.3].forEach(d=>{sTone(95,.9,{at:t+d,type:'sawtooth',to:70,vol:.05});sTone(300,.6,{at:t+d+.95,type:'sine',to:220,vol:.03})})}
+ else if(k==='tau'){for(let i=0;i<10;i++)sTone(i%2?87:82,.16,{at:t+i*Math.max(.12,.38-i*.03),type:'sawtooth',vol:.09})}
+ else if(k==='s67'){[0,.5,1,1.5].forEach((d,i)=>sTone(i%2?880:660,.22,{at:t+d,type:'square',vol:.06}));
+  try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance('six seven');u.lang='en-US';u.rate=1.1;speechSynthesis.speak(u)}}catch(e){}}
+ else if(k==='riu'){for(let i=0;i<6;i++)sTone(i%2?460:540,.11,{at:t+i*.16,type:'triangle',to:i%2?380:470,vol:.12})}
+ else if(k==='enf'){sTone(130,.9,{type:'sawtooth',to:85,vol:.08});[.3,.6,.9].forEach(d=>sNoise(.12,{at:t+d,f:1200,vol:.35,q:.7}))}
+ else if(k==='plo'){[0,1.1].forEach(d=>sTone(720,.95,{at:t+d,type:'sine',to:380,vol:.1}))}}catch(e){}}
 function rkList(){const L=$('rkL');if(!L)return;
  if(RK.err){L.innerHTML=`<div class="rke">${esc(RK.err)}</div>`;return}
  if(!RK.rows){L.innerHTML='<div class="rke">Carregant…</div>';return}
