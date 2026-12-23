@@ -399,7 +399,6 @@ body.xat #emoB{display:block}
 #emoV .ag{position:absolute;left:-20px;right:-20px;bottom:0;height:52px;z-index:3;opacity:.88;background:linear-gradient(#2a9fe0,#0b4a86);border-radius:40% 40% 0 0/14px 14px 0 0;animation:emW 1.2s ease-in-out infinite alternate}
 #emoV .hd{position:absolute;left:50%;bottom:30px;width:64px;height:64px;margin-left:-32px;z-index:2}
 #emoV .fz{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:52px;line-height:58px}
-#emoV .cp{position:absolute;left:4px;top:0;width:56px;height:56px;clip-path:inset(0 0 58% 0);z-index:3}
 #emoV .pa{position:absolute;bottom:56px;font-style:normal;font-size:22px;opacity:0;z-index:4;font-weight:900;color:#0b4a86;animation:3s var(--dl) ease-out infinite}
 #emoV .lb{margin-top:6px;text-align:center;background:rgba(11,74,134,.94);color:#fff;border-radius:12px;padding:6px 10px;font-size:15px;font-weight:600}#emoV .lb b{color:#F2C230}
 #emoV .up{animation-name:emUp}#emoV .fly{animation-name:emFly}#emoV .fall{bottom:96px;animation-name:emFall;animation-duration:1.4s}
@@ -445,7 +444,7 @@ body.xat #emoB{display:block}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v8.9</div>
+ <div class="ver">Prototip v9.0</div>
 </section>
 
 <style>
@@ -1088,7 +1087,7 @@ function mkBots(){
 function botD(bt,tm){if(bt.live)return lvD(bt,tm);if(bt.tr){const g=bt.tr,x=tm/GDT,i=Math.floor(x);if(i>=g.length-1)return g[g.length-1]/10;if(i<0)return 0;return (g[i]+(g[i+1]-g[i])*(x-i))/10}
  const u=Math.min(1,Math.max(0,(tm-bt.r)/(bt.T-bt.r)));return dist*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
 
-function reset(){GR=[];setQR();sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;fs=0;fD=0;filP=null;dqR='';fin=0;ajU=nAj()>0;dtS={};tB=tR=-9;syA=0;$('res').innerHTML='';
+function reset(){GR=[];LZ={q:null,br:-9};setQR();sndStop();stRst();ce=segOf(0);S=ST[ce];perf=0;state='menu';ph='';t=0;d=0;v=0;len=0;air=100;en=100-30*fat();hold=false;lastSide='';si=0;brC=2;kickAt=-9;hp=null;sa=0;saT=0;crT=0;crOK=false;alA=0;vbA=0;frz=0;react=0;splits=[];subM=[];pulls=0;fs=0;fD=0;filP=null;dqR='';fin=0;ajU=nAj()>0;dtS={};tB=tR=-9;syA=0;$('res').innerHTML='';
  mkBots();const b=best()[BK()];TPV=OFF&&HD?tPrev():0;document.body.classList.toggle('ofc',!!OFF||!!TRN);if(TRN){if(TRN.rep==null||TRN.fin){TRN.rep=0;TRN.sc=[];TRN.fin=false;TRN.p0=perf}trnDraw();say(`${TDEF[TRN.k][1]}: tria l'estil i prem «Començar l'entreno»`,'good');ck='';hud();ctl();return}{const ro=$('rowOff');ro.hidden=!OFF;if(OFF)ro.innerHTML=`<small class="k">Competició oficial</small><b class="t">${esc(OFF.nm)}</b><p>${dist} m ${nomE(est).toLowerCase()} · ⏱️ Temps previst <b>${fmt(TPV)}</b> · intent ${ntr(offPv())+1} de ${NT}</p>`}if(OFF){say(`${OFF.nm}: ${dist} m ${nomE(est).toLowerCase()} · ⏱️ Temps previst ${fmt(TPV)}. Intent ${ntr(offPv())+1} de ${NT} (compta el millor; cada intent cansa)`,'good');ck='';hud();ctl();return}say(b?`El teu millor ${dist} m ${nomE(est).toLowerCase()}: ${fmt(b)}`:"Tria l'estil i la distància, i prem «Començar»");ck='';hud();ctl()}
 
 function start(){if(!PF){drawPF();say('Primer crea el teu perfil amb un àlies','bad');return}
@@ -1177,13 +1176,15 @@ function braz(side){
   if(ph==='swim'&&side!==sq[si]){v*=DIF()==='f'?1:DIF()==='x'?.94:.97;say(ce==='braza'?'Ordre: primer braçada, després cama!':'Ordre: braçada, cama, recobrament, cama!','bad');return}
  }else if(side!=='E'&&side!=='D')return;
  if(ph==='sub'){ph='swim';hold=false;si=0;subM.push(fromWall());say(`Surts a ${fromWall().toFixed(1).replace('.',',')} m`);ck='';ctl()}
- const tt=now();let q=qs;
+ const tt=now();let q=sq&&side!=='B'&&LZ.q!=null?LZ.q:qs; // v9.0: cama i recobrament fan servir el ritme real de l'última braçada
  if(DIF()==='f'&&ph==='swim'&&tt-rA<2.5/S.r){const c=rCue(),sp=Math.max(.15,c.t-c.from),e=(tt-c.t)/sp;rFb=Math.abs(e)<.18?1:-1;rFbT=tt}
- if(!sq||side==='B'){const dtp=tt-lastTap;lastTap=tt;q=Math.min(2,Math.max(0.4,1/dtp/S.r));qs=qs*.5+q*.5}
+ if(!sq||side==='B'){const dtp=tt-lastTap;lastTap=tt;q=Math.min(4,Math.max(0.4,1/dtp/S.r));qs=qs*.5+Math.min(2,q)*.5}
  const fr=sq?FRS[ce][si]:1;
- const eff=(q<1?1+(0.12+0.25*QR.tec/100)*(1-q):1-0.15*(q-1))*(0.97+0.06*QR.tec/100);
+ // v9.0 (Jaime 22/12/2026, fallo «braça sense energia»): pedalejar molt ràpid ja no avança més. Per sobre de 1,4× el ritme bo, cada braçada rendeix molt menys
+ // (la propulsió per segon és màxima cap a 1,4× i baixa si vas més ràpid); i sense energia el sostre de velocitat és més baix.
+ const eff=Math.max(.12,(q<1?1+(0.12+0.25*QR.tec/100)*(1-q):1-0.15*(q-1)-(0.55+0.5*(1-eL()))*Math.max(0,q-1.4)**2)*(0.97+0.06*QR.tec/100));
  let g=B()*S.k/S.r*eff*fE()*fr;
- if(ph==='swim'&&en<40&&(!sq||side==='B')){const z=RZ();if(q<z[0]-.05||q>z[1]){g*=.8;if(tt>=(alA||0)){alA=tt+2;say(q>z[1]?'Cansat: baixa el ritme a la zona verda':'Massa lent: puja una mica el ritme','bad')}}}
+ if(ph==='swim'&&en<40&&(sq?LZ.q!=null:true)){const qq=sq&&side!=='B'?LZ.q:q,z=RZ();if(qq<z[0]-.05||qq>z[1]){g*=qq>z[1]+.1?.65:.8;if(tt>=(alA||0)){alA=tt+2;say(q>z[1]?'Cansat: baixa el ritme a la zona verda':'Massa lent: puja una mica el ritme','bad')}}}
  if(!sq&&side===lastSide){g*=.25;say('Alterna els braços!','bad')}
  // Expert: lliure/esquena, el temps entre braç E i D ha de ser igual; braça/papallona, la cama just després de braçada o recobrament
  if(DIF()==='x'&&ph==='swim'){
@@ -1193,15 +1194,16 @@ function braz(side){
    if(TRN&&TRN.k==='tec'){TRN.tN++;if(dk>=wn[0]&&dk<=wn[1])TRN.tG++}if(dk>=wn[0]&&dk<=wn[1])g*=1.06;else{g*=.72;if(tt>=syA){syA=tt+2;say(dk<wn[0]?'Cama massa ràpida: espera que acabi la braçada':'Cama tard: ha d\'anar just després de la braçada','bad')}}}}
  }
  if(!sq){lastSide=side;pp=side==='E'?'a':'b';brC++}
- else{if(side==='B'){pp=ce==='braza'?'ob':'o';brC+=2;if(S.resp==='brac')air=Math.min(100,air+14*aResp())}
+ else{if(side==='B'){LZ.q=q;pp=ce==='braza'?'ob':'o';brC+=2;if(S.resp==='brac'&&tt-LZ.br>=.75/S.r){air=Math.min(100,air+14*aResp());LZ.br=tt}}
   else if(side==='R')pp='f';else{kickAt=tt;if(ce==='braza')pp='f'}
   si=(si+1)%sq.length;hint()}
  rA=tt;
  en=Math.max(0,en-(5/S.r)*q*q*CM(q)*fr*(TRN&&TRN.k==='vel'?.5:1));
- v=Math.min(v+g,B()*1.45*fE());if(ph==='swim')sfx('stroke');
+ v=Math.min(v+g,B()*(1.15+0.3*eL())*fE());if(ph==='swim')sfx('stroke');
  if(en<=0)say("Sense energia: vas més lent i et costa respirar. Afluixa!",'bad');
 }
 // il·lumina el botó que toca a braça/papallona
+let LZ={q:null,br:-9};
 function hint(){const sq=SEQ[ce];document.querySelectorAll('#ctl .b.st').forEach(b=>b.classList.toggle('nx',!!sq&&state==='race'&&ph==='swim'&&b.dataset.k===sq[si]))}
 
 function respirar(){
@@ -2274,10 +2276,10 @@ function emoInit(){if($('emoB'))return;const b=document.createElement('button');
 function emoSend(e){if(!LV||!RT||now()-XT<.8)return;XT=now();
  RT.m.push(RT.m.ref(RT.db,`sales/${LV.code}/m`),{u:ON.uid,a:String(PF.alias).slice(0,16),e,t:RT.m.serverTimestamp()}).catch(()=>{})}
 function emoShow(m){const E=EMO[m.e],V=$('emoV');if(!E||!V||state==='race'||state==='ready')return;
- const pl=(LV&&LV.room&&LV.room.j&&LV.room.j[m.u])||{},cp=capOf(pl);let pt='';
+ let pt=''; // v9.0: sense gorro (Jaime)
  E[4].forEach(([c,n,a])=>{for(let i=0;i<n;i++){const x=Math.round((Math.random()*2-1)*90),y=Math.round(-30-Math.random()*70),dl=(i*0.28+Math.random()*.2).toFixed(2);
   pt+=`<i class="pa ${a}" style="--x:${x}px;--y:${y}px;--dl:${dl}s;left:${a==='fall'?(i%2?62:38):45+Math.round((Math.random()*2-1)*12)}%">${c}</i>`}});
- V.className='emo e-'+E[0];V.innerHTML=`<div class="sc"><div class="ag"></div><div class="hd"><span class="cp">${capSVG(cp)}</span><span class="fz">${E[3]}</span></div>${pt}</div><div class="lb"><b>${esc(String(m.a||'').slice(0,16))}</b> ${E[1]} ${E[2]}</div>`;
+ V.className='emo e-'+E[0];V.innerHTML=`<div class="sc"><div class="ag"></div><div class="hd"><span class="fz">${E[3]}</span></div>${pt}</div><div class="lb"><b>${esc(String(m.a||'').slice(0,16))}</b> ${E[1]} ${E[2]}</div>`;
  V.hidden=false;void V.offsetWidth;V.classList.add('on');clearTimeout(EMT);EMT=setTimeout(()=>{V.classList.remove('on');setTimeout(()=>{V.hidden=true},400)},3400);emoSo(E[0])}
 function emoSo(k){if(!SND.ok||!AJ.so||!AJ.efx)return;try{const t=ac.currentTime;
  if(k==='ofe'){sTone(420,1.6,{type:'sine',to:110,vol:.08});for(let i=0;i<9;i++)sTone(300+Math.random()*500,.07,{at:t+.15+i*.17,type:'sine',to:900,vol:.09})}
