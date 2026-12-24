@@ -367,6 +367,13 @@ body[data-sub=menu] .ini.noimg #iMenu{margin-top:0}
 #iMul .rkr .n{font-weight:800;text-align:right}#iMul .rkr .t{font-variant-numeric:tabular-nums;font-weight:700}
 #iMul .rkr .a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#iMul .rkr .capd{width:26px;height:26px}
 #iMul .rkx{text-align:center;color:var(--mut);font-size:13px;line-height:14px;height:14px;margin-bottom:2px}
+#iMul .rlg{display:grid;grid-template-columns:22px repeat(4,1fr);gap:4px;align-items:center;margin:0 0 4px}
+#iMul .rlg .tn{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden}
+#iMul .rlg button{min-height:36px;border:1.5px dashed var(--line);background:var(--card);border-radius:9px;font-size:11.5px;font-weight:700;padding:1px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
+#iMul .rlg button small{display:block;font-size:9.5px;font-weight:600;opacity:.7}
+#iMul .rlg button.oc{border-style:solid;background:#fff6d6}#iMul .rlg button.mi{border:2.5px solid var(--pool);background:#e3f3ff}
+#iMul .rlg button:disabled{color:inherit;opacity:1}#iMul .rlf{font-size:12px;margin:2px 0 4px;opacity:.8}
+.res .rlt small{display:block;font-size:11.5px;color:var(--mut);font-weight:500;margin-top:1px}
 #iMul .rkr{cursor:pointer}#iMul .rkr.sel{outline:2.5px solid var(--pool);outline-offset:-2px}
 #iMul #rkB .mb{margin:6px 0 0;min-height:54px;font-size:20px}#iMul .rkh{font-size:13px;color:var(--mut);text-align:center;margin:6px 0 4px}
 .sw.ghost{opacity:.55}
@@ -390,6 +397,8 @@ body.xat #prpB{display:block}
 #xatL div.tap{pointer-events:auto;cursor:pointer;outline:2px solid #0b4a86}#xatL small{display:block;font-size:12px;opacity:.8}#xatL div.out{opacity:0;transform:translateX(-20px)}
 #emoB{display:none;position:fixed;right:10px;bottom:calc(158px + env(safe-area-inset-bottom));z-index:8999;width:54px;height:54px;border-radius:50%;border:0;background:#ff8a00;font-size:26px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 body.xat #emoB{display:block}
+body.rlLb #xatB,body.rlLb #emoB,body.rlLb #prpB{top:calc(12px + env(safe-area-inset-top));bottom:auto;left:auto;width:46px;height:46px;font-size:22px}
+body.rlLb #xatB{right:10px}body.rlLb #emoB{right:62px}body.rlLb #prpB{right:114px}
 #emoP{position:fixed;left:0;right:0;bottom:0;z-index:9001;background:var(--card);border-radius:18px 18px 0 0;padding:12px 10px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #emoP[hidden]{display:none}#emoP button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;min-height:70px;font-size:13px;font-weight:700;padding:4px 2px}
 #emoP button span{display:block;font-size:30px;line-height:1.1}#emoP .x{grid-column:1/-1;min-height:46px;background:var(--pool);border-color:var(--pool);color:#fff;font-size:15px}
@@ -444,7 +453,7 @@ body.xat #emoB{display:block}
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v9.0</div>
+ <div class="ver">Prototip v9.1</div>
 </section>
 
 <style>
@@ -1078,6 +1087,7 @@ function mkBots(){
  const kb=baseOf()*KC()*(IND()?0.9+0.2*(QSTD[RCAT()]||50)/100:1);
  const ref=OFF?(dist/(kb*PF)+1)/OFF.lv*(EZ1()?1.06:1):(dist/(kb*PF)+1)*NIV[niv];
  bots=[];let c=0;const nb=pickN(CLUBS,NL);if(TRN){for(let i=0;i<NL;i++)bots.push(null);return}
+ if(rlG()){for(let i=0;i<NL;i++)bots.push(i+1===ME?null:false);rlBots();ghLanes();return}
  if(lvOn()){for(let i=0;i<NL;i++)bots.push(i+1===ME?null:false);lvBots();return}
  if(ghOn()){for(let i=0;i<NL;i++)bots.push(i+1===ME?null:i===ME?ghBot():false);ghLanes();return}ghLanes();
  for(let i=0;i<NL;i++){if(i+1===ME){bots.push(null);continue}
@@ -1092,7 +1102,7 @@ function reset(){GR=[];LZ={q:null,br:-9};setQR();sndStop();stRst();ce=segOf(0);S
 
 function start(){if(!PF){drawPF();say('Primer crea el teu perfil amb un àlies','bad');return}
  if(document.body.dataset.pg&&document.body.dataset.pg!=='set')return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
- if(TRN&&TRN.fin)return;reset();scrJoc=true;if(TRN&&!['sor','sub'].includes(TRN.k)){sndUnlock();trnGo();ck='';ctl();return}state='ready';signalAt=Infinity;say(AJo('sor')?'Preparats… (sortida automàtica)':'Preparats… posa dos dits als cercles grocs');sndUnlock();sndPrep();ctl()}
+ if(TRN&&TRN.fin)return;reset();scrJoc=true;if(TRN&&!['sor','sub'].includes(TRN.k)){sndUnlock();trnGo();ck='';ctl();return}state='ready';signalAt=Infinity;if(rlW0()){sndUnlock();say('🔁 Relleu: espera el teu company i salta quan toqui la paret','good')}else{say(AJo('sor')?'Preparats… (sortida automàtica)':'Preparats… posa dos dits als cercles grocs');sndUnlock();sndPrep()}ctl()}
 
 function dq(r){if(state!=='race'&&state!=='ready')return;if(TRN){trnDq(r);return}state='end';dqR=r;hold=false;try{AJ.vib&&navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}sndStop();sfx('dq');say('Desqualificat!','bad');offEnd(0);lvFin(0,r);result();ctl()}
 
@@ -1105,6 +1115,7 @@ const RULE={
  viratge:()=>`Viratge incorrecte. A ${S.n.toLowerCase()} s'ha de tocar la paret amb les dues mans alhora.`,
  arr2:()=>`Arribada incorrecta. A ${S.n.toLowerCase()} s'ha d'arribar tocant amb les dues mans alhora.`,
  arresq:()=>"Arribada incorrecta. A esquena s'ha d'arribar d'esquena (panxa amunt).",
+ relleu:()=>"Relleu avançat: has saltat abans que el teu company toqués la paret. Has d'esperar que toqui (només hi ha un marge de 0,2 s).",
  canvi:()=>ce==='esquena'?"Canvi d'estil incorrecte. En acabar l'esquena has de tocar la paret d'esquena (panxa amunt); només després et pots girar per nedar braça.":`Canvi d'estil incorrecte. En acabar la ${S.n.toLowerCase()} has de tocar la paret amb les dues mans alhora.`
 };
 
@@ -1131,8 +1142,8 @@ function corda(){ph='corda';crT=0;crOK=false;hold=false;say("Sense aire! T'agafe
 
 function sortir(){
  if(state!=='race'||ph!=='block')return;
- react=t;
- const pf=react<=PERFR();ph='frz';frz=ce==='esquena'?.5:.85;fv=ce==='esquena'?1.2:4.2;pushV=B()*(ce==='esquena'?1.35:1.6+0.2*QR.sor/100)*(pf?1.05:react<.9?1:.9);
+ react=rlL0()?rlXv():t;
+ const pf=rlL0()?react<=.2:react<=PERFR();ph='frz';frz=ce==='esquena'?.5:.85;fv=ce==='esquena'?1.2:4.2;pushV=B()*(ce==='esquena'?1.35:1.6+0.2*QR.sor/100)*(pf?1.05:react<.9?1:.9);
  if(pf){flash('Sortida perfect!');perf++;en=Math.min(100,en+6)}
  say(`Temps de reacció: ${fmt(react)}`,react<.9?'good':'');ctl()}
 // SORTIDA AMB REFLEXOS (v5.7, idea de Jaime 6/12/2026): «Preparats» = dos dits als cercles; PIT = aixecar-los i prémer els dos botons SALTA
@@ -1144,13 +1155,14 @@ function fgUp(s){const was=s==='B'?FGs.E||FGs.D:FGs[s];if(s==='B')FGs.E=FGs.D=0;
  if(state==='ready'){if(armed)dq('sortida');return}
  if(inBlock()&&!liftT){liftT=Math.max(t,.001);if(liftT<0.10)dq('reaccio')}}
 function jump(s){if(paused||AJo('sor'))return;
+ if(state==='ready'&&rlW0()){if(s==='B')jmp.E=jmp.D=1;else jmp[s]=1;fgDraw();if(jmp.E&&jmp.D)rlGoOff();return}
  if(state==='ready'){if(armed)dq('sortida');return}
  if(!inBlock())return;
  if(s==='B')jmp.E=jmp.D=1;else jmp[s]=1;fgDraw();
  if(jmp.E&&jmp.D){if(!liftT)liftT=Math.max(t,.001);if(liftT<0.10){dq('reaccio');return}sortir()}}
-function fgDraw(){['E','D'].forEach(x=>{const c=$('fc'+x);if(c)c.classList.toggle('on',!!FGs[x]);const j=$('fj'+x);if(j){j.classList.toggle('on',!!jmp[x]);j.classList.toggle('arm',inBlock())}});
+function fgDraw(){['E','D'].forEach(x=>{const c=$('fc'+x);if(c)c.classList.toggle('on',!!FGs[x]);const j=$('fj'+x);if(j){j.classList.toggle('on',!!jmp[x]);j.classList.toggle('arm',inBlock()||(rlW0()&&!!LV.rl.cue))}});
  const l=$('fLab');if(!l)return;
- const tx=AJo('sor')?'🛟 Sortida automàtica: no cal tocar res':inBlock()?'PIT! Aixeca els dits i prem els dos SALTA':armed?'Quiet… no aixequis els dits fins al PIT!':FGs.E&&FGs.D?'Molt bé, quiet… escolta el jutge':'Posa un dit a cada cercle groc i deixa\'ls quiets';
+ const tx=rlW0()?rlLab():AJo('sor')?'🛟 Sortida automàtica: no cal tocar res':inBlock()?'PIT! Aixeca els dits i prem els dos SALTA':armed?'Quiet… no aixequis els dits fins al PIT!':FGs.E&&FGs.D?'Molt bé, quiet… escolta el jutge':'Posa un dit a cada cercle groc i deixa\'ls quiets';
  if(tx!==fLb){fLb=tx;l.textContent=tx}}
 ['pointerup','pointercancel'].forEach(x=>document.addEventListener(x,e=>{const s=FG[e.pointerId];if(s){delete FG[e.pointerId];fgUp(s)}},true));
 document.addEventListener('contextmenu',e=>{if(document.body.classList.contains('racing'))e.preventDefault()});
@@ -1265,7 +1277,7 @@ function wallAct(tp){
  const wh=(tp==='hE'||tp==='hD')&&tp[1]===lastSide,tq=tQ(wd);
  t+=wd/Math.max(v,.8)+tq.pen+(wh?.3:0);d=dist;fin=t;splits.push(t);state='end';beep(880,.25);if(tq.p&&!wh){flash('Arribada perfect!');perf++}
  const pos=1+bots.filter(b=>b&&b.T<t).length;
- const rec=saveBest(t);onMark(t);if(LV){LV.rec=rec;lvFin(t)}sfx('tap');sfx('cheer',pos<=3?1:.6);if(pos===1)sfx('fanfare');if(rec)sfx('rec');const op=offEnd(pos,rec);say((pos===1?'Primer lloc!':`Has quedat ${pos}è`)+(rec?' · rècord personal!':'')+(op?` · ${op}`:'')+(wh?" · has tocat amb la mà de l'última braçada: l'altra arribava abans":tq.pen?' · arribada massa enganxada a la paret':''),pos<=3||rec?'good':'');result(rec);ctl();
+ const rl=rlG(),rec=rl?false:saveBest(t);if(!rl)onMark(t);if(LV){LV.rec=rec;lvFin(t)}sfx('tap');sfx('cheer',pos<=3?1:.6);if(pos===1)sfx('fanfare');if(rec)sfx('rec');const op=offEnd(pos,rec);say(rl?'🔁 Posta acabada! Mira com va el teu equip':(pos===1?'Primer lloc!':`Has quedat ${pos}è`)+(rec?' · rècord personal!':'')+(op?` · ${op}`:'')+(wh?" · has tocat amb la mà de l'última braçada: l'altra arribava abans":tq.pen?' · arribada massa enganxada a la paret':''),pos<=3||rec?'good':'');result(rec);ctl();
 }
 
 function offEnd(pos,rec){if(!OFF)return'';const c=SEA.cal.find(x=>x.w===OFF.w),pv=offPv();OFF=null;if(!c||c.done||!pv||pv.done)return'';
@@ -1281,7 +1293,7 @@ function offEnd(pos,rec){if(!OFF)return'';const c=SEA.cal.find(x=>x.w===OFF.w),p
  HD.M=(HD.M||0)+gm;saveQ();drawQ();lligaBtn();
  const hs=`${pos?'⏱️ previst '+fmt(TPV)+' · ':''}humor ${dH>=0?'+':''}${Math.round(dH)}${mot?' · 🔥 Motivat tota la setmana!':''}${gm?' · 🪙 +'+gm:''}`;
  return `intent ${pv.tr.length} de ${NT}`+(pv.done?` · ${pv.pts} punts`:` · el millor de moment val ${pv.pts} punts`)+' · '+hs}
-function result(rec){
+function result(rec){if(rlG()){rlRes();return}
  const b=best()[BK()];
  const rows=[["Prova",`${dist} m ${nomE(est).toLowerCase()}`],["Temps de reacció",react?fmt(react):'–']];
  splits.forEach((s,i)=>{if(i<splits.length-1||dqR)rows.push([`Parcial ${(i+1)*25} m`,fmt(s)])});
@@ -1297,13 +1309,14 @@ function result(rec){
 function btn(cls,id,txt,sm){return `<button class="b ${cls}" id="${id}">${txt}${sm?`<small>${sm}</small>`:''}</button>`}
 function ctl(){
  const wd=wallAt()-d,near=state==='race'&&(ph==='sub'||ph==='swim')&&wd<5,last=len===NLEN()-1;
- const key=state==='ready'||inBlock()?'start|'+est:[state,ph,near,last,est,ce,len,canSA(),rEndOn,fD,pulls].join('|');if(key===ck)return;ck=key;
+ const key=state==='ready'||inBlock()?'start|'+est+(rlW0()?'|rl':''):[state,ph,near,last,est,ce,len,canSA(),rEndOn,fD,pulls].join('|');if(key===ck)return;ck=key;
  let h='';
  if(state==='end'&&scrJoc&&TRN)h=rEndOn?`<div class="r">${btn('go','bTorna',"Tornar a l'entrenament",'la millora ja està aplicada')}</div>`:'';
  else if(state==='menu'&&TRN)h=`<div class="r">${btn('go','bStart',"Començar l'entreno",TDEF[TRN.k][1].toLowerCase()+' · '+nomE(est).toLowerCase())}</div>`;
  else if(state==='end'&&scrJoc&&LV&&LV.done)h=rEndOn?`<div class="r">${btn('wl','bLvX','Sortir de la sala','tornar al joc')+btn('go','bLvS','⚡ Tornar a la sala','sala '+LV.code)}</div>`:'';
  else if(state==='end'&&scrJoc)h=rEndOn?`<div class="r">${btn('wl','bTorna','Canviar de prova','estil, distància, rivals')+btn('go','bStart','Tornar a nedar',pend()?'amistós':'la mateixa prova')}</div>`:'';
  else if(state==='menu'||state==='end')h=`<div class="r">${btn('go','bStart',OFF?'Començar la competició':state==='end'?'Tornar a nedar':'Començar',OFF?`oficial · intent ${ntr(offPv())+1} de ${NT}`:pend()?'amistós · la competició oficial, a Entrenar':'amistós')}</div>`;
+ else if(state==='ready'&&rlW0())h=`<div class="lab" id="fLab" style="text-align:center;font-size:15px"></div>`+(AJo('sor')?'':`<div class="r">${btn('go sx','fjE','SALTA')+btn('go sx','fjD','SALTA')}</div>`);
  else if((state==='ready'||inBlock())&&AJo('sor'))h=`<div class="lab" id="fLab" style="text-align:center;font-size:16px"></div>`;
  else if(state==='ready'||inBlock())h=`<div class="r hc2">${btn('hc','fcE','Dit E')+btn('hc','fcD','Dit D')}</div><div class="lab" id="fLab" style="text-align:center"></div><div class="r">${btn('go sx','fjE','SALTA')+btn('go sx','fjD','SALTA')}</div>`;
  else if(state==='race'){
@@ -1348,9 +1361,10 @@ function hud(){
  const crd=state==='race'&&ph==='corda';place(ME-1,d,sub,crd);pose(ME-1,crd?'cr':sub?(filP||'stream'):state!=='race'?'stream':pp);
  {const sw=state==='race'&&ph==='swim',kd=now()-kickAt;legs(ME-1,!sw?(state==='race'&&ph==='sub'&&(kd<.3||(S.sub&&hold&&(tv*3.5)%1<.45))?'k':'n'):ce==='braza'?(kd<.25?'w':si===1?'x':'n'):ce==='papa'&&kd<.22?'k':'n')}
  const par=Math.floor(tv*S.r)%2;
- bots.forEach((b,i)=>{if(!b)return;const bd=state==='menu'||state==='ready'?0:botD(b,tv),bs=tv<b.r+1.6||(bd%25<6&&bd>20&&bd<dist),bk=segOf(bd);const st=bd>=dist||state==='menu'||state==='ready'||bs;pose(i,st?'stream':ST[bk].alt?(par?'a':'b'):(par?'f':(bk==='braza'?'ob':'o')));
+ if(rlG()&&((state==='ready'&&rlW0())||state==='end')){const P=rlPos(LV.rl.Tm,rlT());place(ME-1,P.d,false,false);pose(ME-1,P.s?'stream':ST[P.k].alt?(par?'a':'b'):(par?'f':(P.k==='braza'?'ob':'o')))}
+ bots.forEach((b,i)=>{if(!b)return;const P=b.rl?rlPos(b.rl,rlT()):null;b._d=P?P.d:state==='menu'||state==='ready'?0:botD(b,tv);const bd=b._d,bs=P?P.s:tv<b.r+1.6||(bd%25<6&&bd>20&&bd<dist),bk=P?P.k:segOf(bd);const st=P?P.s||bd>=dist:bd>=dist||state==='menu'||state==='ready'||bs;pose(i,st?'stream':ST[bk].alt?(par?'a':'b'):(par?'f':(bk==='braza'?'ob':'o')));
   const u=((tv+b.ph)*ST[bk].r)%1;legs(i,st?'n':bk==='braza'?(u<.45?'x':u<.6?'w':'n'):bk==='papa'?((u*2)%1<.2?'k':'n'):'n')});
- bots.forEach((b,i)=>{if(b)place(i,state==='menu'||state==='ready'?0:botD(b,tv),false)});
+ bots.forEach((b,i)=>{if(b)place(i,b._d,false)});
  const fw=fromWall();
  let rt='&nbsp;';
  if(state==='race'&&ph==='sub')rt=`<span style="color:${fw>13&&S.sub?'#ff8a7a':'#9fd3ff'}">Sota l'aigua: ${fw.toFixed(1).replace('.',',')} m</span>`;
@@ -1383,7 +1397,8 @@ let prev=now();
 function loop(){
  const n=now();let dt=Math.min(.05,n-prev);prev=n;sndTick();
  if(paused){requestAnimationFrame(loop);return}
- if(state==='ready'&&prepOK&&!armed&&(FGs.E&&FGs.D||AJo('sor'))){armed=true;signalAt=lvOn()?lvPit():n+1.1+Math.random()*1.4;fgDraw()}
+ if(state==='ready'&&rlW0())rlWait();
+ if(state==='ready'&&!rlW0()&&prepOK&&!armed&&(FGs.E&&FGs.D||AJo('sor'))){armed=true;signalAt=lvOn()?lvPit():n+1.1+Math.random()*1.4;fgDraw()}
  if(state==='ready'&&armed&&n>=signalAt){state='race';ph='block';t=lvOn()?Math.min(30,Math.max(0,n-signalAt)):0;tv=0;liftT=0;say('PIT!','good');beep(990,.18);fgDraw()}
  if(state==='race'){
   t+=dt;
@@ -1417,7 +1432,7 @@ function loop(){
   if(state==='race'&&hp&&now()-hp.t0>HW){hp=null;wallAct('toc1')}
   if(state==='race')ctl();
  tv=t;if(ONLINE&&!TRN){recG();lvTick()}
- }else if(state==='end'){tv+=dt}
+ }else if(state==='end'){tv+=dt;if(rlG()&&scrJoc&&n-(LV.rl.rr||0)>.5){LV.rl.rr=n;rlChk();rlRes()}}
  hud();requestAnimationFrame(loop);
 }
 // PAUSA (Jaime 5/12/2026): botó a dalt; abandonar demana confirmació
@@ -2104,8 +2119,7 @@ function drawMul(){const el=$('iMul');if(!el||!ONLINE)return;
  else if(st==='ok')h+=`<div class="ost"><span class="capd">${capSVG(PF)}</span><div><b>${esc(PF.alias)}</b><small>Connectat · ${CLUB}</small></div></div>`;
  else h+=`<div class="ost"><span class="ic">⏳</span><div><b>Connectant amb el club…</b><small>Un moment</small></div></div>`;
  if(st!=='nopf')h+=`<button class="mb y" id="mRk" ${st==='ok'?'':'disabled'}>🏆 Rànquing del club<small>Les millors marques de cada prova, per categoria i dificultat.</small></button>`;
- if(st!=='nopf')h+=`<button class="mb k" id="mGh" ${st==='ok'?'':'disabled'}>👻 1 contra 1<small>Neda contra el fantasma d'un company (la seva millor cursa).</small></button>`;if(st!=='nopf')h+=`<button class="mb" id="mLv" ${st==='ok'?'':'disabled'}>⚡ Cursa en directe<small>Crea una sala i neda alhora amb fins a 7 companys.</small></button>`;h+=`
- <button class="mb" disabled><span class="pr">Properament</span>Relleus<small>4×50: tu i tres companys, amb el relleu ben fet.</small></button>
+ if(st!=='nopf')h+=`<button class="mb k" id="mGh" ${st==='ok'?'':'disabled'}>👻 1 contra 1<small>Neda contra el fantasma d'un company (la seva millor cursa).</small></button>`;if(st!=='nopf')h+=`<button class="mb" id="mLv" ${st==='ok'?'':'disabled'}>⚡ Cursa o 🔁 relleu en directe<small>Crea una sala: cursa amb fins a 7 companys, o relleu de fins a 4 equips.</small></button>`;h+=`
  <div class="onota">Les teves marques d'Individual es pugen soles (les fetes amb ajudes 🛟 no). Només es veu l'àlies i el gorro.</div>`;
  el.innerHTML=h;
  $('mBk').onclick=()=>goScr('menu');
@@ -2155,7 +2169,7 @@ async function lvJoin(code,host){code=String(code||'').replace(/\D/g,'').slice(0
  try{const R=await rtLoad(),m=R.m,s=await m.get(m.ref(R.db,'sales/'+code)),r=s.val();
   if(!r){lvErr(`No hi ha cap sala amb el codi ${code}`);return}
   if(r.st!=='espera'&&!(r.j&&r.j[ON.uid])){lvErr('Aquesta sala ja ha començat');return}
-  if(Object.keys(r.j||{}).length>=LVMAX&&!(r.j&&r.j[ON.uid])){lvErr('La sala és plena (8 nedadors)');return}
+  if(Object.keys(r.j||{}).length>=(r.md==='rel'?16:LVMAX)&&!(r.j&&r.j[ON.uid])){lvErr(`La sala és plena (${r.md==='rel'?16:8} nedadors)`);return}
   const me=m.ref(R.db,`sales/${code}/j/${ON.uid}`);
   await m.set(me,Object.assign(profD(),{o:m.serverTimestamp(),on:true}));m.onDisconnect(me).update({on:false});
   if(LV&&LV.unsub)LV.unsub();
@@ -2167,23 +2181,27 @@ function lvUpd(r){if(!LV)return;
  LV.room=r;xatRx(r);const busy=state==='race'||state==='ready';
  if(r.st==='cursa'&&(r.n||1)!==LV.n&&r.j&&r.j[ON.uid]&&!busy){lvGo();return}
  if(ON.view==='sala'&&document.body.dataset.scr==='inici')drawMul();
- if(LV.go){lvBots();if(state==='end'&&LV.done&&scrJoc)result(LV.rec)}}
+ if(LV.go){lvBots();if(rlG())rlChk();if(state==='end'&&LV.done&&scrJoc)result(LV.rec)}}
 function lvClose(){if(LV&&LV.unsub)try{LV.unsub()}catch(e){}LV=null}
 async function lvLeave(){const L=LV;lvClose();if(!L||!RT)return;const m=RT.m;
  try{if(L.host)await m.remove(m.ref(RT.db,'sales/'+L.code));else await m.remove(m.ref(RT.db,`sales/${L.code}/j/${ON.uid}`))}catch(e){}}
-function lvBack(){if(state==='race'||state==='ready')return;if(LV)LV.shown=now();scrJoc=false;reset();hud();goScr('mul');if(LV&&LV.host&&RT)RT.m.update(RT.m.ref(RT.db,'sales/'+LV.code),{st:'espera'}).catch(()=>{})}
+function lvBack(){if(state==='race'||state==='ready')return;if(LV){LV.shown=now();LV.rl=null}scrJoc=false;reset();hud();goScr('mul');if(LV&&LV.host&&RT)RT.m.update(RT.m.ref(RT.db,'sales/'+LV.code),{st:'espera'}).catch(()=>{})}
 async function lvStart(){if(!LV||!LV.host)return;const m=RT.m;
  const u={st:'cursa',t0:sNow()+9000,n:(LV.room.n||0)+1,m:null};lvJ().forEach(([k])=>{u[`j/${k}/t`]=null;u[`j/${k}/dq`]=null;u[`j/${k}/d`]=0;u[`j/${k}/tt`]=0;u[`j/${k}/v`]=0});
+ if(LV.room.md==='rel')Object.assign(u,rlFix());
  try{await m.update(m.ref(RT.db,'sales/'+LV.code),u)}catch(e){lvErr("No s'ha pogut començar")}}
-async function lvSet(k,v){if(!LV||!LV.host||!RT)return;const r=LV.room,n={est:r.est,dist:+r.dist,cat:r.cat,dif:r.dif};n[k]=v;if(!DOK[n.est].includes(n.dist))n.dist=DOK[n.est].includes(50)?50:DOK[n.est][0];
+function lvSet(k,v){lvSet2({[k]:v})}
+async function lvSet2(o){if(!LV||!LV.host||!RT)return;const r=LV.room,n=Object.assign({est:r.est,dist:+r.dist,cat:r.cat,dif:r.dif,md:r.md==='rel'?'rel':'ind'},o);
+ if(n.md==='rel'){if(!RLD[n.est])n.est='lliure';if(!RLD[n.est].includes(n.dist))n.dist=50}else if(!DOK[n.est].includes(n.dist))n.dist=DOK[n.est].includes(50)?50:DOK[n.est][0];
  LV.room=Object.assign({},r,n);drawMul();try{await RT.m.update(RT.m.ref(RT.db,'sales/'+LV.code),Object.assign(n,{st:'espera'}))}catch(e){}}
 // la cursa: prova de la sala, i al PIT del servidor
 function lvGo(){const r=LV.room;LV.go=true;LV.done=false;LV.rec=false;LV.lw=0;LV.n=r.n||1;LV.t0=+r.t0||sNow()+6000;
- setEst(r.est);dist=+r.dist;icat=r.cat;AJ.dif=r.dif;saveAJ();GH=null;ON.view='menu';
- goScr('ind');drawChips();start();say(`⚡ Cursa en directe · sala ${LV.code}. Posa dos dits als cercles: sortiu tots alhora!`,'good')}
+ if(!rlSet())return;
+ setEst(LV.rl?rlK(LV.rl.L):r.est);dist=+r.dist;icat=r.cat;AJ.dif=r.dif;saveAJ();GH=null;ON.view='menu';
+ goScr('ind');drawChips();start();say(LV.rl?(LV.rl.L?`🔁 Relleu · posta ${LV.rl.L+1} (${nomE(rlK(LV.rl.L)).toLowerCase()}). Espera el teu company i salta quan toqui la paret!`:`🔁 Relleu · surts primer (${nomE(rlK(0)).toLowerCase()}). Posa dos dits als cercles!`):`⚡ Cursa en directe · sala ${LV.code}. Posa dos dits als cercles: sortiu tots alhora!`,'good')}
 const lvPit=()=>now()+(LV.t0-sNow())/1000;
 const LVL=[ME,ME-2,ME+1,ME-3,ME+2,ME-4,ME+3].filter(i=>i>=0&&i<NL);
-function lvBots(){if(!LV||!LV.go||(LV.done&&state!=='end'))return;const js=lvJ().filter(([u])=>u!==ON.uid);
+function lvBots(){if(!LV||!LV.go||(LV.done&&state!=='end')||rlG())return;const js=lvJ().filter(([u])=>u!==ON.uid);
  const byU={};bots.forEach(b=>{if(b&&b.live)byU[b.live]=b});
  js.forEach(([u,p],k)=>{const i=LVL[k];if(i==null)return;let b=byU[u];
   if(!b){b={n:String(p.alias).slice(0,16),live:u,T:Infinity,r:.7,ph:Math.random()*6,cap:capOf(p).cap};bots[i]=b}
@@ -2193,8 +2211,77 @@ function lvD(b,tm){const p=b.p||{};if(typeof p.t==='number'&&tm>=p.t)return dist
 function lvTick(){if(!lvOn()||state!=='race'||!RT)return;const n=now();if(n-LV.lw<.25)return;LV.lw=n;
  RT.m.update(RT.m.ref(RT.db,`sales/${LV.code}/j/${ON.uid}`),{d:Math.round(Math.min(d,dist)*10)/10,v:Math.round((v||0)*100)/100,tt:Math.round(t*100)/100}).catch(()=>{})}
 function lvFin(tm,dqr){if(!LV||!LV.go||LV.done||!RT)return;LV.done=true;
- RT.m.update(RT.m.ref(RT.db,`sales/${LV.code}/j/${ON.uid}`),dqr?{dq:String(dqr).slice(0,12),d:Math.round(d*10)/10}:{t:Math.round(tm*100)/100,d:dist}).catch(()=>{})}
+ RT.m.update(RT.m.ref(RT.db,`sales/${LV.code}/j/${ON.uid}`),dqr?{dq:String(dqr).slice(0,12),d:Math.round(d*10)/10,tt:Math.round(t*100)/100}:{t:Math.round(tm*100)/100,d:dist}).catch(()=>{})}
 function lvName(b){const p=b.p||{};return esc(String(b.n))+(p.dq?' · DQ':typeof p.t==='number'?'':p.on===false?' · desconnectat':' · nedant…')}
+
+// v9.1 RELLEUS EN DIRECTE (Jaime 23/12/2026): a la sala, mode «Relleu 4×». Fins a 4 equips (groc, negre, blau, vermell) de 4 postes.
+// Cada nedador tria equip i posta. Les postes sense ningú les neda un suplent 🤖 (temps estàndard de la categoria, igual a tots els mòbils).
+// Surts quan el teu company toca la paret: prems els dos SALTA. Si saltes abans (més de 0,2 s), relleu avançat = desqualificat.
+// Estils: esquena, braça, papallona i lliure (ordre del relleu d'estils). Cada nedador escriu la seva posta com sempre (d, v, tt; t = temps de l'equip en tocar).
+const RLC=[['Groc','#F2C230','🟡'],['Negre','#1a1a1a','⚫'],['Blau','#2f7fd9','🔵'],['Vermell','#d93a2b','🔴']],RLE=['esquena','braza','papa','lliure'],RLD={lliure:[25,50,100,200],estils:[25,50,100]},RLM=.2;
+const rlG=()=>ONLINE&&!!LV&&!!LV.rl&&!!LV.go&&!!LV.room&&LV.room.md==='rel';
+const rlL0=()=>rlG()&&LV.rl.L>0;
+const rlW0=()=>rlL0()&&LV.rl.off==null;
+const rlT=()=>LV?(sNow()-LV.t0)/1000:0;
+const rlK=i=>LV&&LV.room&&LV.room.est==='estils'?RLE[i]:'lliure';
+// temps del suplent: el mateix a tots els mòbils
+function rlSup(i){const r=LV.room,k=rlK(i),c=r.cat,kb=ST[k].base*(KCAT[c]||1)*(0.9+0.2*(QSTD[c]||50)/100),pf={25:1.05,50:1,100:.94,200:.87}[+r.dist]||.9;return Math.round((+r.dist/(kb*pf)+(i?.4:1))*100)/100}
+function rlLegs(T){const J=(LV.room&&LV.room.j)||{},out=[];let st=0;
+ for(let i=0;i<4;i++){const u=T.u[i],p=u?(J[u]||{on:false}):null,sp=rlSup(i);let en=null;
+  if(!u)en=st+sp;else if(typeof p.t==='number')en=p.t;else if(p.dq)en=Math.max(st+sp,+p.tt||0);else if(p.on===false)en=st+sp;
+  out.push({i,u,p,st,en});if(en==null)break;st=en}
+ return out}
+// on és l'equip ara: posta que neda, metres d'aquesta posta i estil
+function rlPos(T,tm){const L=rlLegs(T);let k=0;while(k<L.length&&L[k].en!=null&&tm>=L[k].en)k++;
+ if(k>=4)return{d:dist,k:rlK(3),s:true,i:4};
+ const l=L[k],dl=+LV.room.dist;let dd;
+ if(!l.u){const T2=l.en-l.st,r0=k?.25:.7,u=Math.min(1,Math.max(0,(tm-l.st-r0)/(T2-r0)));dd=dl*Math.min(1,u+0.05*Math.sin(Math.PI*u))}
+ else if(l.u===ON.uid&&state==='race'&&LV.rl.off!=null)dd=d;
+ else{const p=l.p||{},tt=+p.tt||0;dd=tt<l.st-.05?0:Math.max(0,Math.min(dl-.01,(+p.d||0)+Math.max(0,+p.v||0)*Math.max(0,Math.min(1,tm-tt))))}
+ return{d:dd,k:rlK(k),s:dd<.6||(tm-l.st<.9&&!!l.u===false),i:k,u:l.u}}
+// equips a partir de la sala (equip eq, posta ps)
+function rlSet(){const r=LV.room;if(r.md!=='rel'){LV.rl=null;return true}
+ const T=[];for(let e=0;e<4;e++){const u=[null,null,null,null];lvJ().forEach(([k,p])=>{if(p.eq!=null&&+p.eq===e&&+p.ps>=0&&+p.ps<4&&!u[+p.ps])u[+p.ps]=k});if(u.some(Boolean))T.push({e,u})}
+ const Tm=T.find(x=>x.u.includes(ON.uid));if(!Tm){LV.go=false;LV.rl=null;ON.err='No tens lloc a cap equip';drawMul();return false}
+ LV.rl={T,Tm,L:Tm.u.indexOf(ON.uid),off:null,ok:0,cue:0,x:null,st:0,rr:0};return true}
+// el creador col·loca qui no ha triat lloc (o qui ha triat un lloc repetit)
+function rlFix(){const tk={},pend=[],u={};lvJ().forEach(([k,p])=>{const e=+p.eq,q=+p.ps;if(p.eq!=null&&e>=0&&e<4&&q>=0&&q<4&&!tk[e+'_'+q])tk[e+'_'+q]=k;else pend.push(k)});
+ pend.forEach(k=>{const n=[0,1,2,3].map(e=>[0,1,2,3].filter(q=>tk[e+'_'+q]).length);let e=-1;for(let x=0;x<4;x++)if(n[x]<4&&(e<0||n[x]<n[e]))e=x;if(e<0)return;
+  const q=[0,1,2,3].find(q=>!tk[e+'_'+q]);tk[e+'_'+q]=k;u[`j/${k}/eq`]=e;u[`j/${k}/ps`]=q});return u}
+function rlPick(e,q){if(!LV||!RT||!LV.room)return;const J=LV.room.j||{};if(Object.entries(J).some(([k,p])=>k!==ON.uid&&p&&+p.eq===e&&+p.ps===q&&p.eq!=null))return;
+ if(J[ON.uid]){J[ON.uid].eq=e;J[ON.uid].ps=q}drawMul();RT.m.update(RT.m.ref(RT.db,`sales/${LV.code}/j/${ON.uid}`),{eq:e,ps:q}).catch(()=>{})}
+function rlGrid(r,js){const J=r.j||{},at={};js.forEach(([k,p])=>{if(p.eq!=null&&+p.eq>=0&&+p.eq<4&&+p.ps>=0&&+p.ps<4&&!at[p.eq+'_'+p.ps])at[p.eq+'_'+p.ps]=k});
+ const sense=js.filter(([k])=>!Object.values(at).includes(k)).map(([k,p])=>esc(String(p.alias).slice(0,16)));
+ const nmK=i=>r.est==='estils'?{esquena:'Esquena',braza:'Braça',papa:'Papall.',lliure:'Lliure'}[RLE[i]]:'Posta '+(i+1);
+ const nT=Math.min(4,Math.max(2,2+Math.max(-1,...Object.keys(at).map(x=>+x[0])))),mi0=Object.values(at).includes(ON.uid);
+ return (mi0?'':`<div class="rlf">Toca un lloc per triar equip i posta. Els buits, 🤖 suplent.</div>`)+RLC.slice(0,nT).map((c,e)=>`<div class="rlg"><span class="tn" title="Equip ${c[0]}">${c[2]}</span>${[0,1,2,3].map(q=>{const k=at[e+'_'+q],p=k?J[k]:null,mi=k===ON.uid;
+  return `<button data-rl="${e}_${q}" class="${mi?'mi':k?'oc':''}"${k&&!mi?' disabled':''}>${p?esc(String(p.alias).slice(0,9)):'🤖 ＋'}<small>${nmK(q)}</small></button>`}).join('')}</div>`).join('')+
+  (sense.length?`<div class="rlf">Sense lloc: ${sense.join(', ')}${LV.host?' (en començar els col·loco jo)':''}</div>`:'')}
+// lane rivals: un per equip (el teu equip, a la teva calle)
+function rlBots(){let o=0;LV.rl.T.forEach(T=>{if(T===LV.rl.Tm)return;const i=LVL[o++];if(i==null)return;bots[i]={n:`${RLC[T.e][2]} Equip ${RLC[T.e][0]}`,rl:T,T:Infinity,r:-9,ph:Math.random()*6,cap:RLC[T.e][1]}})}
+const rlPrev=()=>{const L=rlLegs(LV.rl.Tm);return L[LV.rl.L-1]||null};
+// esperant a sobre del poyete
+function rlWait(){t=Math.max(0,rlT());tv=t;const pv=rlPrev(),tm=rlT();
+ if(pv&&pv.en!=null&&tm>=pv.en&&!LV.rl.cue){LV.rl.cue=1;beep(990,.18);say('Ha tocat! SALTA!','good');try{AJ.vib&&navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+ if(AJo('sor')&&LV.rl.cue&&tm>=pv.en+.15)rlGoOff();fgDraw()}
+function rlLab(){if(LV.rl.cue)return'Ha tocat! Prem els dos SALTA!';const P=rlPos(LV.rl.Tm,rlT()),J=(LV.room&&LV.room.j)||{};
+ if(P.i<LV.rl.L-1){const u=LV.rl.Tm.u[P.i];return `Posta ${LV.rl.L+1}. Ara neda ${u?esc(String((J[u]||{}).alias||'').slice(0,16)):'el suplent 🤖'} (posta ${P.i+1})…`}
+ return `El teu company arriba: falten ${Math.max(0,Math.ceil(+LV.room.dist-P.d))} m. Salta quan toqui la paret!`}
+function rlGoOff(){if(state!=='ready'||!rlW0())return;const T0=rlT();LV.rl.off=T0;const pv=rlPrev();LV.rl.st=pv&&pv.en!=null?pv.en:T0;
+ state='race';ph='block';t=Math.max(0,T0);tv=t;liftT=t;sortir();ck='';ctl();rlChk()}
+const rlXv=()=>{const pv=rlPrev();return pv&&pv.en!=null?Math.max(0,LV.rl.off-pv.en):.3};
+// relleu avançat? es mira quan se sap el moment exacte del toc del company
+function rlChk(){const R=LV&&LV.rl;if(!R||!R.L||R.off==null||R.ok)return;const pv=rlPrev();if(!pv||pv.en==null)return;R.ok=1;R.st=pv.en;R.x=R.off-pv.en;
+ if(R.x<-RLM){if(state==='race')dq('relleu');else if(RT){dqR='relleu';RT.m.update(RT.m.ref(RT.db,`sales/${LV.code}/j/${ON.uid}`),{dq:'relleu'}).catch(()=>{});if(state==='end')rlRes()}}}
+function rlRes(){const R=LV.rl,r=LV.room||{},J=r.j||{},tm=rlT(),nm=u=>u?esc(String((J[u]||{}).alias||'?').slice(0,16)):'🤖 Suplent';
+ const tl=R.T.map(T=>{const L=rlLegs(T),f=L.length===4&&L[3].en!=null&&tm>=L[3].en,dq=L.some(l=>l.p&&l.p.dq)||(T===R.Tm&&!!dqR);let cur=L.findIndex(l=>l.en==null||tm<l.en);if(cur<0)cur=L.length;
+  return{T,L,f,dq,tot:f?L[3].en:Infinity,cur}}).sort((a,b)=>(a.dq-b.dq)||(a.tot-b.tot)||(b.cur-a.cur));
+ const lg=x=>[0,1,2,3].map(i=>{const l=x.L[i];return `${nm(x.T.u[i])}${l&&l.en!=null&&tm>=l.en?' '+fmt(l.en-l.st):''}`}).join(' · ');
+ const mine=fin&&!dqR?fin-(R.L?R.st:0):0;
+ const hd=dqR?`<h2 class="dq">${dqR==='aband'?'Abandonat':'Desqualificat'}</h2><p style="margin:0 0 10px">${RULE[dqR]()}</p>`:`<h2>${fin?fmt(mine):'…'}</h2>`;
+ const rows=[['La teva posta',`${R.L+1} · ${nomE(rlK(R.L)).toLowerCase()} · ${dist} m`]];if(R.L&&R.x!=null)rows.push(['Relleu',(R.x>=0?'+':'')+R.x.toFixed(2).replace('.',',')+' s']);else if(!R.L)rows.push(['Temps de reacció',react?fmt(react):'–']);
+ const h=`<div class="res">${hd}<table>${rows.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td></tr>`).join('')}</table><h3>Relleu 4×${dist} m ${nomE(r.est||'lliure').toLowerCase()}</h3><table>${tl.map((x,i)=>`<tr class="${x.T===R.Tm?'me':''}"><td class="rlt">${x.f&&!x.dq?i+1+'. ':''}${RLC[x.T.e][2]} Equip ${RLC[x.T.e][0]}<small>${lg(x)}</small></td><td class="num">${x.dq?'Desq.':x.f?fmt(x.tot):'posta '+Math.min(4,x.cur+1)+'…'}</td></tr>`).join('')}</table></div>`;
+ if(h!==R.lh){R.lh=h;$('res').innerHTML=h}}
 // pantalles de sala (dins el panell Multi)
 function drawLv(el){
  if(ON.view==='lv0'){
@@ -2209,22 +2296,24 @@ function drawLv(el){
  // sala d'espera
  const r=LV.room,js=lvJ(),hn=(js.find(([u])=>u===r.host)||[0,{alias:'el creador'}])[1].alias;
  el.innerHTML=`<button class="back" id="mBk">← Sortir de la sala</button><h2>⚡ Sala ${esc(LV.code)}</h2><div class="rk">
-  <div class="otx">Digues el codi <b>${esc(LV.code)}</b> als companys perquè entrin.${LV.host?' Tria la prova:':` Prova que ha triat ${esc(String(hn).slice(0,16))} (amb 🏊 en pots proposar una altra):`}</div>
-  ${(()=>{const dz=LV.host?'':' disabled';return `<div class="chips lsx${LV.host?'':' ro'}" id="lsE">${EST.map(e=>`<button data-v="${e}" aria-pressed="${e===r.est}"${dz}>${nomE(e)}</button>`).join('')}</div>
-  <div class="chips lsx${LV.host?'':' ro'}" id="lsD">${DOK[r.est].map(x=>`<button data-v="${x}" aria-pressed="${x===+r.dist}"${dz}>${x} m</button>`).join('')}</div>
+  <div class="otx">${r.md==='rel'?`Codi <b>${esc(LV.code)}</b> per als companys.${LV.host?' Tria el relleu i el teu lloc:':` Relleu triat per ${esc(String(hn).slice(0,16))}. Tria el teu lloc:`}</div><!--`:''}Digues el codi <b>${esc(LV.code)}</b> als companys perquè entrin.${LV.host?' Tria la prova:':` Prova que ha triat ${esc(String(hn).slice(0,16))} (amb 🏊 en pots proposar una altra):`}${r.md==='rel'?'-->':'</div>'}
+  ${(()=>{const dz=LV.host?'':' disabled',rl=r.md==='rel',EE=rl?Object.keys(RLD):EST,DD=rl?RLD[r.est]||RLD.lliure:DOK[r.est];return `<div class="chips lsx${LV.host?'':' ro'}" id="lsM"><button data-v="ind" aria-pressed="${!rl}"${dz}>⚡ Cursa</button><button data-v="rel_lliure" aria-pressed="${rl&&r.est==='lliure'}"${dz}>🔁 Relleu lliure</button><button data-v="rel_estils" aria-pressed="${rl&&r.est==='estils'}"${dz}>🔁 Relleu estils</button></div>
+  ${rl?'':`<div class="chips lsx${LV.host?'':' ro'}" id="lsE">${EE.map(e=>`<button data-v="${e}" aria-pressed="${e===r.est}"${dz}>${nomE(e)}</button>`).join('')}</div>`}
+  <div class="chips lsx${LV.host?'':' ro'}" id="lsD">${DD.map(x=>`<button data-v="${x}" aria-pressed="${x===+r.dist}"${dz}>${rl?'4×':''}${x} m</button>`).join('')}</div>
   <div class="chips rkc lsx${LV.host?'':' ro'}"><button id="lsC0" aria-label="Categoria anterior"${dz}>‹</button><button aria-pressed="true" id="lsCn"${dz}>${catN(r.cat)}</button><button id="lsC1" aria-label="Categoria següent"${dz}>›</button></div>
   <div class="chips lsx${LV.host?'':' ro'}" id="lsF">${DIFS.map(x=>`<button data-v="${x[0]}" aria-pressed="${x[0]===r.dif}"${dz}>${x[1]}</button>`).join('')}</div>`})()}
-  <div class="rkl">${js.map(([u,p],k)=>`<div class="rkr${u===ON.uid?' me':''}"><span class="n">${k+1}</span><span class="capd">${capSVG(capOf(p))}</span><span class="a">${esc(String(p.alias).slice(0,16))}${u===r.host?' ⭐':''}</span><span class="t">${p.on===false?'📴':typeof p.t==='number'&&r.n?fmt(p.t):p.dq&&r.n?'DQ':'✓'}</span></div>`).join('')}</div>
-  ${LV.host?`<button class="mb y" id="lsGo" style="margin:6px 0 0;min-height:54px" ${js.length<2?'disabled':''}>${js.length<2?'Esperant companys…':`🏁 Començar (${js.length} nedadors)`}</button>`:`<div class="rkh">Esperant que ${esc(String(hn).slice(0,16))} comenci la cursa…</div>`}</div>`;
+  ${r.md==='rel'?rlGrid(r,js):`<div class="rkl">${js.map(([u,p],k)=>`<div class="rkr${u===ON.uid?' me':''}"><span class="n">${k+1}</span><span class="capd">${capSVG(capOf(p))}</span><span class="a">${esc(String(p.alias).slice(0,16))}${u===r.host?' ⭐':''}</span><span class="t">${p.on===false?'📴':typeof p.t==='number'&&r.n?fmt(p.t):p.dq&&r.n?'DQ':'✓'}</span></div>`).join('')}</div>`}
+  ${LV.host?`<button class="mb y" id="lsGo" style="margin:6px 0 0;min-height:54px" ${js.length<2?'disabled':''}>${js.length<2?'Esperant companys…':r.md==='rel'?`🏁 Començar el relleu (${js.length})`:`🏁 Començar (${js.length} nedadors)`}</button>`:`<div class="rkh">Esperant que ${esc(String(hn).slice(0,16))} comenci la cursa…</div>`}</div>`;
  $('mBk').onclick=()=>{lvLeave();ON.view='lv0';drawMul()};
  if($('lsGo'))$('lsGo').onclick=()=>{if(now()-(LV.shown||0)<.9)return;$('lsGo').disabled=true;lvStart()};
- if(LV.host){const ch=(id,k,num)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>lvSet(k,num?+b.dataset.v:b.dataset.v));ch('lsE','est');ch('lsD','dist',1);ch('lsF','dif');
+ el.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const[e,q]=b.dataset.rl.split('_').map(Number);rlPick(e,q)});
+ if(LV.host){const ch=(id,k,num)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>lvSet(k,num?+b.dataset.v:b.dataset.v));$('lsM').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='ind')lvSet('md','ind');else lvSet2({md:'rel',est:v.slice(4)})});if($('lsE'))ch('lsE','est');ch('lsD','dist',1);ch('lsF','dif');
   const cc=dd=>{const i=CATS.findIndex(x=>x[0]===r.cat);lvSet('cat',CATS[(i+dd+CATS.length)%CATS.length][0])};$('lsC0').onclick=()=>cc(-1);$('lsC1').onclick=()=>cc(1);$('lsCn').onclick=()=>cc(1)}}
 function lvOpen(){LS={est:EST.includes(est)?est:'lliure',dist,cat:icat||(PF&&PF.cat)||'pbj',dif:AJ.dif||'n'};ON.err='';ON.view='lv0';drawMul()}
 // v8.6 XAT DE LA SALA (Jaime 20/12/2026): només missatges predefinits (res d'escriure lliure), surten com a bombolles al lateral uns segons.
 const XMS=['👋 Hola!','🍀 Bona sort!','😎 Que guai!','👍 Nada mal!','🐟 Peix veloç!',"🛟 No t'ofeguis!",'🤝 Ben jugat!','🔁 Una altra?','⏳ Espereu-me!',null,null,null,null,null,null,null,null,null,null,null,null,"🚪 Me n'he d'anar",'🐠 Adéu, peix!','💧 A ti ni agua!','✅ Yes','❌ No',"😖 Ahhh, m'ha agafat una rampa!",'😏 Que morra!','☝️ Em fa mal el dit!','🏁 Ja has arribat?','🦋 1000 papa!','😣 Ay, me meo','🤙 Bro','🐾 Garras y gofos','🕰️ Que son estas horas?'];
 let XT=0;
-function xatVis(){const on=ONLINE&&!!LV&&!!LV.room&&((document.body.dataset.scr==='inici'&&ON.view==='sala')||(scrJoc&&state==='end'&&LV.done));document.body.classList.toggle('xat',on);if(!on){['xatP','prpP','emoP'].forEach(k=>{if($(k))$(k).hidden=true})}}
+function xatVis(){const on=ONLINE&&!!LV&&!!LV.room&&((document.body.dataset.scr==='inici'&&ON.view==='sala')||(scrJoc&&state==='end'&&LV.done));document.body.classList.toggle('xat',on);document.body.classList.toggle('rlLb',on&&ON.view==='sala'&&document.body.dataset.scr==='inici'&&LV.room.md==='rel');if(!on){['xatP','prpP','emoP'].forEach(k=>{if($(k))$(k).hidden=true})}}
 function xatInit(){if($('xatB'))return;const b=document.createElement('button');b.id='xatB';b.setAttribute('aria-label','Missatges');b.textContent='💬';document.body.appendChild(b);
  const p=document.createElement('div');p.id='xatP';p.hidden=true;p.innerHTML=XMS.map((m,i)=>m?`<button data-k="${i}">${m}</button>`:'').join('')+'<button class="x">Tancar</button>';document.body.appendChild(p);
  const t=document.createElement('div');t.id='xatT';t.setAttribute('aria-live','polite');document.body.appendChild(t);
@@ -2260,7 +2349,7 @@ function prpToast(m){const T=$('xatL');if(!T)return;const p=m.p,e=document.creat
  e.innerHTML=`<b>${esc(String(m.a||'').slice(0,16))}</b> proposa:<br>${esc(lvTxt(p))}${h?'<small>Toca per triar-la</small>':''}`;
  if(h){e.classList.add('tap');e.onclick=()=>{lvApply(p);e.remove()}}
  T.appendChild(e);while(T.children.length>3)T.firstChild.remove();setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},12000);try{sfx('tap')}catch(er){}}
-async function lvApply(p){if(!LV||!LV.host||!RT||!prpOk(p))return;const n={est:p.est,dist:+p.dist,cat:p.cat,dif:p.dif};LV.room=Object.assign({},LV.room,n);drawMul();
+async function lvApply(p){if(!LV||!LV.host||!RT||!prpOk(p))return;const n={est:p.est,dist:+p.dist,cat:p.cat,dif:p.dif};if(LV.room.md==='rel'&&!(RLD[n.est]&&RLD[n.est].includes(n.dist)))n.md='ind';LV.room=Object.assign({},LV.room,n);drawMul();
  try{await RT.m.update(RT.m.ref(RT.db,'sales/'+LV.code),Object.assign(n,{st:'espera'}))}catch(e){}}
 // v8.9 EMOTES DE LA SALA (Jaime 20-22/12/2026): el nadador de qui l'envia fa una animació amb so (a la sala i als resultats, mai durant la cursa).
 // [clau, emoji, nom, cara, partícules [car, quantes, animació]]
