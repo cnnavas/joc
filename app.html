@@ -457,7 +457,7 @@ body.rlLb #xatB{right:10px}body.rlLb #emoB{right:62px}body.rlLb #prpB{right:114p
    <div class="r"><span>Provar el so</span><button class="back" id="ajProva">🔊 Provar</button></div>
   </div>
  </div>
- <div class="ver">Prototip v9.1</div>
+ <div class="ver">Prototip v9.2</div>
 </section>
 
 <style>
@@ -1317,7 +1317,7 @@ function ctl(){
  let h='';
  if(state==='end'&&scrJoc&&TRN)h=rEndOn?`<div class="r">${btn('go','bTorna',"Tornar a l'entrenament",'la millora ja està aplicada')}</div>`:'';
  else if(state==='menu'&&TRN)h=`<div class="r">${btn('go','bStart',"Començar l'entreno",TDEF[TRN.k][1].toLowerCase()+' · '+nomE(est).toLowerCase())}</div>`;
- else if(state==='end'&&scrJoc&&LV&&LV.done)h=rEndOn?`<div class="r">${btn('wl','bLvX','Sortir de la sala','tornar al joc')+btn('go','bLvS','⚡ Tornar a la sala','sala '+LV.code)}</div>`:'';
+ else if(state==='end'&&scrJoc&&LV&&LV.done)h=rEndOn?`<div class="r">${btn('wl','bLvX','Sortir de la sala','tornar al joc')+btn('wl','bLvW','👀 Mirar la piscina','com neden els altres')+btn('go','bLvS','⚡ Tornar a la sala','sala '+LV.code)}</div>`:lvWt()?`<div class="lab" id="wLab" style="text-align:center;font-size:15px;padding:0 60px">${lvWTx()}</div><div class="r" style="padding:0 62px">${btn('go','bRes','📋 Veure el resum','quan vulguis')}</div>`:'';
  else if(state==='end'&&scrJoc)h=rEndOn?`<div class="r">${btn('wl','bTorna','Canviar de prova','estil, distància, rivals')+btn('go','bStart','Tornar a nedar',pend()?'amistós':'la mateixa prova')}</div>`:'';
  else if(state==='menu'||state==='end')h=`<div class="r">${btn('go','bStart',OFF?'Començar la competició':state==='end'?'Tornar a nedar':'Començar',OFF?`oficial · intent ${ntr(offPv())+1} de ${NT}`:pend()?'amistós · la competició oficial, a Entrenar':'amistós')}</div>`;
  else if(state==='ready'&&rlW0())h=`<div class="lab" id="fLab" style="text-align:center;font-size:15px"></div>`+(AJo('sor')?'':`<div class="r">${btn('go sx','fjE','SALTA')+btn('go sx','fjD','SALTA')}</div>`);
@@ -1339,7 +1339,7 @@ function ctl(){
  }
  hp=null;$('ctl').innerHTML=h;['bB','bK','bR'].forEach(x=>{const e=$(x);if(e)e.dataset.k=x[1]});hint();
  const on=(id,f)=>{const e=$(id);if(e)e.addEventListener('pointerdown',ev=>{ev.preventDefault();f()})};
- on('bStart',start);on('bTorna',sortirCursa);on('bLvS',lvBack);on('bLvX',()=>{lvLeave();sortirCursa()});{const bs=$('bStart');if(bs)bs.addEventListener('click',fsOn)}on('bSortir',sortir);on('bF1',()=>{filStep('D');ck='';ctl()});on('bF2',()=>{filStep('P');ck='';ctl()});on('bF3',()=>filStep('K'));on('bResp',respirar);on('bSA',segonAle);
+ on('bStart',start);on('bTorna',sortirCursa);on('bLvS',lvBack);on('bRes',()=>{if(LV)LV.wt=false;ck='';hud()});on('bLvW',()=>{if(LV){LV.wt=true;endAt=now()}ck='';hud()});on('bLvX',()=>{lvLeave();sortirCursa()});{const bs=$('bStart');if(bs)bs.addEventListener('click',fsOn)}on('bSortir',sortir);on('bF1',()=>{filStep('D');ck='';ctl()});on('bF2',()=>{filStep('P');ck='';ctl()});on('bF3',()=>filStep('K'));on('bResp',respirar);on('bSA',segonAle);
  on('bE',()=>braz('E'));on('bD',()=>braz('D'));on('bB',()=>braz('B'));on('bK',()=>braz('K'));on('bR',()=>braz('R'));on('hE',()=>hand('E'));on('hD',()=>hand('D'));
  ['E','D'].forEach(x=>{const c=$('fc'+x),j=$('fj'+x);
   if(c)c.addEventListener('pointerdown',ev=>{ev.preventDefault();const s=ev.pointerType==='mouse'?'B':x;FG[ev.pointerId]=s;fgDown(s)});
@@ -1360,7 +1360,7 @@ const LEG={n:[[2,7.4],[2,12.6]],x:[[4,13.5],[4,6.5]],w:[[4,2],[4,18]],k:[[8,9],[
 function legs(i,m){const L=LEG[m]||LEG.n,a=$('lL'+i),b=$('lR'+i),k=$('kS'+i);if(!a)return;a.setAttribute('x2',L[0][0]);a.setAttribute('y2',L[0][1]);b.setAttribute('x2',L[1][0]);b.setAttribute('y2',L[1][1]);k.setAttribute('opacity',m==='k'?.75:0)}
 function place(i,dd,sub,crd){const e=$('s'+i);if(!e)return;const p=xOf(Math.min(dd,dist-0.001));e.style.left=`calc(${p.x/25*100}% )`;e.style.transform=(crd?'translateY(-10px) ':'')+(p.back?'scaleX(-1)':'');e.classList.toggle('sub',!!sub);e.classList.toggle('crd',!!crd)}
 function hud(){
- $('bPau').classList.toggle('on',state==='race'||state==='ready');racing(scrJoc);{const re=scrJoc&&state==='end';if(!re)endAt=0;else if(!endAt)endAt=now();const on2=re&&now()-endAt>1.4;if(on2!==rEndOn){rEndOn=on2;document.body.classList.toggle('rEnd',on2);ck='';ctl();if(on2){const r=$('res');if(r)r.scrollTop=0}}}$('crono').textContent=fmt(t);$('dist').textContent=Math.floor(d)+' m';$('ofT').textContent='de '+dist;
+ $('bPau').classList.toggle('on',state==='race'||state==='ready');racing(scrJoc);{const re=scrJoc&&state==='end';if(!re)endAt=0;else if(!endAt)endAt=now();const on2=re&&now()-endAt>1.4&&!lvWt();if(on2!==rEndOn){rEndOn=on2;document.body.classList.toggle('rEnd',on2);ck='';ctl();if(on2){const r=$('res');if(r)r.scrollTop=0}}}$('crono').textContent=fmt(t);$('dist').textContent=Math.floor(d)+' m';$('ofT').textContent='de '+dist;
  const sub=state==='race'&&(ph==='sub'||ph==='frz');
  const crd=state==='race'&&ph==='corda';place(ME-1,d,sub,crd);pose(ME-1,crd?'cr':sub?(filP||'stream'):state!=='race'?'stream':pp);
  {const sw=state==='race'&&ph==='swim',kd=now()-kickAt;legs(ME-1,!sw?(state==='race'&&ph==='sub'&&(kd<.3||(S.sub&&hold&&(tv*3.5)%1<.45))?'k':'n'):ce==='braza'?(kd<.25?'w':si===1?'x':'n'):ce==='papa'&&kd<.22?'k':'n')}
@@ -1436,7 +1436,7 @@ function loop(){
   if(state==='race'&&hp&&now()-hp.t0>HW){hp=null;wallAct('toc1')}
   if(state==='race')ctl();
  tv=t;if(ONLINE&&!TRN){recG();lvTick()}
- }else if(state==='end'){tv+=dt;if(rlG()&&scrJoc&&n-(LV.rl.rr||0)>.5){LV.rl.rr=n;rlChk();rlRes()}}
+ }else if(state==='end'){tv+=dt;if(lvWt()&&scrJoc&&$('wLab')){const x=lvWTx();if($('wLab').textContent!==x)$('wLab').textContent=x}if(rlG()&&scrJoc&&n-(LV.rl.rr||0)>.5){LV.rl.rr=n;rlChk();rlRes()}}
  hud();requestAnimationFrame(loop);
 }
 // PAUSA (Jaime 5/12/2026): botó a dalt; abandonar demana confirmació
@@ -2199,7 +2199,7 @@ async function lvSet2(o){if(!LV||!LV.host||!RT)return;const r=LV.room,n=Object.a
  if(n.md==='rel'){if(!RLD[n.est])n.est='lliure';if(!RLD[n.est].includes(n.dist))n.dist=50}else if(!DOK[n.est].includes(n.dist))n.dist=DOK[n.est].includes(50)?50:DOK[n.est][0];
  LV.room=Object.assign({},r,n);drawMul();try{await RT.m.update(RT.m.ref(RT.db,'sales/'+LV.code),Object.assign(n,{st:'espera'}))}catch(e){}}
 // la cursa: prova de la sala, i al PIT del servidor
-function lvGo(){const r=LV.room;LV.go=true;LV.done=false;LV.rec=false;LV.lw=0;LV.n=r.n||1;LV.t0=+r.t0||sNow()+6000;
+function lvGo(){const r=LV.room;LV.go=true;LV.wt=true;LV.done=false;LV.rec=false;LV.lw=0;LV.n=r.n||1;LV.t0=+r.t0||sNow()+6000;
  if(!rlSet())return;
  setEst(LV.rl?rlK(LV.rl.L):r.est);dist=+r.dist;icat=r.cat;AJ.dif=r.dif;saveAJ();GH=null;ON.view='menu';
  goScr('ind');drawChips();start();say(LV.rl?(LV.rl.L?`🔁 Relleu · posta ${LV.rl.L+1} (${nomE(rlK(LV.rl.L)).toLowerCase()}). Espera el teu company i salta quan toqui la paret!`:`🔁 Relleu · surts primer (${nomE(rlK(0)).toLowerCase()}). Posa dos dits als cercles!`):`⚡ Cursa en directe · sala ${LV.code}. Posa dos dits als cercles: sortiu tots alhora!`,'good')}
@@ -2286,6 +2286,11 @@ function rlRes(){const R=LV.rl,r=LV.room||{},J=r.j||{},tm=rlT(),nm=u=>u?esc(Stri
  const rows=[['La teva posta',`${R.L+1} · ${nomE(rlK(R.L)).toLowerCase()} · ${dist} m`]];if(R.L&&R.x!=null)rows.push(['Relleu',(R.x>=0?'+':'')+R.x.toFixed(2).replace('.',',')+' s']);else if(!R.L)rows.push(['Temps de reacció',react?fmt(react):'–']);
  const h=`<div class="res">${hd}<table>${rows.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td></tr>`).join('')}</table><h3>Relleu 4×${dist} m ${nomE(r.est||'lliure').toLowerCase()}</h3><table>${tl.map((x,i)=>`<tr class="${x.T===R.Tm?'me':''}"><td class="rlt">${x.f&&!x.dq?i+1+'. ':''}${RLC[x.T.e][2]} Equip ${RLC[x.T.e][0]}<small>${lg(x)}</small></td><td class="num">${x.dq?'Desq.':x.f?fmt(x.tot):'posta '+Math.min(4,x.cur+1)+'…'}</td></tr>`).join('')}</table></div>`;
  if(h!==R.lh){R.lh=h;$('res').innerHTML=h}}
+// v9.2 (Jaime 24/12/2026): en acabar la teva cursa o la teva posta et quedes a la piscina mirant com neden els altres; el resum, només si el demanes
+const lvWt=()=>ONLINE&&!!LV&&!!LV.go&&!!LV.done&&!!LV.wt&&state==='end';
+function lvAll(){if(!LV||!LV.room)return false;if(rlG()){const tm=rlT();return LV.rl.T.every(T=>{const L=rlLegs(T);return L.some(l=>l.p&&l.p.dq)||rlPos(T,tm).i>=4})}
+ return lvJ().every(([u,p])=>u===ON.uid||typeof p.t==='number'||p.dq||p.on===false)}
+const lvWTx=()=>lvAll()?'🏁 Tothom ha acabat! Mira el resum quan vulguis':rlG()?'👀 Mirant com neda el teu equip i els altres…':'👀 Mirant com acaben els altres…';
 // pantalles de sala (dins el panell Multi)
 function drawLv(el){
  if(ON.view==='lv0'){
